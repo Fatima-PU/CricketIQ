@@ -11,6 +11,74 @@ The foundation supports the analytical, testing, version control and documentati
 | Track directory placeholders and a blank settings template. | A fresh checkout retains the expected layout without local data, generated artifacts or credentials. | All four placeholders and `.env.example` were visible. All 12 exclusion probes passed. Check both inclusion and exclusion when changing `.gitignore`. |
 | Keep repository trust settings local to the machine. | A difference in Windows account ownership blocked the original Git checks. | The student used a repository-specific trust exception. The project requires no global trust exception or shared machine-specific path. |
 
+## Step 02.2 · File integrity and CSV types
+
+These choices support R1, R7, R8 and R9. See the [schema report](../reports/dataset_schema.md).
+
+| Decision | Reason |
+| --- | --- |
+| Keep extraction and inspection in separate project modules. | A new checkout can verify or restore the assigned raw CSVs without depending on a particular Git branch or a previous setup helper. |
+| Maintain a small file manifest. | Each expected path has a reviewed row description and a SHA-256 hash. A new data release needs a separate review. |
+| Read source literals and infer types in separate passes. | A parser can interpret overs as a float or give the first timeline field a temporary name. Keep the original value and header for future decisions. |
+| Use integer, float and text as broad type families. | The pandas label for text can differ by version. Literal examples and inferred types serve separate purposes. |
+
+## Step 02.3 · Missing markers and repeated records
+
+These decisions support R1, R7 and R9. The [quality report](../reports/data_quality.md) provides the evidence.
+
+| Decision | Reason |
+| --- | --- |
+| Count blank cells, standalone dashes and other possible missing markers separately. | The exact raw text remains available. Some columns represent measurements and others represent counts. Their conventions require individual review. |
+| Calculate each rate from its own denominator. | A column rate uses the number of records. A table or archive cell rate uses the number of data cells. A row containing multiple dashes contributes once to the affected-row count. |
+| Compare complete records inside each table and separately across pairs with identical headers. | Exact copies within a table use all original strings. Overlap between rankings can be legitimate. The report does not merge or delete records. |
+| Use stripped text only for diagnostics. | Whitespace detection must preserve original values, including distinctions between raw strings during duplicate checks. |
+
+## Step 02.4 · Relationship checks
+
+The [relationship report](../reports/relationships.md) supports R1, R7 and R9. The checks do not merge tables, correct records or produce a training set.
+
+| Decision | Reason |
+| --- | --- |
+| Compare calendar dates, ground and an unordered team pair as a diagnostic key. | A match can contribute two opposite team perspectives. The files lack an authoritative fixture ID. |
+| Preserve original player labels and career spans. | The same short name can occur with different franchise histories. A shared label suggests a possible link. |
+| Check the batting side and innings when linking bowling records. | The team label on a bowling record describes the bowler's side. The relevant batting total belongs to the opposition. |
+| Preserve star and tie-break evidence. | Seventeen possible batting pairs differ in the star marker. The team summary and the timeline differ by one Quetta win. Neither discrepancy justifies rewriting the source. |
+| Verify the printed strike rates, economy and run rates to an absolute tolerance of 0.01. | Source rates have limited decimal precision. Legal balls come from the overs and remaining balls, with explicit validation of the ball digit. |
+
+## Step 02.5 · Dashboard and model feasibility
+
+The [feasibility review](../reports/feasibility.md) and [tests](../tests/test_dataset_feasibility.py) cover R1–R6 and R9 at the audit stage. The user interface, model and assistant remain future work.
+
+| Choice | Evidence and effect |
+| --- | --- |
+| Label the population on every card. | Career Span and dated performances have different units. Disable irrelevant filters and expose source, denominator and period through the shared analytics layer. |
+| Keep the two score lists visible. | Both team scores can fall between 165 and 189 and leave no team record. The selection depends on completed play. |
+| Count each candidate key once. | Require agreement across perspectives. Flag single-innings evidence and exclude unresolved ties. Use alphabetical short labels to define A and B. |
+| Propose 1 January 2023 as a chronological boundary. | This holds out two observed years. The 48 later labels are a small, selected sample. Keep dates together and separate preprocessing from evaluation. |
+| Keep R4 and R5 open. | With instructor agreement, compare a baseline and Random Forest for teaching only. Team names are the core candidate inputs. Ground requires a pre-toss availability check. No full-history form or source-list flags. |
+| Separate statistical and documentary evidence. | Exact totals need a supported query with a period. Retrieved text cannot fill a missing season or reconcile conflicting counts. |
+
+## Step 02.6 · Consolidated dataset audit
+
+The [combined audit](../reports/data_audit.md) maps R1–R9 to available evidence and future work. The [audit tests](../tests/test_dataset_audit.py) check report consistency with small isolated cases.
+
+| Choice | Reason and consequence |
+| --- | --- |
+| Reuse the existing four profilers and compare all eight supporting reports. | A mismatch stops the check before the combined report can be certified. The schema inventory remains the source for exact headers. |
+| Report calendar coverage at three levels. | The five dated lists, team records and groups with an inferable winner answer different questions. A player-only record cannot add a match result. |
+| Preserve exclusions and show evidence quality in each time window. | Both innings appear for 48 of 167 earlier labels and 29 of 48 later labels. The selected cases can change in composition over time. |
+| Keep coverage and implementation decisions separate. | A passing audit confirms reproducibility. The Quetta discrepancy and general forecasting limits remain open. |
+
+## Step 02.7 · Audit review
+
+The audit review supports R8 and R9. Keep the audit source, five test modules, the dataset manifest, four report pairs and the consolidated report together on `feature/data-audit`. Reproduce them with the [documented commands](../README.md). Include only the reviewed project paths in the commit.
+
+The task board records local checks. The GitHub pull request and branch history provide independent evidence of publication and merge. A passing audit leaves the prediction scope and Quetta discrepancy open.
+
+## 2026-12-28 · Step 02.7D · Dataset attribution
+
+Credit Muhammad Khalid and link the Kaggle listing and CC BY 4.0 terms in the README. The reports contain source examples as well as derived statistics. Record both uses in the [source record](DATA_SOURCE.md) and keep the full input files local. The archive hash verifies the input, while the Kaggle listing supplies the license information. This decision supports R1, R8 and R9.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
@@ -20,7 +88,7 @@ These proposals remain subject to evidence from later steps.
 | Structure | One repository with Python in `backend/`, a future React client in `frontend/`, scripts in `analysis/` and reviewed outputs in `reports/`. | The layout creates duplicated logic or a deployment constraint. |
 | Dashboard | React, TypeScript, Vite and Recharts with a shared API contract. | The frontend compatibility check identifies a conflict. |
 | Data | Preserve raw files and produce versioned derived tables separately. | Source format, size, licensing and join keys are known. |
-| Prediction | Estimate a decided match before the toss, using a result-independent team order and prior history. | Evidence establishes the match grain, chronological order and available inputs. |
+| Prediction | Keep a limited pre-toss demonstration under review. Exclude historical form derived from incomplete lists. | The instructor reviews the selected-record scope. |
 | Assistant | Start with simple routing between retrieval and analytics. Consider LangGraph for more complex branching. | Tests show that routing or evidence checks require additional orchestration. |
 
-The instructor's exact source link, licensing, coverage, labels, hosting limits and model costs remain open. Record future decisions with the date, evidence, alternatives, consequences and affected tests. Retain superseded decisions in the history.
+Full coverage, labels, hosting limits and model costs remain open. Record future decisions with the date, evidence, alternatives, consequences and affected tests. Retain superseded decisions in the history.

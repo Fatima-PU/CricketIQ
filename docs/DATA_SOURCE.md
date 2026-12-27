@@ -1,32 +1,94 @@
 # Data and source record
 
-## Kaggle
-The pasted brief contains the title “Pakistan Super League Datasets”. The following listing is a candidate until the instructor's link or download is confirmed.
+## Assigned Kaggle dataset
 
-- [Muhammad Khalid · Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets)
-- [Matching catalogue reference](https://opendata.com.pk/dataset/pakistan-super-league-datasets)
+The sole dataset for CricketIQ is [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) by Muhammad Khalid. The student confirmed the instructor's URL and supplied `dataset.zip`. Keep the raw files local and unchanged.
 
-Use the link embedded in the original course document if it differs. Keep the extracted directory structure under data/raw/. Do not infer the contents or a license from a similarly named mirror.
-
-| Item | Evidence |
+| Property | Verification |
 | --- | --- |
-| Confirmed URL, author, version, download date, license and redistribution conditions | Pending |
-| Archive fingerprint, extracted paths, formats and encoding | Pending |
-| Observed seasons, dates, coverage, record grain and keys | Pending |
-| Missing, conflicting or aggregate-only information | Pending |
-| Supplemental source, permission, overlap and reconciliation, if needed | Pending |
+| Archive | `dataset.zip`, 30,239 bytes |
+| SHA-256 | `dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59` |
+| Integrity | The exact archive hash, ZIP integrity checks and all 12 expected paths and sizes passed. |
+| Local layout | `data/raw/Pakistan Super League Datasets/` with five original subject folders, 82,007 uncompressed bytes |
+| Dataset license | The [Kaggle data card](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) listed Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) on 28 December 2026. |
+| Upstream credit | Muhammad Khalid credits [ESPNcricinfo](https://www.espncricinfo.com/) as the source. CricketIQ uses only the assigned Kaggle archive. |
+| Provenance limits | The archive contains only CSVs. Its checksum identifies the local snapshot. The release version and original download date remain unconfirmed. |
+| Scope | The [final dataset audit](../reports/data_audit.md) covers setup, schema, data quality, record relationships and feature feasibility. Only the assigned archive is in scope. |
+
+### What is shared
+
+The audit changes include the source manifest, code, tests, Markdown reports and JSON evidence. The schema report and inventory show the first two rows of each CSV for parser verification. Other reports contain summary counts and selected examples. The original archive and complete tables remain outside Git. CricketIQ reformats examples as Markdown and JSON, calculates counts and rates, and identifies candidate links across tables. It preserves every original CSV.
+
+The license entry records the terms displayed on Kaggle. It does not assign a license to CricketIQ code or establish rights in third-party content beyond the dataset license.
+
+### Extracted files
+
+Paths are relative to the local dataset folder. The sizes below are uncompressed bytes.
+
+| Relative path | Bytes |
+| --- | ---: |
+| `Batting records/Highest individual score.csv` | 7,158 |
+| `Batting records/Most runs by a player.csv` | 10,731 |
+| `Batting records/Most sixes in PSL history.csv` | 7,593 |
+| `Batting records/Most sixes in an innings.csv` | 7,110 |
+| `Bowling records/Best bowling figures in an innings in PSL.csv` | 7,132 |
+| `Bowling records/Most wickets in PSL.csv` | 8,189 |
+| `Fielding records/Most catches in PSL.csv` | 4,696 |
+| `Fielding records/Most dismissals by a Wicket-keeper in PSL.csv` | 2,441 |
+| `Team records/Highest totals.csv` | 6,170 |
+| `Team records/Lowest totals.csv` | 12,371 |
+| `Team records/Result summary of teams.csv` | 507 |
+| `Timeline data/Most match wins in PSL.csv` | 7,909 |
+| **Total** | **82,007** |
+
+### Reproduction
+
+Download the assigned archive outside the repository. Verify its SHA-256 before extracting. Preserve the directory structure, refuse conflicting files and compare extracted bytes to each ZIP member. Confirm that Git ignores each CSV and tracks only `data/raw/.gitkeep` under the raw directory.
+
+## Schema inspection
+
+The [field report](../reports/dataset_schema.md) shows original headers, inferred type families and the first two records in each table. The [machine-readable inventory](../reports/schema_inventory.json) includes source hashes, file dimensions and examples. Use the [manifest](dataset_manifest.json) to check the assigned input before reading.
+
+The 12 CSVs contain 1,378 rows and 133 column positions across different tables. The units include individual performances, career summaries, team innings, team spans and cumulative timeline steps. See the [README](../README.md) for portable reproduction commands.
+
+## Missing values and duplicates
+
+The [quality report](../reports/data_quality.md) records the Step 02.3 checks. There are no blank data cells in the 12 CSV files. A total of 866 standalone dashes occur in 552 rows. The marker rate is 6.08% of the 14,232 data cells. Its meaning requires a separate decision for each field.
+
+The files contain zero exact duplicates within individual tables. B01 and B04 share 27 exact records across their identical columns. Preserve the source of each ranking. The [JSON results](../reports/data_quality.json) contain counts, rates and matching record numbers.
+
+## Relationships and coverage
+
+The [relationship report](../reports/relationships.md) covers the same twelve CSVs. In the five dated tables, the first and last observed dates are 4 February 2016 and 18 March 2024. These calendar years do not establish complete season coverage.
+
+The team innings lists yield 219 candidate fixture keys from 300 records. Of these, 138 have a single recorded innings and 81 have two. Another 39 candidate keys appear only in the individual performance lists. The provisional key uses a calendar date, ground and unordered pair of teams. No globally unique fixture identifier is present.
+
+The career batting records share 100 matching rows across all 14 common fields. The two innings leaderboards share 44 candidate player performances, including 17 with different star markers. The cumulative timeline cannot be linked to fixtures by row number. Maintain the separate source scopes.
+
+## Reading the consolidated counts
+
+Run `python -m analysis.compile_audit --check` in the project environment. The command verifies both the individual reports and the [combined audit](../reports/data_audit.md). Each ID maps to an exact raw path in the [manifest](dataset_manifest.json).
+
+- The five dated lists have 258 provisional fixture keys. Of these, 39 appear only on player lists.
+- The team lists have 219 keys from 300 innings. Four unresolved ties leave 215 provisional winner labels. Grouping relies on date, ground and the unordered team pair.
+- Keep the 278 timeline steps separate from those keys. The sequence has no date, opponent or venue for a fixture join.
 
 ## Capability check
-For each capability record **supported / partial / missing / uncertain**, the exact file and columns, join keys, valid period and a reproducible check. Do not confuse a list of high scores with all innings.
 
-| Capability | Evidence to seek |
+Use `python -m analysis.audit_feasibility --check` to reproduce the [scope review](../reports/feasibility.md) and [evidence](../reports/feasibility.json). Table IDs, exact file paths, field names and row counts are recorded there. Keep each reported span intact. The dated lists span 2016–2024 with incomplete calendar coverage.
+
+| Capability | Evidence and limits |
 | --- | --- |
-| Overview and team trends | Distinct fixtures, season and team identities, full coverage |
-| Match explorer and result | An unambiguous match key, competing teams, result status, winner where decided, venue if present |
-| Time-aware modeling | Trustworthy match order or season order, team identities known in advance and labels. Season-only order permits prior-season features only |
-| Batting and consistency | Stable player identity, runs, balls faced, dismissal status, repeated observations for variation |
-| Bowling | Credited wickets, runs charged and legal balls, or trustworthy reported rates with clear scope |
-| Conditions | Toss, innings, venue, extras, shortened matches and other context where present |
+| Overview and trends · PARTIAL | T03 Team, Span and Mat support comparisons. Use Match Date in B01, B04, W01, T01 and T02 for calendar activity. Complete seasons are unavailable. |
+| Selected match explorer · PARTIAL | T01/T02 Match Date, Ground and sorted Team and Opposition identify 219 provisional keys. Group before counting. Use Inns to distinguish perspectives and Result to review winners. |
+| Time-aware modeling · PARTIAL | Of 215 provisional labels, 167 precede 1 January 2023. The remaining 48 are later. Four ties have no linked winner. Score selection prevents generalization to all matches. |
+| Listed batting spans · SUPPORTED | B02 Player, Span, Runs, BF, SR and Ave. B01/B04 record selected performances. Full consistency is missing and name-only links are uncertain. |
+| Listed bowling spans · SUPPORTED | W02 Player, Span, Wkts, Balls, Runs and Econ. Compare W01 best performances separately. |
+| Conditions · PARTIAL | T01/T02 Ground, Inns, RR and Overs are present. Toss, extras, ball events and reliable shortened-match flags are missing. |
+| Reconciled wins · UNCERTAIN | T03 Won plus Tie+W yields 44 for Quetta. L01 ends at 43. No date or match ID supports resolution. |
+| Complete tournament forecast · MISSING | No outcome-independent fixture frame with stable match IDs, chronological coverage and final winner evidence. The selected team scores exclude 165–189 runs. |
+
+No other dataset is in scope. The instructor question in the feasibility report concerns the limits of an experiment on the assigned archive.
 
 ## Knowledge sources to inspect later
 These are research leads, not an indexed corpus. Record exact sections and check use permissions before including text. Align documents to the question's season. A rules document does not expand the match data.

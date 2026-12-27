@@ -1,0 +1,78 @@
+{
+  "source": "https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets",
+  "archive_sha256": "dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59",
+  "files": [
+    {
+      "id": "B01",
+      "path": "Pakistan Super League Datasets/Batting records/Highest individual score.csv",
+      "sha256": "a82940999e68527a77d37ee027798ed98480c95f7574b69531fb8bdc581cdc5c",
+      "grain": "One selected batting innings on the high-score list"
+    },
+    {
+      "id": "B02",
+      "path": "Pakistan Super League Datasets/Batting records/Most runs by a player.csv",
+      "sha256": "1fbe9bb5eb340b7677669bc34f29c8dff0e3f0dd25ce5586c8ca3de8efdb0e25",
+      "grain": "One listed batter across a reported career span"
+    },
+    {
+      "id": "B03",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in PSL history.csv",
+      "sha256": "e1cb888e52c87b547d2628d6bdccf10d802112dbb8de3d9a5a1f2e36f2497bdc",
+      "grain": "One listed batter across a career span on the sixes list"
+    },
+    {
+      "id": "B04",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in an innings.csv",
+      "sha256": "6bc29783c182d246d923ddbffd7cd235523d4c359af8726883c01f2b0a45d703",
+      "grain": "One selected batting innings on the sixes list"
+    },
+    {
+      "id": "W01",
+      "path": "Pakistan Super League Datasets/Bowling records/Best bowling figures in an innings in PSL.csv",
+      "sha256": "4d94f1eaaa272978353c0105739388830ec8c248c761868f381f37eaf4ffc29a",
+      "grain": "One selected bowling performance in an innings"
+    },
+    {
+      "id": "W02",
+      "path": "Pakistan Super League Datasets/Bowling records/Most wickets in PSL.csv",
+      "sha256": "712af5a2d57354b96dcd919890543d3ea12fe9066f1b40897cdf33c16db5ff74",
+      "grain": "One listed bowler across a reported career span"
+    },
+    {
+      "id": "F01",
+      "path": "Pakistan Super League Datasets/Fielding records/Most catches in PSL.csv",
+      "sha256": "ad8341196d9f11cb8d6c9da168392729d8e3c0f50c21f12a32b3b458e0a068c9",
+      "grain": "One listed fielder across a reported career span"
+    },
+    {
+      "id": "F02",
+      "path": "Pakistan Super League Datasets/Fielding records/Most dismissals by a Wicket-keeper in PSL.csv",
+      "sha256": "cbb1d1f363f6a9ae94321dd7de12b2f92c1a1c124c4690cfd351f654a1cf179e",
+      "grain": "One listed wicketkeeper across a reported career span"
+    },
+    {
+      "id": "T01",
+      "path": "Pakistan Super League Datasets/Team records/Highest totals.csv",
+      "sha256": "cfd10f43fb7ab81fdec93630dad9134bef51d7d8fcd01f59300b2909b9b75558",
+      "grain": "One team innings on the high-score list"
+    },
+    {
+      "id": "T02",
+      "path": "Pakistan Super League Datasets/Team records/Lowest totals.csv",
+      "sha256": "2694bc241bafcf7fe5fd42e340559ebe5608752709cde673315cd351531d7553",
+      "grain": "One team innings on the low-score list"
+    },
+    {
+      "id": "T03",
+      "path": "Pakistan Super League Datasets/Team records/Result summary of teams.csv",
+      "sha256": "185159b16b98c6ef34740f183fc7c09e2c190569c7c0a17425bfa09a0d3559b4",
+      "grain": "One franchise across a reported span"
+    },
+    {
+      "id": "L01",
+      "path": "Pakistan Super League Datasets/Timeline data/Most match wins in PSL.csv",
+      "sha256": "9bde25ed00785e79b0d0477e7567b99d1737b1a3d86449eb399237d4239d72ca",
+      "grain": "One numbered step with six cumulative team win counts"
+    }
+  ]
+}

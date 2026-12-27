@@ -1,14 +1,21 @@
 # CricketIQ task board
 
-**Step 01 · VERIFIED · 27 December 2026**
+**Step 02.7 · LOCAL REVIEW VERIFIED · 2026-12-28**
 
-The foundation is ready for the student's first commit review. No staging, commit or push was performed during this review. Step 02 has not started.
+The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The local review covers 31 changed paths. See the pull request and Git history for publication and merge status.
 
 | Step | Work | Suggested branch | State | Evidence |
 | --- | --- | --- | --- | --- |
 | 00 | [Environment check](../steps/00-preflight.md) | Read only | VERIFIED | Windows toolchain confirmed |
 | 01 | [Project foundation](../steps/01-foundation.md) | main | VERIFIED | Two tests passed, 12 exclusions and 39 included paths checked |
-| 02 | [Dataset audit](../steps/02-audit.md) | feature/data-audit | Planned | — |
+| 02 | [Dataset audit](../steps/02-audit.md) | feature/data-audit | VERIFIED | Dataset audit and local checks complete. Git publication is tracked separately. |
+| 02.1 | [Dataset setup](DATA_SOURCE.md) | feature/data-audit | VERIFIED | Local feature branch and 12 CSVs verified |
+| 02.2 | [CSV loading and schema](../reports/dataset_schema.md) | feature/data-audit | VERIFIED | 12 tables, source hashes and both reports verified |
+| 02.3 | [Missing values and duplicates](../reports/data_quality.md) | feature/data-audit | VERIFIED | All 12 files checked, 866 dash markers, no exact within-file duplicates |
+| 02.4 | [Data relationships](../reports/relationships.md) | feature/data-audit | VERIFIED | 44 candidate batting pairs and 219 provisional fixtures. Quetta discrepancy recorded. |
+| 02.5 | [Dashboard and ML feasibility](../reports/feasibility.md) | feature/data-audit | VERIFIED | 215 provisional winner labels. General prediction unsupported. Teaching scope pending review. |
+| 02.6 | [Consolidated dataset audit](../reports/data_audit.md) | feature/data-audit | VERIFIED | Four analyses reproduced and eight supporting files checked. R1–R9 mapped. |
+| 02.7 | Git review of dataset audit | feature/data-audit | Local review verified | Five updated documents and 26 new files. Confirm publication in the pull request. |
 | 03 | [Cleaning and data dictionary](../steps/03-clean.md) | feature/cleaning | Planned | — |
 | 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | Planned | — |
 | 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | Planned | — |
@@ -56,6 +63,56 @@ The twelve probes were `.venv/Scripts/python.exe`, `.env`, `.env.local`, `creden
 
 The Windows runtime results above come from the student. The review used the uploaded files on Linux and did not run Windows executables, rebuild the environment or reinstall dependencies.
 
+### 2026-12-27 · Dataset setup
+
+The local checkout was clean before setup. The initial commit `00299b0` was verified on main with 39 paths. Both origin URLs point to `Fatima-PU/CricketIQ`. The active branch is `feature/data-audit`. Only `data/raw/.gitkeep` is tracked under the raw directory. No ignored files were tracked and no changes were staged.
+
+The assigned archive matched its expected SHA-256 and passed the ZIP integrity check. All 12 original CSVs matched the archive byte for byte, all 12 paths passed Git ignore checks and the existing placeholder remained unchanged. The original archive was preserved.
+
+### 2026-12-27 · CSV loading and schema inspection
+
+- The local setup check verified all 12 raw file hashes. The inspection counted 1,378 mixed-grain rows and 133 column positions. The [schema inventory](../reports/schema_inventory.json) preserves the ordered headers, examples and type families.
+- `python -m analysis.inspect_dataset --check` reproduced both reports. File hashes matched before and after inspection.
+- The project interpreter passed `python -m pytest -q -p no:cacheprovider`, including both foundation checks and the focused dataset tests. Git ignored all 12 CSV paths. Only the placeholder was tracked inside `data/raw/`.
+
+### 2026-12-27 · Missing values and duplicates
+
+- `python -m scripts.setup_dataset` verified all 12 CSVs against the original hashes. The schema comparison passed. `python -m analysis.audit_quality --check` reproduced both quality reports.
+- Across 14,232 cells, 866 standalone dashes occurred in 552 records. No blank cells, outer whitespace, repeated internal whitespace or additional review markers were detected.
+- No exact row repeated inside one CSV. B01 and B04 shared 27 distinct exact records. T01 and T02 shared none. The pairwise check requires identical ordered headers.
+- The project interpreter passed `python -m pytest -q -p no:cacheprovider`. Raw hashes remained unchanged and Git ignored all twelve CSV paths.
+
+### 2026-12-27 · Relationships and cricket value checks
+
+- The local dataset, schema and quality checks passed. `python -m analysis.audit_relationships --check` reproduced the relationship reports from the assigned files. All 12 source hashes were preserved.
+- The two batting lists have 27 exact shared rows and 17 additional candidate pairs that differ by a star. Of 100 bowling records, 73 have one matching batting total for the opposing team in that innings.
+- The 300 team innings grouped into 219 possible fixtures. Seven ground labels and nine calendar years were observed across the five dated tables. The team summary and timeline differ by one win for Quetta. That issue remains open.
+- The project interpreter passed `python -m pytest -q -p no:cacheprovider`. Git ignored all 12 raw CSVs. The passing checks establish reproducibility and preserve the documented limitations.
+
+### 2026-12-27 · Dashboard and model feasibility
+
+- The setup, schema, quality, relationship and feasibility checks passed. The archive contains 12 assigned CSVs. Git ignored all 12 raw paths and the project interpreter passed `python -m pytest -q -p no:cacheprovider`.
+- The [report](../reports/feasibility.md) covers seven proposed KPIs, ten chart questions, page and filter limits, prediction scope and assistant routing. `python -m analysis.audit_feasibility --check` reproduced the report and its JSON companion.
+- The team lists yield 219 candidate fixtures, including four unresolved ties. The proposed split groups 167 earlier and 48 later labels by date. This is an availability check. No model was trained or evaluated.
+
+### 2026-12-28 · Consolidated dataset audit
+
+- The student reported 38 tests and four subtests passing at the end of Step 02.5 on Windows. The current checks are recorded separately below.
+- The Step 02.6 runner verified the assigned files, checked all 12 raw paths against Git exclusions and confirmed that the new report, code and tests are visible to Git.
+- `python -m analysis.compile_audit --check` reproduced the eight supporting reports and the consolidated audit. The project interpreter passed `python -m pytest -q -p no:cacheprovider` before this update.
+- The audit distinguishes 258 dated candidate keys, 219 team-list keys and 215 provisional winner labels. Quetta wins still differ across T03 and L01. The instructor's decision on a limited model comparison remains open.
+
+### 2026-12-28 · Local review of the dataset audit
+
+- The Step 02.6 Windows run passed 48 tests and four subtests in 1.19 seconds. The source files matched the manifest and the consolidated report agreed with the eight supporting reports.
+- The local Step 02.7 review repeated the package consistency check, input verification, combined audit and test suite. The intended change includes 31 paths. All twelve raw CSVs were ignored. Only the placeholder was tracked under `data/raw/`.
+- The 26 additions comprise nine analysis files, two setup files, five test modules, one manifest and nine reports. The five edited documents explain reproduction, publication scope and known limitations.
+
+### 2026-12-28 · Step 02.7D · Dataset credit
+
+- The student's Windows check verified commit `6c60a9d` on `feature/data-audit`. All 31 reviewed paths matched. The run passed 48 tests and four subtests.
+- The [source record](DATA_SOURCE.md) identifies the Kaggle author, license, upstream credit and use of examples. The README includes the attribution. GitHub publication and merge require separate verification.
+
 ## Handover
 
-Review the [first-commit file list](../START_HERE.md) before staging. The dataset source, coverage, time order and available fields remain unverified. Keep Steps 09–11 dependent on credible match records. Step 04 will record a reference calculation for later API, dashboard and assistant checks.
+Use the GitHub pull request from `feature/data-audit` to `main` to confirm the review and merge. Verify that the updated local `main` matches the remote before continuing. The data remain unchanged. Quetta wins and the scope of a possible teaching model still require review.

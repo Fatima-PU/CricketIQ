@@ -1,59 +1,36 @@
 # CricketIQ student guide
 
-Use this guide to review the initial file list and continue a task in Codex. The [README](README.md) contains the environment and test commands. The [task board](docs/STATUS.md) is the record of completed work.
+The first commit is complete. Use this guide to continue in the same checkout. The [README](README.md) contains the environment and test commands. The [task board](docs/STATUS.md) is the record of completed work.
 
 ## Open the right workspace
 
 Select the local CricketIQ folder containing `AGENTS.md`, `requirements.txt` and `docs/` in Codex. For a new chat, ask Codex to read [the project instructions](AGENTS.md) and follow [RESUME](steps/RESUME.md) in read-only mode. Local files and tools can differ from those in a cloud workspace.
 
-## First commit review
+## Inspect the local dataset
 
-Step 01 was verified on 27 December 2026. The commands below are for the student's later use. The repository review did not run any staging commands.
+Run these checks from the repository root. The audit was developed on `feature/data-audit`. Once merged, the same commands work on `main`. Use the [README checks](README.md) with the existing virtual environment. Keep the setup and inspection modules inside the project. Check `git status -sb -uall` and keep the raw CSVs out of version control.
 
-### 1. Inspect the working tree
+For a manual check, open [the schema report](reports/dataset_schema.md) and find B01. Compare its first record with `Highest individual score.csv`. Confirm that `145*` retains the star. Then check L01 and compare the empty first CSV header with the label assigned by pandas.
 
-From the project root, run these read-only commands in PowerShell.
+For the quality check, open [the data quality report](reports/data_quality.md). In the high-score list B01, count the standalone dashes in `Mins`. There are 54 in 100 records. Compare the third data record in B01 with the sixteenth in B04, excluding headers. Both show RR Rossouw scoring 121 at Rawalpindi on 10 March 2023. This single performance qualifies for both rankings. Leave both records in place.
 
-```powershell
-git status -sb -uall
-git ls-files --cached --ignored --exclude-standard
-```
+For Step 02.4, open the [relationship report](reports/relationships.md). Find CA Ingram in B01 and B04 at Sharjah on 24 February 2019. Compare the opponent, runs, balls, fours and sixes. Explain the difference between `127*` and `127` before deciding whether these appear to describe the same innings. Keep both records unchanged.
 
-The reviewed state has 39 untracked files on `main`, no commits and an empty index. The second command should produce no output. Investigate any difference before staging. Keep the RAR, ZIP, environment, caches, personal settings, datasets and credentials outside the commit.
+For Step 02.5, open the [feasibility report](reports/feasibility.md). Check the split by adding 167 and 48, then add the four unresolved ties. This should recover 219 candidate fixtures. The two lists contain 300 innings because some fixtures contribute two rows.
 
-### 2. Stage only the reviewed paths when ready
+**Viva practice.** Why could a 180 versus 175 match be absent from both team lists even when the winner is clear?
 
-The following commands change the index. Run them only when you choose to stage the initial files. If a path is missing or ignored, stop and inspect the path instead of forcing it into Git.
+## Check the final dataset audit
 
-```powershell
-git add -- .env.example .github/pull_request_template.md .gitignore AGENTS.md README.md START_HERE.md
-git add -- backend/__init__.py requirements.txt tests/test_smoke.py
-git add -- analysis/.gitkeep data/processed/.gitkeep data/raw/.gitkeep reports/.gitkeep
-git add -- docs/DATA_SOURCE.md docs/DECISIONS.md docs/METRICS.md docs/REQUIREMENTS.md docs/STATUS.md
-git add -- steps/00-preflight.md steps/01-foundation.md steps/02-audit.md steps/03-clean.md
-git add -- steps/04-metrics.md steps/05-eda.md steps/06-api.md steps/07-overview.md
-git add -- steps/08-explorer.md steps/09-features.md steps/10-model.md steps/11-prediction.md
-git add -- steps/12-retrieval.md steps/13-assistant.md steps/14-qa-docker.md steps/15-release.md
-git add -- steps/16-report.md steps/FIX.md steps/RESUME.md steps/REVIEW.md
-git add -- steps/VIVA.md
-```
+Run `python -m analysis.compile_audit --check` in the project environment. In section 3 of the [combined audit](reports/data_audit.md), find the 2018 row. The five dated lists have 33 candidate keys. Remove four player-only keys to get 29 team-list keys, then exclude two ties to get 27 provisional labels. No source rows are deleted by this calculation.
 
-### 3. Review what would enter the commit
+**Viva practice.** Why would a count of 258 candidate fixtures overstate the number of examples with a provisional winner?
 
-```powershell
-git diff --cached --stat
-git diff --cached --name-only
-git ls-files --cached --ignored --exclude-standard
-git diff --cached
-```
+## Verify the audit change
 
-Expect 39 files. Check the four `.gitkeep` placeholders and the blank provider credentials in `.env.example`. The ignored-file query should remain empty. Keep the proposed commit local until you choose to publish it.
+Use `git status -sb -uall` to review the branch and changed files. In the original Step 02 review, five documents changed and 26 files were added. Before committing, inspect `git --no-pager diff --cached --stat` and run `git diff --cached --check`. The command `git ls-files --cached --ignored --exclude-standard` should list nothing. Under `data/raw/` only `.gitkeep` belongs in Git.
 
-Suggested commit message
-
-```text
-chore: establish CricketIQ Python environment, smoke tests and project documentation
-```
+In the pull request, compare `feature/data-audit` against `main`. Review the scope of the examples, the two different Quetta win counts and the limitation on prediction. The pull request and Git history provide the record of publication and merge.
 
 ## Later coursework
 
@@ -63,4 +40,4 @@ Select one task card at a time. Use [REVIEW](steps/REVIEW.md) for a read-only re
 
 ## Data prerequisite
 
-The [source record](docs/DATA_SOURCE.md) contains a candidate link. Confirm the instructor's source before the audit. Keep local files outside Git and document any missing match evidence. Seek instructor approval for any proposed supplement. Do not infer player or match records from summary tables.
+The [source record](docs/DATA_SOURCE.md) documents the assigned archive. Use only that dataset. Keep all raw files local. Document unsupported metrics explicitly.
