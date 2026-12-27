@@ -10,12 +10,16 @@ The sole dataset for CricketIQ is [Pakistan Super League Datasets](https://www.k
 | SHA-256 | `dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59` |
 | Integrity | The exact archive hash, ZIP integrity checks and all 12 expected paths and sizes passed. |
 | Local layout | `data/raw/Pakistan Super League Datasets/` with five original subject folders, 82,007 uncompressed bytes |
-| Provenance limits | The ZIP contains CSV files only. Release version, license terms and download date are not established by the archive itself. |
+| Dataset license | The [Kaggle data card](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) listed Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) on 28 December 2026. |
+| Upstream credit | Muhammad Khalid credits [ESPNcricinfo](https://www.espncricinfo.com/) as the source. CricketIQ uses only the assigned Kaggle archive. |
+| Provenance limits | The archive contains only CSVs. Its checksum identifies the local snapshot. The release version and original download date remain unconfirmed. |
 | Scope | The [final dataset audit](../reports/data_audit.md) covers setup, schema, data quality, record relationships and feature feasibility. Only the assigned archive is in scope. |
 
 ### What is shared
 
-The audit changes include the source manifest, code, tests, Markdown reports and JSON evidence. The schema report and inventory show the first two rows of each CSV for parser verification. Other reports contain summary counts and selected examples. The original archive and complete tables remain outside Git. The local snapshot does not establish redistribution terms.
+The audit changes include the source manifest, code, tests, Markdown reports and JSON evidence. The schema report and inventory show the first two rows of each CSV for parser verification. Other reports contain summary counts and selected examples. The original archive and complete tables remain outside Git. CricketIQ reformats examples as Markdown and JSON, calculates counts and rates, and identifies candidate links across tables. It preserves every original CSV.
+
+The license entry records the terms displayed on Kaggle. It does not assign a license to CricketIQ code or establish rights in third-party content beyond the dataset license.
 
 ### Extracted files
 

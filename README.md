@@ -59,7 +59,11 @@ For a focused check, `python -m analysis.inspect_dataset --check` verifies the [
 
 Start with section 3 of the [audit](reports/data_audit.md). The five dated lists have 258 candidate keys. Of those, 219 appear in a team list, and 215 have provisional winner labels. These populations apply to the selected records only. Quetta wins remain inconsistent across two sources. No prediction model has been trained.
 
-The source ZIP, original CSVs and environment remain local. The schema reports include two example records per CSV. See [source documentation](docs/DATA_SOURCE.md) for provenance and the limits on reuse.
+## Dataset attribution
+
+Muhammad Khalid published [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) on Kaggle under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The dataset page credits [ESPNcricinfo](https://www.espncricinfo.com/).
+
+CricketIQ reformats two example records per CSV in the schema reports and derives counts, comparisons and candidate links from the selected records. The original files remain unchanged and outside Git. See the [source record](docs/DATA_SOURCE.md) for details.
 
 ## Check data quality
 

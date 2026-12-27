@@ -108,6 +108,11 @@ The assigned archive matched its expected SHA-256 and passed the ZIP integrity c
 - The local Step 02.7 review repeated the package consistency check, input verification, combined audit and test suite. The intended change includes 31 paths. All twelve raw CSVs were ignored. Only the placeholder was tracked under `data/raw/`.
 - The 26 additions comprise nine analysis files, two setup files, five test modules, one manifest and nine reports. The five edited documents explain reproduction, publication scope and known limitations.
 
+### 2026-12-28 · Step 02.7D · Dataset credit
+
+- The student's Windows check verified commit `6c60a9d` on `feature/data-audit`. All 31 reviewed paths matched. The run passed 48 tests and four subtests.
+- The [source record](DATA_SOURCE.md) identifies the Kaggle author, license, upstream credit and use of examples. The README includes the attribution. GitHub publication and merge require separate verification.
+
 ## Handover
 
 Use the GitHub pull request from `feature/data-audit` to `main` to confirm the review and merge. Verify that the updated local `main` matches the remote before continuing. The data remain unchanged. Quetta wins and the scope of a possible teaching model still require review.

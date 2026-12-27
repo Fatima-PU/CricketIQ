@@ -75,6 +75,10 @@ The audit review supports R8 and R9. Keep the audit source, five test modules, t
 
 The task board records local checks. The GitHub pull request and branch history provide independent evidence of publication and merge. A passing audit leaves the prediction scope and Quetta discrepancy open.
 
+## 2026-12-28 · Step 02.7D · Dataset attribution
+
+Credit Muhammad Khalid and link the Kaggle listing and CC BY 4.0 terms in the README. The reports contain source examples as well as derived statistics. Record both uses in the [source record](DATA_SOURCE.md) and keep the full input files local. The archive hash verifies the input, while the Kaggle listing supplies the license information. This decision supports R1, R8 and R9.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
@@ -87,4 +91,4 @@ These proposals remain subject to evidence from later steps.
 | Prediction | Keep a limited pre-toss demonstration under review. Exclude historical form derived from incomplete lists. | The instructor reviews the selected-record scope. |
 | Assistant | Start with simple routing between retrieval and analytics. Consider LangGraph for more complex branching. | Tests show that routing or evidence checks require additional orchestration. |
 
-Licensing terms, full coverage, labels, hosting limits and model costs remain open. Record future decisions with the date, evidence, alternatives, consequences and affected tests. Retain superseded decisions in the history.
+Full coverage, labels, hosting limits and model costs remain open. Record future decisions with the date, evidence, alternatives, consequences and affected tests. Retain superseded decisions in the history.
