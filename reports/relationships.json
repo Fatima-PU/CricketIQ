@@ -1,0 +1,884 @@
+{
+  "source": "https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets",
+  "archive_sha256": "dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59",
+  "players": {
+    "raw_labels": 337,
+    "base_labels": 223,
+    "variant_groups": {
+      "AD Hales": [
+        "AD Hales",
+        "AD Hales (IU/KK)"
+      ],
+      "AJ Hosein": [
+        "AJ Hosein",
+        "AJ Hosein (MS/QG)"
+      ],
+      "AP Devcich": [
+        "AP Devcich",
+        "AP Devcich (LQ)"
+      ],
+      "Aamer Jamal": [
+        "Aamer Jamal",
+        "Aamer Jamal (PZ)"
+      ],
+      "Aamer Yamin": [
+        "Aamer Yamin",
+        "Aamer Yamin (KK/LQ/PZ)"
+      ],
+      "Abbas Afridi": [
+        "Abbas Afridi",
+        "Abbas Afridi (KK/MS)"
+      ],
+      "Abrar Ahmed": [
+        "Abrar Ahmed",
+        "Abrar Ahmed (IU/KK/PZ/QG)"
+      ],
+      "Ahmed Shehzad": [
+        "Ahmed Shehzad",
+        "Ahmed Shehzad (MS/QG)"
+      ],
+      "Akif Javed": [
+        "Akif Javed",
+        "Akif Javed (IU/KK)"
+      ],
+      "Amad Butt": [
+        "Amad Butt",
+        "Amad Butt (IU/PZ)"
+      ],
+      "Arshad Iqbal": [
+        "Arshad Iqbal",
+        "Arshad Iqbal (KK/PZ)"
+      ],
+      "Asif Ali": [
+        "Asif Ali",
+        "Asif Ali (IU/PZ)"
+      ],
+      "Azam Khan": [
+        "Azam Khan",
+        "Azam Khan (IU/QG)"
+      ],
+      "BCJ Cutting": [
+        "BCJ Cutting",
+        "BCJ Cutting (KK/PZ/QG)"
+      ],
+      "BJ Haddin": [
+        "BJ Haddin",
+        "BJ Haddin (IU)"
+      ],
+      "BR Dunk": [
+        "BR Dunk",
+        "BR Dunk (KK/LQ)"
+      ],
+      "Babar Azam": [
+        "Babar Azam",
+        "Babar Azam (IU/KK/PZ)"
+      ],
+      "C Munro": [
+        "C Munro",
+        "C Munro (IU/KK)"
+      ],
+      "CA Ingram": [
+        "CA Ingram",
+        "CA Ingram (IU/KK)"
+      ],
+      "CA Lynn": [
+        "CA Lynn",
+        "CA Lynn (LQ/MS)"
+      ],
+      "CAK Walton": [
+        "CAK Walton",
+        "CAK Walton (IU/KK)"
+      ],
+      "CH Gayle": [
+        "CH Gayle",
+        "CH Gayle (KK/LQ/QG)"
+      ],
+      "CS Delport": [
+        "CS Delport",
+        "CS Delport (IU/KK/LQ/QG)"
+      ],
+      "D Wiese": [
+        "D Wiese",
+        "D Wiese (KK/LQ)"
+      ],
+      "DJG Sammy": [
+        "DJG Sammy",
+        "DJG Sammy (PZ)"
+      ],
+      "DR Smith": [
+        "DR Smith",
+        "DR Smith (IU/PZ/QG)"
+      ],
+      "Danish Aziz": [
+        "Danish Aziz",
+        "Danish Aziz (IU/KK/QG)"
+      ],
+      "Dilbar Hussain": [
+        "Dilbar Hussain",
+        "Dilbar Hussain (LQ)"
+      ],
+      "EJG Morgan": [
+        "EJG Morgan",
+        "EJG Morgan (KK/PZ)"
+      ],
+      "Faheem Ashraf": [
+        "Faheem Ashraf",
+        "Faheem Ashraf (IU)"
+      ],
+      "Fakhar Zaman": [
+        "Fakhar Zaman",
+        "Fakhar Zaman (LQ)"
+      ],
+      "Fawad Ahmed": [
+        "Fawad Ahmed",
+        "Fawad Ahmed (IU/LQ/QG)"
+      ],
+      "GD Elliott": [
+        "GD Elliott",
+        "GD Elliott (LQ/QG)"
+      ],
+      "HC Brook": [
+        "HC Brook",
+        "HC Brook (LQ)"
+      ],
+      "HE van der Dussen": [
+        "HE van der Dussen",
+        "HE van der Dussen (IU/LQ)"
+      ],
+      "Haris Rauf": [
+        "Haris Rauf",
+        "Haris Rauf (LQ)"
+      ],
+      "Hasan Ali": [
+        "Hasan Ali",
+        "Hasan Ali (IU/KK/PZ)"
+      ],
+      "Hazratullah Zazai": [
+        "Hazratullah Zazai",
+        "Hazratullah Zazai (PZ)"
+      ],
+      "Iftikhar Ahmed": [
+        "Iftikhar Ahmed",
+        "Iftikhar Ahmed (IU/KK/MS/PZ/QG)"
+      ],
+      "Ihsanullah": [
+        "Ihsanullah",
+        "Ihsanullah (MS)"
+      ],
+      "Imad Wasim": [
+        "Imad Wasim",
+        "Imad Wasim (IU/KK)"
+      ],
+      "Imran Khalid": [
+        "Imran Khalid",
+        "Imran Khalid (IU)"
+      ],
+      "Imran Tahir": [
+        "Imran Tahir",
+        "Imran Tahir (KK/MS)"
+      ],
+      "JJ Roy": [
+        "JJ Roy",
+        "JJ Roy (LQ/QG)"
+      ],
+      "JL Denly": [
+        "JL Denly",
+        "JL Denly (KK/LQ)"
+      ],
+      "JM Vince": [
+        "JM Vince",
+        "JM Vince (KK/MS/QG)"
+      ],
+      "KA Pollard": [
+        "KA Pollard",
+        "KA Pollard (KK/MS/PZ)"
+      ],
+      "KP Pietersen": [
+        "KP Pietersen",
+        "KP Pietersen (QG)"
+      ],
+      "Kamran Akmal": [
+        "Kamran Akmal",
+        "Kamran Akmal (PZ)"
+      ],
+      "Khurram Shahzad": [
+        "Khurram Shahzad",
+        "Khurram Shahzad (PZ/QG)"
+      ],
+      "Khushdil Shah": [
+        "Khushdil Shah",
+        "Khushdil Shah (MS/PZ)"
+      ],
+      "L Gregory": [
+        "L Gregory",
+        "L Gregory (IU/KK/PZ)"
+      ],
+      "L Ronchi": [
+        "L Ronchi",
+        "L Ronchi (IU)"
+      ],
+      "LA Dawson": [
+        "LA Dawson",
+        "LA Dawson (IU/LQ/PZ)"
+      ],
+      "LJ Wright": [
+        "LJ Wright",
+        "LJ Wright (QG)"
+      ],
+      "LS Livingstone": [
+        "LS Livingstone",
+        "LS Livingstone (KK/PZ)"
+      ],
+      "MJ Guptill": [
+        "MJ Guptill",
+        "MJ Guptill (IU/KK/QG)"
+      ],
+      "Mir Hamza": [
+        "Mir Hamza",
+        "Mir Hamza (KK/QG)"
+      ],
+      "Misbah-ul-Haq": [
+        "Misbah-ul-Haq",
+        "Misbah-ul-Haq (IU/PZ)"
+      ],
+      "Mohammad Amir": [
+        "Mohammad Amir",
+        "Mohammad Amir (KK/QG)"
+      ],
+      "Mohammad Asghar": [
+        "Mohammad Asghar",
+        "Mohammad Asghar (PZ)"
+      ],
+      "Mohammad Hafeez": [
+        "Mohammad Hafeez",
+        "Mohammad Hafeez (LQ/PZ/QG)"
+      ],
+      "Mohammad Haris": [
+        "Mohammad Haris",
+        "Mohammad Haris (PZ)"
+      ],
+      "Mohammad Hasnain": [
+        "Mohammad Hasnain",
+        "Mohammad Hasnain (QG)"
+      ],
+      "Mohammad Irfan": [
+        "Mohammad Irfan (IU/MS/PZ/QG)",
+        "Mohammad Irfan (KK/LQ/QG)"
+      ],
+      "Mohammad Nawaz": [
+        "Mohammad Nawaz",
+        "Mohammad Nawaz (KK/QG)"
+      ],
+      "Mohammad Rizwan": [
+        "Mohammad Rizwan",
+        "Mohammad Rizwan (KK/LQ/MS)"
+      ],
+      "Mohammad Sami": [
+        "Mohammad Sami",
+        "Mohammad Sami (IU)"
+      ],
+      "Mohammad Wasim": [
+        "Mohammad Wasim",
+        "Mohammad Wasim (IU/QG)"
+      ],
+      "Naseem Shah": [
+        "Naseem Shah",
+        "Naseem Shah (IU/QG)"
+      ],
+      "R Powell": [
+        "R Powell",
+        "R Powell (PZ)"
+      ],
+      "RR Hendricks": [
+        "RR Hendricks",
+        "RR Hendricks (MS)"
+      ],
+      "RR Rossouw": [
+        "RR Rossouw",
+        "RR Rossouw (MS/QG)"
+      ],
+      "RS Bopara": [
+        "RS Bopara",
+        "RS Bopara (KK/MS/PZ)"
+      ],
+      "Rahat Ali": [
+        "Rahat Ali",
+        "Rahat Ali (LQ/PZ/QG)"
+      ],
+      "Rahmanullah Gurbaz": [
+        "Rahmanullah Gurbaz",
+        "Rahmanullah Gurbaz (IU/MS)"
+      ],
+      "Rashid Khan": [
+        "Rashid Khan",
+        "Rashid Khan (LQ)"
+      ],
+      "Rumman Raees": [
+        "Rumman Raees",
+        "Rumman Raees (IU/MS)"
+      ],
+      "S Lamichhane": [
+        "S Lamichhane",
+        "S Lamichhane (LQ)"
+      ],
+      "S Mahmood": [
+        "S Mahmood",
+        "S Mahmood (PZ)"
+      ],
+      "SE Rutherford": [
+        "SE Rutherford",
+        "SE Rutherford (KK/PZ/QG)"
+      ],
+      "SR Patel": [
+        "SR Patel",
+        "SR Patel (IU/LQ)"
+      ],
+      "SR Watson": [
+        "SR Watson",
+        "SR Watson (IU/QG)"
+      ],
+      "SW Billings": [
+        "SW Billings",
+        "SW Billings (IU/LQ)"
+      ],
+      "Saim Ayub": [
+        "Saim Ayub",
+        "Saim Ayub (PZ/QG)"
+      ],
+      "Salman Irshad": [
+        "Salman Irshad",
+        "Salman Irshad (LQ/PZ)"
+      ],
+      "Sarfaraz Ahmed": [
+        "Sarfaraz Ahmed",
+        "Sarfaraz Ahmed (QG)"
+      ],
+      "Saud Shakeel": [
+        "Saud Shakeel",
+        "Saud Shakeel (QG)"
+      ],
+      "Shadab Khan": [
+        "Shadab Khan",
+        "Shadab Khan (IU)"
+      ],
+      "Shaheen Shah Afridi": [
+        "Shaheen Shah Afridi",
+        "Shaheen Shah Afridi (LQ)"
+      ],
+      "Shahid Afridi": [
+        "Shahid Afridi",
+        "Shahid Afridi (KK/MS/PZ/QG)"
+      ],
+      "Shahnawaz Dahani": [
+        "Shahnawaz Dahani",
+        "Shahnawaz Dahani (MS)"
+      ],
+      "Shan Masood": [
+        "Shan Masood",
+        "Shan Masood (KK/MS)"
+      ],
+      "Sharjeel Khan": [
+        "Sharjeel Khan",
+        "Sharjeel Khan (IU/KK)"
+      ],
+      "Shoaib Malik": [
+        "Shoaib Malik",
+        "Shoaib Malik (KK/MS/PZ)"
+      ],
+      "Sohaib Maqsood": [
+        "Sohaib Maqsood",
+        "Sohaib Maqsood (IU/LQ/MS/PZ)"
+      ],
+      "Sohail Akhtar": [
+        "Sohail Akhtar",
+        "Sohail Akhtar (LQ)"
+      ],
+      "Sohail Tanvir": [
+        "Sohail Tanvir",
+        "Sohail Tanvir (KK/LQ/MS/QG)"
+      ],
+      "T Kohler-Cadmore": [
+        "T Kohler-Cadmore",
+        "T Kohler-Cadmore (PZ/QG)"
+      ],
+      "TH David": [
+        "TH David",
+        "TH David (LQ/MS)"
+      ],
+      "Tamim Iqbal": [
+        "Tamim Iqbal",
+        "Tamim Iqbal (LQ/PZ)"
+      ],
+      "UT Khawaja": [
+        "UT Khawaja",
+        "UT Khawaja (IU)"
+      ],
+      "Umaid Asif": [
+        "Umaid Asif",
+        "Umaid Asif (KK/PZ/QG)"
+      ],
+      "Umar Akmal": [
+        "Umar Akmal",
+        "Umar Akmal (LQ/QG)"
+      ],
+      "Umar Gul": [
+        "Umar Gul",
+        "Umar Gul (MS/QG)"
+      ],
+      "Usama Mir": [
+        "Usama Mir",
+        "Usama Mir (KK/MS)"
+      ],
+      "Usman Khan": [
+        "Usman Khan",
+        "Usman Khan (MS/QG)"
+      ],
+      "Usman Shinwari": [
+        "Usman Shinwari",
+        "Usman Shinwari (KK/LQ/QG)"
+      ],
+      "WCF Smeed": [
+        "WCF Smeed",
+        "WCF Smeed (QG)"
+      ],
+      "Wahab Riaz": [
+        "Wahab Riaz",
+        "Wahab Riaz (PZ)"
+      ],
+      "Waqas Maqsood": [
+        "Waqas Maqsood",
+        "Waqas Maqsood (IU/KK)"
+      ],
+      "Yasir Shah": [
+        "Yasir Shah",
+        "Yasir Shah (LQ/PZ)"
+      ],
+      "Zafar Gohar": [
+        "Zafar Gohar",
+        "Zafar Gohar (IU/LQ)"
+      ],
+      "Zaman Khan": [
+        "Zaman Khan",
+        "Zaman Khan (LQ)"
+      ]
+    },
+    "multiple_coded_labels": {
+      "Mohammad Irfan": [
+        "Mohammad Irfan (IU/MS/PZ/QG)",
+        "Mohammad Irfan (KK/LQ/QG)"
+      ]
+    },
+    "career_pairs": [
+      {
+        "tables": [
+          "B02",
+          "B03"
+        ],
+        "unique_keys_in_both": 100,
+        "ambiguous_keys": 0,
+        "same_match_count": 100
+      },
+      {
+        "tables": [
+          "B02",
+          "W02"
+        ],
+        "unique_keys_in_both": 44,
+        "ambiguous_keys": 0,
+        "same_match_count": 44
+      },
+      {
+        "tables": [
+          "B02",
+          "F01"
+        ],
+        "unique_keys_in_both": 81,
+        "ambiguous_keys": 0,
+        "same_match_count": 81
+      },
+      {
+        "tables": [
+          "B02",
+          "F02"
+        ],
+        "unique_keys_in_both": 32,
+        "ambiguous_keys": 0,
+        "same_match_count": 32
+      },
+      {
+        "tables": [
+          "B03",
+          "W02"
+        ],
+        "unique_keys_in_both": 34,
+        "ambiguous_keys": 0,
+        "same_match_count": 34
+      },
+      {
+        "tables": [
+          "B03",
+          "F01"
+        ],
+        "unique_keys_in_both": 69,
+        "ambiguous_keys": 0,
+        "same_match_count": 69
+      },
+      {
+        "tables": [
+          "B03",
+          "F02"
+        ],
+        "unique_keys_in_both": 20,
+        "ambiguous_keys": 0,
+        "same_match_count": 20
+      },
+      {
+        "tables": [
+          "W02",
+          "F01"
+        ],
+        "unique_keys_in_both": 53,
+        "ambiguous_keys": 0,
+        "same_match_count": 53
+      },
+      {
+        "tables": [
+          "W02",
+          "F02"
+        ],
+        "unique_keys_in_both": 0,
+        "ambiguous_keys": 0,
+        "same_match_count": 0
+      },
+      {
+        "tables": [
+          "F01",
+          "F02"
+        ],
+        "unique_keys_in_both": 8,
+        "ambiguous_keys": 0,
+        "same_match_count": 8
+      }
+    ],
+    "batting_shared_columns": 14,
+    "batting_shared_rows": 100,
+    "career_key_repeats": {
+      "B02": 0,
+      "B03": 0,
+      "W02": 0,
+      "F01": 0,
+      "F02": 0
+    }
+  },
+  "batting": {
+    "name_only_pairs": 195,
+    "unique_pairs": 44,
+    "ambiguous_keys": 0,
+    "exact": 27,
+    "star_only": 17,
+    "other_difference": 0
+  },
+  "fixtures": {
+    "tables": {
+      "B01": {
+        "source_rows": 100,
+        "first": "2016-02-04",
+        "last": "2024-03-10",
+        "keys": 89,
+        "also_in_team_lists": 64,
+        "years": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "single_digit_day_rows": 0
+      },
+      "B04": {
+        "source_rows": 100,
+        "first": "2016-02-08",
+        "last": "2024-03-04",
+        "keys": 77,
+        "also_in_team_lists": 57,
+        "years": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "single_digit_day_rows": 0
+      },
+      "W01": {
+        "source_rows": 100,
+        "first": "2016-02-04",
+        "last": "2024-03-18",
+        "keys": 92,
+        "also_in_team_lists": 79,
+        "years": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "single_digit_day_rows": 0
+      },
+      "T01": {
+        "source_rows": 100,
+        "first": "2016-02-08",
+        "last": "2024-03-10",
+        "keys": 67,
+        "also_in_team_lists": 67,
+        "years": [
+          "2016",
+          "2017",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "single_digit_day_rows": 28
+      },
+      "T02": {
+        "source_rows": 200,
+        "first": "2016-02-04",
+        "last": "2024-03-18",
+        "keys": 169,
+        "also_in_team_lists": 169,
+        "years": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "single_digit_day_rows": 47
+      }
+    },
+    "performance_links": {
+      "B01": {
+        "rows": 100,
+        "fixture_visible": 72,
+        "one_target": 49,
+        "ambiguous": 0,
+        "above_team_runs": 0,
+        "explicit_wickets": 0,
+        "above_team_wickets": 0
+      },
+      "B04": {
+        "rows": 100,
+        "fixture_visible": 74,
+        "one_target": 50,
+        "ambiguous": 0,
+        "above_team_runs": 0,
+        "explicit_wickets": 0,
+        "above_team_wickets": 0
+      },
+      "W01": {
+        "rows": 100,
+        "fixture_visible": 85,
+        "one_target": 73,
+        "ambiguous": 0,
+        "above_team_runs": 0,
+        "explicit_wickets": 33,
+        "above_team_wickets": 0
+      }
+    },
+    "calendar_years": {
+      "2016": {
+        "team_list_keys": 21,
+        "all_dated_keys": 23
+      },
+      "2017": {
+        "team_list_keys": 19,
+        "all_dated_keys": 21
+      },
+      "2018": {
+        "team_list_keys": 29,
+        "all_dated_keys": 33
+      },
+      "2019": {
+        "team_list_keys": 26,
+        "all_dated_keys": 33
+      },
+      "2020": {
+        "team_list_keys": 22,
+        "all_dated_keys": 28
+      },
+      "2021": {
+        "team_list_keys": 27,
+        "all_dated_keys": 32
+      },
+      "2022": {
+        "team_list_keys": 27,
+        "all_dated_keys": 32
+      },
+      "2023": {
+        "team_list_keys": 27,
+        "all_dated_keys": 30
+      },
+      "2024": {
+        "team_list_keys": 21,
+        "all_dated_keys": 26
+      }
+    },
+    "grounds": [
+      "Abu Dhabi",
+      "Dubai (DICS)",
+      "Karachi",
+      "Lahore",
+      "Multan",
+      "Rawalpindi",
+      "Sharjah"
+    ],
+    "team_innings": 300,
+    "team_keys": 219,
+    "one_innings": 138,
+    "two_innings": 81,
+    "outcomes": {
+      "consistent": 215,
+      "tied": 4
+    },
+    "all_dated_keys": 258,
+    "other_keys": 39,
+    "score_ranges": {
+      "T01": [
+        190,
+        262
+      ],
+      "T02": [
+        59,
+        164
+      ]
+    }
+  },
+  "teams": {
+    "comparisons": [
+      {
+        "team": "Islamabad United",
+        "short": "United",
+        "city": "Islamabad",
+        "summary": 56,
+        "timeline": 56,
+        "difference": 0
+      },
+      {
+        "team": "Karachi Kings",
+        "short": "Kings",
+        "city": "Karachi",
+        "summary": 37,
+        "timeline": 37,
+        "difference": 0
+      },
+      {
+        "team": "Lahore Qalandars",
+        "short": "Qalandars",
+        "city": "Lahore",
+        "summary": 41,
+        "timeline": 41,
+        "difference": 0
+      },
+      {
+        "team": "Multan Sultans",
+        "short": "Sultans",
+        "city": "Multan",
+        "summary": 45,
+        "timeline": 45,
+        "difference": 0
+      },
+      {
+        "team": "Peshawar Zalmi",
+        "short": "Zalmi",
+        "city": "Peshawar",
+        "summary": 56,
+        "timeline": 56,
+        "difference": 0
+      },
+      {
+        "team": "Quetta Gladiators",
+        "short": "Gladiators",
+        "city": "Quetta",
+        "summary": 44,
+        "timeline": 43,
+        "difference": 1
+      }
+    ],
+    "unmatched_short_labels": [],
+    "step_count": 278,
+    "bad_steps": [],
+    "timeline_total": 278,
+    "ordinary_wins": 275,
+    "tie_wins": 4,
+    "team_appearances": 564
+  },
+  "validation": {
+    "Batting runs and positive balls faced": {
+      "tested": 450,
+      "exceptions": []
+    },
+    "Batting strike rate": {
+      "tested": 450,
+      "exceptions": []
+    },
+    "Ordered four-digit span": {
+      "tested": 500,
+      "exceptions": []
+    },
+    "Career innings within appearances": {
+      "tested": 494,
+      "exceptions": []
+    },
+    "Innings number 1 or 2": {
+      "tested": 400,
+      "exceptions": []
+    },
+    "Wickets in one bowling innings": {
+      "tested": 100,
+      "exceptions": []
+    },
+    "Economy": {
+      "tested": 200,
+      "exceptions": []
+    },
+    "Career overs agree with balls": {
+      "tested": 100,
+      "exceptions": []
+    },
+    "Keeper dismissals equal catches plus stumpings": {
+      "tested": 22,
+      "exceptions": []
+    },
+    "Score format and explicit wickets": {
+      "tested": 300,
+      "exceptions": []
+    },
+    "Team run rate": {
+      "tested": 300,
+      "exceptions": []
+    },
+    "Team outcomes sum to matches": {
+      "tested": 6,
+      "exceptions": []
+    }
+  }
+}

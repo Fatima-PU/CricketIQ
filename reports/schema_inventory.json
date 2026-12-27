@@ -1,0 +1,1277 @@
+{
+  "source": "https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets",
+  "archive_sha256": "dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59",
+  "table_count": 12,
+  "row_count": 1378,
+  "column_positions": 133,
+  "tables": [
+    {
+      "id": "B01",
+      "path": "Pakistan Super League Datasets/Batting records/Highest individual score.csv",
+      "sha256": "a82940999e68527a77d37ee027798ed98480c95f7574b69531fb8bdc581cdc5c",
+      "grain": "One selected batting innings on the high-score list",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 11,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mins",
+          "pandas_header": "Mins",
+          "inferred_family": "text"
+        },
+        {
+          "position": 4,
+          "source_header": "Balls",
+          "pandas_header": "Balls",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "4s",
+          "pandas_header": "4s",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "6s",
+          "pandas_header": "6s",
+          "inferred_family": "text"
+        },
+        {
+          "position": 7,
+          "source_header": "SR",
+          "pandas_header": "SR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 8,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 9,
+          "source_header": "Opposition",
+          "pandas_header": "Opposition",
+          "inferred_family": "text"
+        },
+        {
+          "position": 10,
+          "source_header": "Ground",
+          "pandas_header": "Ground",
+          "inferred_family": "text"
+        },
+        {
+          "position": 11,
+          "source_header": "Match Date",
+          "pandas_header": "Match Date",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "JJ Roy",
+          "145*",
+          "90",
+          "63",
+          "20",
+          "5",
+          "230.15",
+          "Gladiators",
+          "v Zalmi",
+          "Rawalpindi",
+          "08 Mar 2023"
+        ],
+        [
+          "CA Ingram",
+          "127*",
+          "-",
+          "59",
+          "12",
+          "8",
+          "215.25",
+          "Kings",
+          "v Gladiators",
+          "Sharjah",
+          "24 Feb 2019"
+        ]
+      ]
+    },
+    {
+      "id": "B02",
+      "path": "Pakistan Super League Datasets/Batting records/Most runs by a player.csv",
+      "sha256": "1fbe9bb5eb340b7677669bc34f29c8dff0e3f0dd25ce5586c8ca3de8efdb0e25",
+      "grain": "One listed batter across a reported career span",
+      "encoding": "UTF-8",
+      "rows": 150,
+      "columns": 14,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "NO",
+          "pandas_header": "NO",
+          "inferred_family": "text"
+        },
+        {
+          "position": 6,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "HS",
+          "pandas_header": "HS",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Ave",
+          "pandas_header": "Ave",
+          "inferred_family": "float"
+        },
+        {
+          "position": 9,
+          "source_header": "BF",
+          "pandas_header": "BF",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 10,
+          "source_header": "SR",
+          "pandas_header": "SR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 11,
+          "source_header": "100",
+          "pandas_header": "100",
+          "inferred_family": "text"
+        },
+        {
+          "position": 12,
+          "source_header": "50",
+          "pandas_header": "50",
+          "inferred_family": "text"
+        },
+        {
+          "position": 13,
+          "source_header": "0",
+          "pandas_header": "0",
+          "inferred_family": "text"
+        },
+        {
+          "position": 14,
+          "source_header": "4s",
+          "pandas_header": "4s",
+          "inferred_family": "integer"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Babar Azam (IU/KK/PZ)",
+          "2016-2024",
+          "90",
+          "88",
+          "11",
+          "3504",
+          "115",
+          "45.50",
+          "2750",
+          "127.41",
+          "2",
+          "33",
+          "8",
+          "386"
+        ],
+        [
+          "Fakhar Zaman (LQ)",
+          "2017-2024",
+          "84",
+          "84",
+          "1",
+          "2525",
+          "115",
+          "30.42",
+          "1800",
+          "140.27",
+          "2",
+          "19",
+          "5",
+          "237"
+        ]
+      ]
+    },
+    {
+      "id": "B03",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in PSL history.csv",
+      "sha256": "e1cb888e52c87b547d2628d6bdccf10d802112dbb8de3d9a5a1f2e36f2497bdc",
+      "grain": "One listed batter across a career span on the sixes list",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 15,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "NO",
+          "pandas_header": "NO",
+          "inferred_family": "text"
+        },
+        {
+          "position": 6,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "HS",
+          "pandas_header": "HS",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Ave",
+          "pandas_header": "Ave",
+          "inferred_family": "float"
+        },
+        {
+          "position": 9,
+          "source_header": "BF",
+          "pandas_header": "BF",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 10,
+          "source_header": "SR",
+          "pandas_header": "SR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 11,
+          "source_header": "100",
+          "pandas_header": "100",
+          "inferred_family": "text"
+        },
+        {
+          "position": 12,
+          "source_header": "50",
+          "pandas_header": "50",
+          "inferred_family": "text"
+        },
+        {
+          "position": 13,
+          "source_header": "0",
+          "pandas_header": "0",
+          "inferred_family": "text"
+        },
+        {
+          "position": 14,
+          "source_header": "4s",
+          "pandas_header": "4s",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 15,
+          "source_header": "6s",
+          "pandas_header": "6s",
+          "inferred_family": "integer"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Fakhar Zaman (LQ)",
+          "2017-2024",
+          "84",
+          "84",
+          "1",
+          "2525",
+          "115",
+          "30.42",
+          "1800",
+          "140.27",
+          "2",
+          "19",
+          "5",
+          "237",
+          "104"
+        ],
+        [
+          "Asif Ali (IU/PZ)",
+          "2016-2024",
+          "82",
+          "72",
+          "18",
+          "1202",
+          "75",
+          "22.25",
+          "768",
+          "156.51",
+          "-",
+          "3",
+          "3",
+          "70",
+          "90"
+        ]
+      ]
+    },
+    {
+      "id": "B04",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in an innings.csv",
+      "sha256": "6bc29783c182d246d923ddbffd7cd235523d4c359af8726883c01f2b0a45d703",
+      "grain": "One selected batting innings on the sixes list",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 11,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 3,
+          "source_header": "Mins",
+          "pandas_header": "Mins",
+          "inferred_family": "text"
+        },
+        {
+          "position": 4,
+          "source_header": "Balls",
+          "pandas_header": "Balls",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "4s",
+          "pandas_header": "4s",
+          "inferred_family": "text"
+        },
+        {
+          "position": 6,
+          "source_header": "6s",
+          "pandas_header": "6s",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "SR",
+          "pandas_header": "SR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 8,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 9,
+          "source_header": "Opposition",
+          "pandas_header": "Opposition",
+          "inferred_family": "text"
+        },
+        {
+          "position": 10,
+          "source_header": "Ground",
+          "pandas_header": "Ground",
+          "inferred_family": "text"
+        },
+        {
+          "position": 11,
+          "source_header": "Match Date",
+          "pandas_header": "Match Date",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "BR Dunk",
+          "99",
+          "-",
+          "40",
+          "3",
+          "12",
+          "247.50",
+          "Qalandars",
+          "v Kings",
+          "Lahore",
+          "08 Mar 2020"
+        ],
+        [
+          "BR Dunk",
+          "93",
+          "-",
+          "43",
+          "3",
+          "10",
+          "216.27",
+          "Qalandars",
+          "v Gladiators",
+          "Lahore",
+          "03 Mar 2020"
+        ]
+      ]
+    },
+    {
+      "id": "W01",
+      "path": "Pakistan Super League Datasets/Bowling records/Best bowling figures in an innings in PSL.csv",
+      "sha256": "4d94f1eaaa272978353c0105739388830ec8c248c761868f381f37eaf4ffc29a",
+      "grain": "One selected bowling performance in an innings",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 11,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Overs",
+          "pandas_header": "Overs",
+          "inferred_family": "float"
+        },
+        {
+          "position": 3,
+          "source_header": "Mdns",
+          "pandas_header": "Mdns",
+          "inferred_family": "text"
+        },
+        {
+          "position": 4,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Wkts",
+          "pandas_header": "Wkts",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Econ",
+          "pandas_header": "Econ",
+          "inferred_family": "float"
+        },
+        {
+          "position": 7,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 9,
+          "source_header": "Opposition",
+          "pandas_header": "Opposition",
+          "inferred_family": "text"
+        },
+        {
+          "position": 10,
+          "source_header": "Ground",
+          "pandas_header": "Ground",
+          "inferred_family": "text"
+        },
+        {
+          "position": 11,
+          "source_header": "Match Date",
+          "pandas_header": "Match Date",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "RS Bopara",
+          "4.0",
+          "-",
+          "16",
+          "6",
+          "4.00",
+          "Kings",
+          "2",
+          "v Qalandars",
+          "Sharjah",
+          "12 Feb 2016"
+        ],
+        [
+          "Faheem Ashraf",
+          "4.0",
+          "-",
+          "19",
+          "6",
+          "4.75",
+          "United",
+          "2",
+          "v Qalandars",
+          "Karachi",
+          "09 Mar 2019"
+        ]
+      ]
+    },
+    {
+      "id": "W02",
+      "path": "Pakistan Super League Datasets/Bowling records/Most wickets in PSL.csv",
+      "sha256": "712af5a2d57354b96dcd919890543d3ea12fe9066f1b40897cdf33c16db5ff74",
+      "grain": "One listed bowler across a reported career span",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 15,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Balls",
+          "pandas_header": "Balls",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Overs",
+          "pandas_header": "Overs",
+          "inferred_family": "float"
+        },
+        {
+          "position": 7,
+          "source_header": "Mdns",
+          "pandas_header": "Mdns",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Runs",
+          "pandas_header": "Runs",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 9,
+          "source_header": "Wkts",
+          "pandas_header": "Wkts",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 10,
+          "source_header": "BBI",
+          "pandas_header": "BBI",
+          "inferred_family": "text"
+        },
+        {
+          "position": 11,
+          "source_header": "Ave",
+          "pandas_header": "Ave",
+          "inferred_family": "float"
+        },
+        {
+          "position": 12,
+          "source_header": "Econ",
+          "pandas_header": "Econ",
+          "inferred_family": "float"
+        },
+        {
+          "position": 13,
+          "source_header": "SR",
+          "pandas_header": "SR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 14,
+          "source_header": "4",
+          "pandas_header": "4",
+          "inferred_family": "text"
+        },
+        {
+          "position": 15,
+          "source_header": "5",
+          "pandas_header": "5",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Wahab Riaz (PZ)",
+          "2016-2023",
+          "88",
+          "87",
+          "1973",
+          "328.5",
+          "3",
+          "2563",
+          "113",
+          "4/17",
+          "22.68",
+          "7.79",
+          "17.46",
+          "1",
+          "-"
+        ],
+        [
+          "Hasan Ali (IU/KK/PZ)",
+          "2016-2024",
+          "82",
+          "81",
+          "1852",
+          "308.4",
+          "2",
+          "2480",
+          "108",
+          "4/15",
+          "22.96",
+          "8.03",
+          "17.14",
+          "4",
+          "-"
+        ]
+      ]
+    },
+    {
+      "id": "F01",
+      "path": "Pakistan Super League Datasets/Fielding records/Most catches in PSL.csv",
+      "sha256": "ad8341196d9f11cb8d6c9da168392729d8e3c0f50c21f12a32b3b458e0a068c9",
+      "grain": "One listed fielder across a reported career span",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 7,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Ct",
+          "pandas_header": "Ct",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Max",
+          "pandas_header": "Max",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "Ct/Inn",
+          "pandas_header": "Ct/Inn",
+          "inferred_family": "float"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Babar Azam (IU/KK/PZ)",
+          "2016-2024",
+          "90",
+          "89",
+          "47",
+          "4",
+          "0.528"
+        ],
+        [
+          "KA Pollard (KK/MS/PZ)",
+          "2017-2024",
+          "53",
+          "52",
+          "42",
+          "4",
+          "0.807"
+        ]
+      ]
+    },
+    {
+      "id": "F02",
+      "path": "Pakistan Super League Datasets/Fielding records/Most dismissals by a Wicket-keeper in PSL.csv",
+      "sha256": "cbb1d1f363f6a9ae94321dd7de12b2f92c1a1c124c4690cfd351f654a1cf179e",
+      "grain": "One listed wicketkeeper across a reported career span",
+      "encoding": "UTF-8",
+      "rows": 44,
+      "columns": 9,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Player",
+          "pandas_header": "Player",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Dis",
+          "pandas_header": "Dis",
+          "inferred_family": "text"
+        },
+        {
+          "position": 6,
+          "source_header": "Ct",
+          "pandas_header": "Ct",
+          "inferred_family": "text"
+        },
+        {
+          "position": 7,
+          "source_header": "St",
+          "pandas_header": "St",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Max Dis Inns",
+          "pandas_header": "Max Dis Inns",
+          "inferred_family": "text"
+        },
+        {
+          "position": 9,
+          "source_header": "Dis/Inn",
+          "pandas_header": "Dis/Inn",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Mohammad Rizwan (KK/LQ/MS)",
+          "2016-2024",
+          "83",
+          "80",
+          "83",
+          "68",
+          "15",
+          "4 (3ct 1st)",
+          "1.037"
+        ],
+        [
+          "Kamran Akmal (PZ)",
+          "2016-2022",
+          "75",
+          "72",
+          "62",
+          "53",
+          "9",
+          "4 (4ct 0st)",
+          "0.861"
+        ]
+      ]
+    },
+    {
+      "id": "T01",
+      "path": "Pakistan Super League Datasets/Team records/Highest totals.csv",
+      "sha256": "cfd10f43fb7ab81fdec93630dad9134bef51d7d8fcd01f59300b2909b9b75558",
+      "grain": "One team innings on the high-score list",
+      "encoding": "UTF-8",
+      "rows": 100,
+      "columns": 9,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Score",
+          "pandas_header": "Score",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Overs",
+          "pandas_header": "Overs",
+          "inferred_family": "float"
+        },
+        {
+          "position": 4,
+          "source_header": "RR",
+          "pandas_header": "RR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 5,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Opposition",
+          "pandas_header": "Opposition",
+          "inferred_family": "text"
+        },
+        {
+          "position": 7,
+          "source_header": "Ground",
+          "pandas_header": "Ground",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Result",
+          "pandas_header": "Result",
+          "inferred_family": "text"
+        },
+        {
+          "position": 9,
+          "source_header": "Match Date",
+          "pandas_header": "Match Date",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Sultans",
+          "262/3",
+          "20.0",
+          "13.10",
+          "1",
+          "v Gladiators",
+          "Rawalpindi",
+          "won",
+          "11 Mar 2023"
+        ],
+        [
+          "Gladiators",
+          "253/8",
+          "20.0",
+          "12.65",
+          "2",
+          "v Sultans",
+          "Rawalpindi",
+          "lost",
+          "11 Mar 2023"
+        ]
+      ]
+    },
+    {
+      "id": "T02",
+      "path": "Pakistan Super League Datasets/Team records/Lowest totals.csv",
+      "sha256": "2694bc241bafcf7fe5fd42e340559ebe5608752709cde673315cd351531d7553",
+      "grain": "One team innings on the low-score list",
+      "encoding": "UTF-8",
+      "rows": 200,
+      "columns": 9,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Score",
+          "pandas_header": "Score",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Overs",
+          "pandas_header": "Overs",
+          "inferred_family": "float"
+        },
+        {
+          "position": 4,
+          "source_header": "RR",
+          "pandas_header": "RR",
+          "inferred_family": "float"
+        },
+        {
+          "position": 5,
+          "source_header": "Inns",
+          "pandas_header": "Inns",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Opposition",
+          "pandas_header": "Opposition",
+          "inferred_family": "text"
+        },
+        {
+          "position": 7,
+          "source_header": "Ground",
+          "pandas_header": "Ground",
+          "inferred_family": "text"
+        },
+        {
+          "position": 8,
+          "source_header": "Result",
+          "pandas_header": "Result",
+          "inferred_family": "text"
+        },
+        {
+          "position": 9,
+          "source_header": "Match Date",
+          "pandas_header": "Match Date",
+          "inferred_family": "text"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Qalandars",
+          "59",
+          "10.2",
+          "5.70",
+          "1",
+          "v Zalmi",
+          "Dubai (DICS)",
+          "lost",
+          "12 Feb 2017"
+        ],
+        [
+          "Gladiators",
+          "73",
+          "12.1",
+          "6.00",
+          "2",
+          "v Sultans",
+          "Abu Dhabi",
+          "lost",
+          "16 Jun 2021"
+        ]
+      ]
+    },
+    {
+      "id": "T03",
+      "path": "Pakistan Super League Datasets/Team records/Result summary of teams.csv",
+      "sha256": "185159b16b98c6ef34740f183fc7c09e2c190569c7c0a17425bfa09a0d3559b4",
+      "grain": "One franchise across a reported span",
+      "encoding": "UTF-8",
+      "rows": 6,
+      "columns": 15,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "Team",
+          "pandas_header": "Team",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Span",
+          "pandas_header": "Span",
+          "inferred_family": "text"
+        },
+        {
+          "position": 3,
+          "source_header": "Mat",
+          "pandas_header": "Mat",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Won",
+          "pandas_header": "Won",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Lost",
+          "pandas_header": "Lost",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Draw",
+          "pandas_header": "Draw",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "Tied",
+          "pandas_header": "Tied",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 8,
+          "source_header": "Tie+W",
+          "pandas_header": "Tie+W",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 9,
+          "source_header": "Tie+L",
+          "pandas_header": "Tie+L",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 10,
+          "source_header": "NR",
+          "pandas_header": "NR",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 11,
+          "source_header": "W/L",
+          "pandas_header": "W/L",
+          "inferred_family": "float"
+        },
+        {
+          "position": 12,
+          "source_header": "%W",
+          "pandas_header": "%W",
+          "inferred_family": "float"
+        },
+        {
+          "position": 13,
+          "source_header": "%L",
+          "pandas_header": "%L",
+          "inferred_family": "float"
+        },
+        {
+          "position": 14,
+          "source_header": "%D",
+          "pandas_header": "%D",
+          "inferred_family": "float"
+        },
+        {
+          "position": 15,
+          "source_header": "%",
+          "pandas_header": "%",
+          "inferred_family": "float"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Islamabad United",
+          "2016-2024",
+          "100",
+          "55",
+          "44",
+          "0",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1.25",
+          "55.00",
+          "44.00",
+          "0.00",
+          "55.50"
+        ],
+        [
+          "Karachi Kings",
+          "2016-2024",
+          "95",
+          "36",
+          "55",
+          "0",
+          "0",
+          "1",
+          "1",
+          "2",
+          "0.654",
+          "37.89",
+          "57.89",
+          "0.00",
+          "39.78"
+        ]
+      ]
+    },
+    {
+      "id": "L01",
+      "path": "Pakistan Super League Datasets/Timeline data/Most match wins in PSL.csv",
+      "sha256": "9bde25ed00785e79b0d0477e7567b99d1737b1a3d86449eb399237d4239d72ca",
+      "grain": "One numbered step with six cumulative team win counts",
+      "encoding": "UTF-8",
+      "rows": 278,
+      "columns": 7,
+      "fields": [
+        {
+          "position": 1,
+          "source_header": "",
+          "pandas_header": "Unnamed: 0",
+          "inferred_family": "text"
+        },
+        {
+          "position": 2,
+          "source_header": "Quetta",
+          "pandas_header": "Quetta",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 3,
+          "source_header": "Karachi",
+          "pandas_header": "Karachi",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 4,
+          "source_header": "Peshawar",
+          "pandas_header": "Peshawar",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 5,
+          "source_header": "Islamabad",
+          "pandas_header": "Islamabad",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 6,
+          "source_header": "Lahore",
+          "pandas_header": "Lahore",
+          "inferred_family": "integer"
+        },
+        {
+          "position": 7,
+          "source_header": "Multan",
+          "pandas_header": "Multan",
+          "inferred_family": "integer"
+        }
+      ],
+      "sample_rows": [
+        [
+          "Match # 1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "Match # 2",
+          "1",
+          "1",
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3653 @@
+{
+  "source": "https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets",
+  "archive_sha256": "dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59",
+  "other_marker_list": [
+    "--",
+    "<na>",
+    "?",
+    "n.a.",
+    "n/a",
+    "na",
+    "nan",
+    "nil",
+    "none",
+    "null",
+    "–",
+    "—"
+  ],
+  "totals": {
+    "files": 12,
+    "cells": 14232,
+    "rows": 1378,
+    "columns": 133,
+    "columns_with_dash": 21,
+    "counts": {
+      "empty": 0,
+      "space_only": 0,
+      "blank": 0,
+      "dash": 866,
+      "other_marker": 0,
+      "edge_space": 0,
+      "repeated_space": 0
+    },
+    "pct": {
+      "empty": 0.0,
+      "space_only": 0.0,
+      "blank": 0.0,
+      "dash": 6.0849,
+      "other_marker": 0.0,
+      "edge_space": 0.0,
+      "repeated_space": 0.0
+    },
+    "rows_with_dash": 552,
+    "exact_duplicate_extras": 0,
+    "records_in_duplicate_groups": 0,
+    "duplicate_groups": 0,
+    "rows_with_dash_pct": 40.0581,
+    "exact_duplicate_pct": 0.0
+  },
+  "same_header_pairs": [
+    {
+      "left": "B01",
+      "right": "B04",
+      "shared_distinct_rows": 27,
+      "first_record_pairs": [
+        [
+          3,
+          16
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          10,
+          15
+        ],
+        [
+          18,
+          12
+        ],
+        [
+          20,
+          19
+        ],
+        [
+          26,
+          42
+        ],
+        [
+          30,
+          14
+        ],
+        [
+          31,
+          3
+        ],
+        [
+          34,
+          33
+        ],
+        [
+          35,
+          6
+        ],
+        [
+          36,
+          2
+        ],
+        [
+          38,
+          53
+        ],
+        [
+          40,
+          4
+        ],
+        [
+          48,
+          29
+        ],
+        [
+          52,
+          59
+        ],
+        [
+          55,
+          78
+        ],
+        [
+          60,
+          26
+        ],
+        [
+          62,
+          37
+        ],
+        [
+          71,
+          36
+        ],
+        [
+          84,
+          25
+        ],
+        [
+          85,
+          60
+        ],
+        [
+          89,
+          17
+        ],
+        [
+          97,
+          30
+        ],
+        [
+          98,
+          31
+        ],
+        [
+          99,
+          9
+        ]
+      ]
+    },
+    {
+      "left": "T01",
+      "right": "T02",
+      "shared_distinct_rows": 0,
+      "first_record_pairs": []
+    }
+  ],
+  "tables": [
+    {
+      "id": "B01",
+      "path": "Pakistan Super League Datasets/Batting records/Highest individual score.csv",
+      "sha256": "a82940999e68527a77d37ee027798ed98480c95f7574b69531fb8bdc581cdc5c",
+      "grain": "One selected batting innings on the high-score list",
+      "rows": 100,
+      "columns": 11,
+      "cells": 1100,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 55,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 5.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 55,
+      "rows_with_dash_pct": 55.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mins",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 54,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 54.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Balls",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "4s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "6s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 1,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 1.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "SR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Opposition",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "Ground",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "Match Date",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "path": "Pakistan Super League Datasets/Batting records/Most runs by a player.csv",
+      "sha256": "1fbe9bb5eb340b7677669bc34f29c8dff0e3f0dd25ce5586c8ca3de8efdb0e25",
+      "grain": "One listed batter across a reported career span",
+      "rows": 150,
+      "columns": 14,
+      "cells": 2100,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 252,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 12.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 137,
+      "rows_with_dash_pct": 91.3333,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "NO",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 24,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 16.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "HS",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Ave",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "BF",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "SR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "100",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 135,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 90.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 12,
+          "header": "50",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 44,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 29.3333,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 13,
+          "header": "0",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 49,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 32.6667,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 14,
+          "header": "4s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in PSL history.csv",
+      "sha256": "e1cb888e52c87b547d2628d6bdccf10d802112dbb8de3d9a5a1f2e36f2497bdc",
+      "grain": "One listed batter across a career span on the sixes list",
+      "rows": 100,
+      "columns": 15,
+      "cells": 1500,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 131,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 8.7333,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 88,
+      "rows_with_dash_pct": 88.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "NO",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 10,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 10.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "HS",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Ave",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "BF",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "SR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "100",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 86,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 86.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 12,
+          "header": "50",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 17,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 17.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 13,
+          "header": "0",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 18,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 18.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 14,
+          "header": "4s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 15,
+          "header": "6s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "path": "Pakistan Super League Datasets/Batting records/Most sixes in an innings.csv",
+      "sha256": "6bc29783c182d246d923ddbffd7cd235523d4c359af8726883c01f2b0a45d703",
+      "grain": "One selected batting innings on the sixes list",
+      "rows": 100,
+      "columns": 11,
+      "cells": 1100,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 73,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 6.6364,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 69,
+      "rows_with_dash_pct": 69.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mins",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 69,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 69.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Balls",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "4s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 4,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 4.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "6s",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "SR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Opposition",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "Ground",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "Match Date",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "W01",
+      "path": "Pakistan Super League Datasets/Bowling records/Best bowling figures in an innings in PSL.csv",
+      "sha256": "4d94f1eaaa272978353c0105739388830ec8c248c761868f381f37eaf4ffc29a",
+      "grain": "One selected bowling performance in an innings",
+      "rows": 100,
+      "columns": 11,
+      "cells": 1100,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 86,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 7.8182,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 86,
+      "rows_with_dash_pct": 86.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Overs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mdns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 86,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 86.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Wkts",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Econ",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Opposition",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "Ground",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "Match Date",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "W02",
+      "path": "Pakistan Super League Datasets/Bowling records/Most wickets in PSL.csv",
+      "sha256": "712af5a2d57354b96dcd919890543d3ea12fe9066f1b40897cdf33c16db5ff74",
+      "grain": "One listed bowler across a reported career span",
+      "rows": 100,
+      "columns": 15,
+      "cells": 1500,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 211,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 14.0667,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 95,
+      "rows_with_dash_pct": 95.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Balls",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Overs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Mdns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 60,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 60.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Runs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Wkts",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "BBI",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "Ave",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 12,
+          "header": "Econ",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 13,
+          "header": "SR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 14,
+          "header": "4",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 64,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 64.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 15,
+          "header": "5",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 87,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 87.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "path": "Pakistan Super League Datasets/Fielding records/Most catches in PSL.csv",
+      "sha256": "ad8341196d9f11cb8d6c9da168392729d8e3c0f50c21f12a32b3b458e0a068c9",
+      "grain": "One listed fielder across a reported career span",
+      "rows": 100,
+      "columns": 7,
+      "cells": 700,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 0,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 0.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 0,
+      "rows_with_dash_pct": 0.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Ct",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Max",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Ct/Inn",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "path": "Pakistan Super League Datasets/Fielding records/Most dismissals by a Wicket-keeper in PSL.csv",
+      "sha256": "cbb1d1f363f6a9ae94321dd7de12b2f92c1a1c124c4690cfd351f654a1cf179e",
+      "grain": "One listed wicketkeeper across a reported career span",
+      "rows": 44,
+      "columns": 9,
+      "cells": 396,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 58,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 14.6465,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 22,
+      "rows_with_dash_pct": 50.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Player",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Dis",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 9,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 20.4545,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Ct",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 10,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 22.7273,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "St",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 21,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 47.7273,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Max Dis Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 9,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 20.4545,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Dis/Inn",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 9,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 20.4545,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "T01",
+      "path": "Pakistan Super League Datasets/Team records/Highest totals.csv",
+      "sha256": "cfd10f43fb7ab81fdec93630dad9134bef51d7d8fcd01f59300b2909b9b75558",
+      "grain": "One team innings on the high-score list",
+      "rows": 100,
+      "columns": 9,
+      "cells": 900,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 0,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 0.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 0,
+      "rows_with_dash_pct": 0.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Score",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Overs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "RR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Opposition",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Ground",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Result",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Match Date",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "T02",
+      "path": "Pakistan Super League Datasets/Team records/Lowest totals.csv",
+      "sha256": "2694bc241bafcf7fe5fd42e340559ebe5608752709cde673315cd351531d7553",
+      "grain": "One team innings on the low-score list",
+      "rows": 200,
+      "columns": 9,
+      "cells": 1800,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 0,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 0.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 0,
+      "rows_with_dash_pct": 0.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Score",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Overs",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "RR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Inns",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Opposition",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Ground",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Result",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Match Date",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "T03",
+      "path": "Pakistan Super League Datasets/Team records/Result summary of teams.csv",
+      "sha256": "185159b16b98c6ef34740f183fc7c09e2c190569c7c0a17425bfa09a0d3559b4",
+      "grain": "One franchise across a reported span",
+      "rows": 6,
+      "columns": 15,
+      "cells": 90,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 0,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 0.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 0,
+      "rows_with_dash_pct": 0.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "Team",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Span",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Mat",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Won",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Lost",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Draw",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Tied",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 8,
+          "header": "Tie+W",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 9,
+          "header": "Tie+L",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 10,
+          "header": "NR",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 11,
+          "header": "W/L",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 12,
+          "header": "%W",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 13,
+          "header": "%L",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 14,
+          "header": "%D",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 15,
+          "header": "%",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    },
+    {
+      "id": "L01",
+      "path": "Pakistan Super League Datasets/Timeline data/Most match wins in PSL.csv",
+      "sha256": "9bde25ed00785e79b0d0477e7567b99d1737b1a3d86449eb399237d4239d72ca",
+      "grain": "One numbered step with six cumulative team win counts",
+      "rows": 278,
+      "columns": 7,
+      "cells": 1946,
+      "counts": {
+        "empty": 0,
+        "space_only": 0,
+        "blank": 0,
+        "dash": 0,
+        "other_marker": 0,
+        "edge_space": 0,
+        "repeated_space": 0
+      },
+      "pct": {
+        "empty": 0.0,
+        "space_only": 0.0,
+        "blank": 0.0,
+        "dash": 0.0,
+        "other_marker": 0.0,
+        "edge_space": 0.0,
+        "repeated_space": 0.0
+      },
+      "rows_with_dash": 0,
+      "rows_with_dash_pct": 0.0,
+      "exact_duplicate_extras": 0,
+      "exact_duplicate_pct": 0.0,
+      "records_in_duplicate_groups": 0,
+      "duplicate_groups": 0,
+      "fields": [
+        {
+          "position": 1,
+          "header": "",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 2,
+          "header": "Quetta",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 3,
+          "header": "Karachi",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 4,
+          "header": "Peshawar",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 5,
+          "header": "Islamabad",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 6,
+          "header": "Lahore",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        },
+        {
+          "position": 7,
+          "header": "Multan",
+          "counts": {
+            "empty": 0,
+            "space_only": 0,
+            "blank": 0,
+            "dash": 0,
+            "other_marker": 0,
+            "edge_space": 0,
+            "repeated_space": 0
+          },
+          "pct": {
+            "empty": 0.0,
+            "space_only": 0.0,
+            "blank": 0.0,
+            "dash": 0.0,
+            "other_marker": 0.0,
+            "edge_space": 0.0,
+            "repeated_space": 0.0
+          },
+          "other_tokens": {}
+        }
+      ]
+    }
+  ]
+}

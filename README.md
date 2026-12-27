@@ -1,11 +1,12 @@
 # CricketIQ | PSL Cricket Performance & Match Intelligence
 
-**Introduction to Data Science · Individual semester project**  
+**Introduction to Data Science · Individual semester project**
+
 Instructor — Dr. Muhammad Nadeem Majeed
 
 CricketIQ aims to help fans compare Pakistan Super League teams and players, interpret a pre-match forecast and find evidence for season-specific rules. The planned dashboard and assistant will use the same Python functions for statistics.
 
-**Step 01 is verified.** The repository currently contains an importable Python package, two smoke tests and project documentation. The dataset audit, dashboard, prediction model and assistant are future work. See the [task board](docs/STATUS.md) for evidence and scope.
+**Current scope.** The [consolidated dataset audit](reports/data_audit.md) explains what the twelve assigned files support. The records cover selected innings, rankings, team spans and cumulative steps. Complete seasons and general winner probabilities remain unsupported. See the [task board](docs/STATUS.md) for progress on the application and prediction scope.
 
 ## Check an existing Windows setup
 
@@ -16,7 +17,7 @@ Open PowerShell in the folder containing `AGENTS.md` and `requirements.txt`. If 
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-The reference run reported no broken requirements and two passing tests. [The tests](tests/test_smoke.py) check that Python and the installed packages use this checkout's environment, that the local backend imports correctly, and that NumPy and pandas produce the expected sum and mean. They need no dataset, service or API key.
+The original Windows foundation check reported no broken requirements and two passing [smoke tests](tests/test_smoke.py). The Step 02.6 Windows run passed 48 tests and four subtests, including the two smoke tests. The regression suite uses isolated examples. Run the separate archive check below to verify the actual dataset and reports.
 
 ## Set up a fresh checkout
 
@@ -32,12 +33,59 @@ Then run the two checks above. Using the executable directly avoids activation s
 
 [requirements.txt](requirements.txt) pins pandas 3.1.2 for tables, NumPy 2.5.5 for numerical work and pytest 9.2.0 for tests. The pins match the working Windows installation. A clean reinstall from the file remains untested. Transitive dependencies may vary.
 
+## Set up and inspect the assigned data
+
+Use [Muhammad Khalid's Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets). Keep the original ZIP outside Git. The [source record](docs/DATA_SOURCE.md) identifies the exact edition by archive hash. The [manifest](docs/dataset_manifest.json) lists each file hash and the meaning of one row.
+
+For a fresh checkout, provide the path to the original download once. The script creates missing files and preserves identical files. A different archive or a conflicting file stops extraction.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.setup_dataset --archive "$HOME\Downloads\dataset.zip"
+```
+
+For an existing checkout, run these commands from the project root. No archive is needed when all extracted files are present.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.setup_dataset
+.\.venv\Scripts\python.exe -B -m analysis.compile_audit --check
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The [consolidation script](analysis/compile_audit.py) reruns the schema, quality, relationship and feasibility checks against the original CSVs. It compares four report pairs, checks the consistency of the counts, then verifies the consolidated Markdown. Its `--write` option only creates the final report if missing. A changed supporting file stops the check. Run the [audit tests](tests/test_dataset_audit.py) with the rest of the suite.
+
+For a focused check, `python -m analysis.inspect_dataset --check` verifies the [schema report](reports/dataset_schema.md) and [JSON inventory](reports/schema_inventory.json). The four individual modules accept `--write` to create absent reports. Review any differences before proceeding.
+
+## How to review the audit
+
+Start with section 3 of the [audit](reports/data_audit.md). The five dated lists have 258 candidate keys. Of those, 219 appear in a team list, and 215 have provisional winner labels. These populations apply to the selected records only. Quetta wins remain inconsistent across two sources. No prediction model has been trained.
+
+The source ZIP, original CSVs and environment remain local. The schema reports include two example records per CSV. See [source documentation](docs/DATA_SOURCE.md) for provenance and the limits on reuse.
+
+## Check data quality
+
+The [quality report](reports/data_quality.md) summarizes blanks, whitespace, literal dashes, possible missing-value markers and exact duplicates. Its [JSON companion](reports/data_quality.json) covers all 133 column positions. The [profiler](analysis/audit_quality.py) reads text as supplied and verifies all file hashes before and after inspection.
+
+From the project environment, run `python -m analysis.audit_quality` for a console summary. Use `--check` to reproduce and compare the reports or `--write` to create missing reports. Existing differences are preserved for review. A dash has no uniform interpretation across these files. No values were imputed and no rows were removed.
+
+## Check relationships between tables
+
+The [relationship report](reports/relationships.md) covers calendar dates, labels, candidate joins, cricket value checks and the win discrepancy. Its [JSON companion](reports/relationships.json) includes per-table, per-year and identity diagnostics. The [audit module](analysis/audit_relationships.py) compares the source tables in memory. It leaves each original record in its own file.
+
+From the project environment, run `python -m analysis.audit_relationships` for a summary. Use `--check` to compare the generated reports or `--write` to create absent reports. A passing reproduction check can include a review warning. Quetta has 44 wins in the team summary and 43 at the last timeline step. The record lists cannot resolve that difference.
+
+## Check dashboard and prediction feasibility
+
+The [feasibility report](reports/feasibility.md) maps proposed KPIs, ten EDA questions, filter limits and assistant routes to the assigned files. The [JSON companion](reports/feasibility.json) provides the counts and checked headers. Use `python -m analysis.audit_feasibility --check` to reproduce both, or `--write` to create missing reports. Existing differences require review.
+
+The two team lists contain 300 innings. Of 219 candidate fixtures, 215 have a provisional winner and four are tied. The records omit the middle of the score distribution. The proposed 167 earlier and 48 later cases illustrate a possible classroom split. These counts establish neither accuracy nor a general PSL forecast.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
-| `backend/` and `tests/` | Python package and smoke tests |
-| `analysis/` | Reserved for analytical scripts |
+| `backend/` and `tests/` | Python package, smoke tests and dataset tests |
+| `scripts/` | Local archive extraction and file verification |
+| `analysis/` | Reproducible CSV inspection |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
 | `docs/` and `steps/` | Project records and student task cards |
@@ -46,9 +94,9 @@ Then run the two checks above. Using the executable directly avoids activation s
 ## Planned design
 
 - Pandas and NumPy will prepare data for Matplotlib and Seaborn analysis. FastAPI will serve filtered results to React and Recharts.
-- Scikit-learn will compare a Random Forest with a baseline on later matches. Forecast inputs must be known before the toss.
-- LangChain and FAISS will retrieve cited background material. Exact player and season statistics will come from the analytics API.
+- A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
+- LangChain and FAISS will retrieve cited background material. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 
 ## Project records
 
-See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [candidate metrics](docs/METRICS.md). The course dataset and its coverage still require confirmation.
+See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [candidate metrics](docs/METRICS.md). The audit is consolidated. The instructor's decision on a limited classroom model is pending.

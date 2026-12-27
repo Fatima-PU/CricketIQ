@@ -1,0 +1,561 @@
+{
+  "source": "https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets",
+  "archive_sha256": "dd0d9aa53126932f36f1ed8d79ae856317f453482ef8c1f74c42474b34edfd59",
+  "sources": {
+    "B01": {
+      "file": "Pakistan Super League Datasets/Batting records/Highest individual score.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Runs",
+        "Balls",
+        "SR",
+        "Team",
+        "Opposition",
+        "Ground",
+        "Match Date"
+      ]
+    },
+    "B02": {
+      "file": "Pakistan Super League Datasets/Batting records/Most runs by a player.csv",
+      "rows": 150,
+      "checked_headers": [
+        "Player",
+        "Span",
+        "Mat",
+        "Inns",
+        "NO",
+        "Runs",
+        "BF",
+        "Ave",
+        "SR"
+      ]
+    },
+    "B03": {
+      "file": "Pakistan Super League Datasets/Batting records/Most sixes in PSL history.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Span",
+        "Runs",
+        "6s"
+      ]
+    },
+    "B04": {
+      "file": "Pakistan Super League Datasets/Batting records/Most sixes in an innings.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Runs",
+        "6s",
+        "Balls",
+        "Team",
+        "Opposition",
+        "Ground",
+        "Match Date"
+      ]
+    },
+    "W01": {
+      "file": "Pakistan Super League Datasets/Bowling records/Best bowling figures in an innings in PSL.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Overs",
+        "Runs",
+        "Wkts",
+        "Econ",
+        "Team",
+        "Inns",
+        "Opposition",
+        "Ground",
+        "Match Date"
+      ]
+    },
+    "W02": {
+      "file": "Pakistan Super League Datasets/Bowling records/Most wickets in PSL.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Span",
+        "Mat",
+        "Balls",
+        "Overs",
+        "Wkts",
+        "Runs",
+        "Econ"
+      ]
+    },
+    "F01": {
+      "file": "Pakistan Super League Datasets/Fielding records/Most catches in PSL.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Player",
+        "Span",
+        "Ct",
+        "Ct/Inn"
+      ]
+    },
+    "F02": {
+      "file": "Pakistan Super League Datasets/Fielding records/Most dismissals by a Wicket-keeper in PSL.csv",
+      "rows": 44,
+      "checked_headers": [
+        "Player",
+        "Span",
+        "Dis",
+        "Ct",
+        "St"
+      ]
+    },
+    "T01": {
+      "file": "Pakistan Super League Datasets/Team records/Highest totals.csv",
+      "rows": 100,
+      "checked_headers": [
+        "Match Date",
+        "Ground",
+        "Team",
+        "Opposition",
+        "Inns",
+        "Score",
+        "Overs",
+        "RR",
+        "Result"
+      ]
+    },
+    "T02": {
+      "file": "Pakistan Super League Datasets/Team records/Lowest totals.csv",
+      "rows": 200,
+      "checked_headers": [
+        "Match Date",
+        "Ground",
+        "Team",
+        "Opposition",
+        "Inns",
+        "Score",
+        "Overs",
+        "RR",
+        "Result"
+      ]
+    },
+    "T03": {
+      "file": "Pakistan Super League Datasets/Team records/Result summary of teams.csv",
+      "rows": 6,
+      "checked_headers": [
+        "Team",
+        "Span",
+        "Mat",
+        "Won",
+        "Lost",
+        "Tie+W",
+        "Tie+L",
+        "NR"
+      ]
+    },
+    "L01": {
+      "file": "Pakistan Super League Datasets/Timeline data/Most match wins in PSL.csv",
+      "rows": 278,
+      "checked_headers": [
+        "",
+        "Quetta",
+        "Karachi",
+        "Peshawar",
+        "Islamabad",
+        "Lahore",
+        "Multan"
+      ]
+    }
+  },
+  "kpis": {
+    "calendar_years": [
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021",
+      "2022",
+      "2023",
+      "2024"
+    ],
+    "summary_teams": 6,
+    "observed_grounds": [
+      "Abu Dhabi",
+      "Dubai (DICS)",
+      "Karachi",
+      "Lahore",
+      "Multan",
+      "Rawalpindi",
+      "Sharjah"
+    ],
+    "selected_team_innings": 300,
+    "listed_batting_leaders": {
+      "value": 3504,
+      "players": [
+        {
+          "label": "Babar Azam (IU/KK/PZ)",
+          "span": "2016-2024"
+        }
+      ]
+    },
+    "listed_bowling_leaders": {
+      "value": 113,
+      "players": [
+        {
+          "label": "Wahab Riaz (PZ)",
+          "span": "2016-2023"
+        }
+      ]
+    }
+  },
+  "label_audit": {
+    "innings": 300,
+    "candidate_keys": 219,
+    "excluded": {
+      "tied": 4
+    },
+    "cutoff": "2023-01-01",
+    "overall": {
+      "labels": 215,
+      "side_a": 105,
+      "side_b": 110,
+      "from_one_innings": 138,
+      "from_two_innings": 77,
+      "first": "2016-02-04",
+      "last": "2024-03-18",
+      "dates": 171,
+      "grounds": [
+        "Abu Dhabi",
+        "Dubai (DICS)",
+        "Karachi",
+        "Lahore",
+        "Multan",
+        "Rawalpindi",
+        "Sharjah"
+      ],
+      "team_pairs": 15
+    },
+    "earlier": {
+      "labels": 167,
+      "side_a": 84,
+      "side_b": 83,
+      "from_one_innings": 119,
+      "from_two_innings": 48,
+      "first": "2016-02-04",
+      "last": "2022-02-27",
+      "dates": 128,
+      "grounds": [
+        "Abu Dhabi",
+        "Dubai (DICS)",
+        "Karachi",
+        "Lahore",
+        "Multan",
+        "Rawalpindi",
+        "Sharjah"
+      ],
+      "team_pairs": 15
+    },
+    "later": {
+      "labels": 48,
+      "side_a": 21,
+      "side_b": 27,
+      "from_one_innings": 19,
+      "from_two_innings": 29,
+      "first": "2023-02-14",
+      "last": "2024-03-18",
+      "dates": 43,
+      "grounds": [
+        "Karachi",
+        "Lahore",
+        "Multan",
+        "Rawalpindi"
+      ],
+      "team_pairs": 15
+    },
+    "by_year": {
+      "2016": {
+        "labels": 21,
+        "side_a": 11,
+        "side_b": 10,
+        "from_one_innings": 15,
+        "from_two_innings": 6,
+        "first": "2016-02-04",
+        "last": "2016-02-21",
+        "dates": 14,
+        "grounds": [
+          "Dubai (DICS)",
+          "Sharjah"
+        ],
+        "team_pairs": 10
+      },
+      "2017": {
+        "labels": 19,
+        "side_a": 11,
+        "side_b": 8,
+        "from_one_innings": 12,
+        "from_two_innings": 7,
+        "first": "2017-02-09",
+        "last": "2017-03-05",
+        "dates": 14,
+        "grounds": [
+          "Dubai (DICS)",
+          "Lahore",
+          "Sharjah"
+        ],
+        "team_pairs": 10
+      },
+      "2018": {
+        "labels": 27,
+        "side_a": 13,
+        "side_b": 14,
+        "from_one_innings": 24,
+        "from_two_innings": 3,
+        "first": "2018-02-22",
+        "last": "2018-03-25",
+        "dates": 19,
+        "grounds": [
+          "Dubai (DICS)",
+          "Karachi",
+          "Lahore",
+          "Sharjah"
+        ],
+        "team_pairs": 15
+      },
+      "2019": {
+        "labels": 26,
+        "side_a": 13,
+        "side_b": 13,
+        "from_one_innings": 20,
+        "from_two_innings": 6,
+        "first": "2019-02-15",
+        "last": "2019-03-17",
+        "dates": 20,
+        "grounds": [
+          "Abu Dhabi",
+          "Dubai (DICS)",
+          "Karachi",
+          "Sharjah"
+        ],
+        "team_pairs": 15
+      },
+      "2020": {
+        "labels": 21,
+        "side_a": 12,
+        "side_b": 9,
+        "from_one_innings": 18,
+        "from_two_innings": 3,
+        "first": "2020-02-21",
+        "last": "2020-11-17",
+        "dates": 18,
+        "grounds": [
+          "Karachi",
+          "Lahore",
+          "Multan",
+          "Rawalpindi"
+        ],
+        "team_pairs": 13
+      },
+      "2021": {
+        "labels": 27,
+        "side_a": 10,
+        "side_b": 17,
+        "from_one_innings": 16,
+        "from_two_innings": 11,
+        "first": "2021-02-20",
+        "last": "2021-06-24",
+        "dates": 21,
+        "grounds": [
+          "Abu Dhabi",
+          "Karachi"
+        ],
+        "team_pairs": 14
+      },
+      "2022": {
+        "labels": 26,
+        "side_a": 14,
+        "side_b": 12,
+        "from_one_innings": 14,
+        "from_two_innings": 12,
+        "first": "2022-01-27",
+        "last": "2022-02-27",
+        "dates": 22,
+        "grounds": [
+          "Karachi",
+          "Lahore"
+        ],
+        "team_pairs": 15
+      },
+      "2023": {
+        "labels": 27,
+        "side_a": 14,
+        "side_b": 13,
+        "from_one_innings": 9,
+        "from_two_innings": 18,
+        "first": "2023-02-14",
+        "last": "2023-03-18",
+        "dates": 24,
+        "grounds": [
+          "Karachi",
+          "Lahore",
+          "Multan",
+          "Rawalpindi"
+        ],
+        "team_pairs": 15
+      },
+      "2024": {
+        "labels": 21,
+        "side_a": 7,
+        "side_b": 14,
+        "from_one_innings": 10,
+        "from_two_innings": 11,
+        "first": "2024-02-17",
+        "last": "2024-03-18",
+        "dates": 19,
+        "grounds": [
+          "Karachi",
+          "Lahore",
+          "Multan",
+          "Rawalpindi"
+        ],
+        "team_pairs": 13
+      }
+    },
+    "points_per_later_case": 2.08
+  },
+  "lower_scores": [
+    59,
+    164
+  ],
+  "upper_scores": [
+    190,
+    262
+  ],
+  "unrepresented_band": [
+    165,
+    189
+  ],
+  "team_discrepancies": [
+    {
+      "team": "Quetta Gladiators",
+      "short": "Gladiators",
+      "city": "Quetta",
+      "summary": 44,
+      "timeline": 43,
+      "difference": 1
+    }
+  ],
+  "scope": {
+    "all_fixture_forecast": "UNSUPPORTED",
+    "selected_sample_experiment": "PROPOSED_ONLY",
+    "full_season_totals": "UNSUPPORTED",
+    "model_trained": false,
+    "core_inputs": [
+      "team_a",
+      "team_b"
+    ],
+    "conditional_input": "ground",
+    "reason": "Score-selected lists omit a middle score band and cannot establish prior form."
+  },
+  "chart_plan": [
+    {
+      "table": "B02",
+      "fields": [
+        "Player",
+        "Span",
+        "Runs"
+      ],
+      "question": "Who leads the listed batting spans?",
+      "design": "Ranked bars. Keep ties and show spans."
+    },
+    {
+      "table": "B02",
+      "fields": [
+        "BF",
+        "SR",
+        "Runs"
+      ],
+      "question": "How does scoring speed vary with balls faced?",
+      "design": "Scatter. Size by runs and label low exposure."
+    },
+    {
+      "table": "B02",
+      "fields": [
+        "Runs",
+        "BF",
+        "SR",
+        "Mat"
+      ],
+      "question": "Which recorded batting measures move together?",
+      "design": "Spearman heatmap. Print pair counts and flag shared formula inputs."
+    },
+    {
+      "table": "B01",
+      "fields": [
+        "Player",
+        "Runs",
+        "Match Date"
+      ],
+      "question": "How much do repeat high scores vary by batter?",
+      "design": "Dot plot by label for at least two entries. Give n and preserve stars. This describes selected highs only."
+    },
+    {
+      "table": "W02",
+      "fields": [
+        "Player",
+        "Wkts",
+        "Econ",
+        "Balls"
+      ],
+      "question": "Which listed wicket takers also concede fewer runs per over?",
+      "design": "Scatter of wickets and economy. Size by legal balls."
+    },
+    {
+      "table": "W01",
+      "fields": [
+        "Wkts",
+        "Runs"
+      ],
+      "question": "How many runs did bowlers concede in each best-figures group?",
+      "design": "Box and strip plot by wickets. Show group sizes."
+    },
+    {
+      "table": "T01",
+      "fields": [
+        "Score",
+        "Ground"
+      ],
+      "question": "How are selected high totals distributed by ground?",
+      "design": "Box and strip plot of the run component. Show the number of entries."
+    },
+    {
+      "table": "T02",
+      "fields": [
+        "Inns",
+        "RR"
+      ],
+      "question": "How do run rates vary by innings among low totals?",
+      "design": "Histogram by innings with common bins. Compare within this list only."
+    },
+    {
+      "table": "T01",
+      "fields": [
+        "Match Date",
+        "Score"
+      ],
+      "question": "How did the median listed high score vary by calendar year?",
+      "design": "Line and points with yearly counts. Leave absent years as gaps."
+    },
+    {
+      "table": "T03",
+      "fields": [
+        "Team",
+        "Span",
+        "Won",
+        "Lost",
+        "Tie+W",
+        "Tie+L",
+        "NR"
+      ],
+      "question": "How do listed result counts compare across teams?",
+      "design": "Grouped bars for ordinary wins and losses. Show tie outcomes and no-results separately."
+    }
+  ]
+}
