@@ -1,0 +1,154 @@
+[
+  {
+    "id": "missing",
+    "title": "Missing values and dash markers",
+    "path": "docs/DATA_DICTIONARY.md",
+    "section": "1. How to interpret a dash",
+    "anchor": "leave a dash null",
+    "text": "A dash in a source field stays null with its original marker. An unknown count cannot be treated as a recorded zero. A separate inference requires supporting evidence."
+  },
+  {
+    "id": "overs",
+    "title": "Overs notation and legal balls",
+    "path": "docs/DATA_DICTIONARY.md",
+    "section": "2. Identity, notation and validation",
+    "anchor": "1,973",
+    "text": "The digits after the dot count legal balls in an unfinished over. Multiply complete overs by six and add the remaining balls. For example, 328.5 overs means 1,973 legal balls. The final digit must be between zero and five."
+  },
+  {
+    "id": "wickets",
+    "title": "Bare scores and missing wickets",
+    "path": "docs/DATA_DICTIONARY.md",
+    "section": "2. Identity, notation and validation",
+    "anchor": "A bare",
+    "text": "A score like 262/3 reports runs and wickets lost. A bare score like 59 gives no explicit wicket count. The count remains unknown."
+  },
+  {
+    "id": "star",
+    "title": "Asterisk or star after a batting score",
+    "path": "docs/DATA_DICTIONARY.md",
+    "section": "2. Identity, notation and validation",
+    "anchor": "absent star",
+    "text": "Preserve the star on a recorded score such as 145*. Its absence alone cannot establish a dismissal. Some records in the two batting lists differ only in this marker."
+  },
+  {
+    "id": "alias",
+    "title": "Team aliases and franchise names",
+    "path": "docs/DATA_DICTIONARY.md",
+    "section": "3. Team aliases",
+    "anchor": "| Karachi | Kings |",
+    "text": "Karachi and Kings refer to Karachi Kings. The dictionary maps each observed city and short name to a full team name. Remove one leading v from an opponent label for lookup and review unknown labels."
+  },
+  {
+    "id": "identity",
+    "title": "Player identity and Mohammad Irfan",
+    "path": "reports/relationships.md",
+    "section": "2. Player identities and career spans",
+    "anchor": "**Review Mohammad Irfan.**",
+    "text": "Mohammad Irfan (IU/MS/PZ/QG) and Mohammad Irfan (KK/LQ/QG) have different franchise histories. Keep these player entries separate. A shared name cannot resolve identity."
+  },
+  {
+    "id": "fixture",
+    "title": "Candidate fixture key and duplicate innings",
+    "path": "reports/relationships.md",
+    "section": "3. A match can have two team rows",
+    "anchor": "The provisional match key",
+    "text": "Group a calendar date, ground and sorted team pair into a candidate fixture key. Two innings may describe the same match. A repeated pairing on the same day and ground can collide because no official match ID is present."
+  },
+  {
+    "id": "conflict",
+    "title": "Quetta Gladiators conflicting wins in T03 and L01",
+    "path": "reports/relationships.md",
+    "section": "5. Team labels and the unresolved win difference",
+    "anchor": "| Quetta Gladiators |",
+    "text": "Quetta Gladiators have 44 wins in the team summary including tie-break wins and 43 at the final timeline step. The disagreement is unresolved. Keep both sources visible."
+  },
+  {
+    "id": "coverage",
+    "title": "PSL dataset coverage and calendar years",
+    "path": "reports/data_audit.md",
+    "section": "CricketIQ | PSL dataset audit",
+    "anchor": "| Dated records |",
+    "text": "Dated lists cover selected records between February 2016 and March 2024. These are calendar years. No verified season identifier or complete tournament schedule is available."
+  },
+  {
+    "id": "selection",
+    "title": "Highest and lowest totals and selection bias",
+    "path": "docs/FEATURES.md",
+    "section": "What the audit established",
+    "anchor": "| Coverage | T01",
+    "text": "T01 covers high totals from 190 to 262 and T02 covers low totals from 59 to 164. Both lists omit scores from 165 to 189. Selecting innings by final score biases any attempt to predict all matches before the toss."
+  },
+  {
+    "id": "ties",
+    "title": "Tied matches and missing winners",
+    "path": "docs/FEATURES.md",
+    "section": "What the audit established",
+    "anchor": "| Winner | 138",
+    "text": "Four provisional fixtures carry tied results without a linked tie-break winner. Exclude these candidates from winner labels. Aggregate team wins cannot supply a decision for any specific tie."
+  },
+  {
+    "id": "strike",
+    "title": "Batting strike rate formula",
+    "path": "docs/METRICS.md",
+    "section": "Definitions",
+    "anchor": "`bat_sr` |",
+    "text": "Batting strike rate is runs scored per 100 balls faced. Multiply batter runs by 100 and divide by balls faced. Ranked batting spans require at least 100 balls faced."
+  },
+  {
+    "id": "average",
+    "title": "Batting average formula and dismissals",
+    "path": "docs/METRICS.md",
+    "section": "Definitions",
+    "anchor": "`bat_avg` |",
+    "text": "Divide runs by dismissals to calculate batting average. Dismissals equal innings minus not-outs. A missing not-out count leaves the calculated average unavailable. Ranking requires ten dismissals."
+  },
+  {
+    "id": "economy",
+    "title": "Bowling economy rate formula",
+    "path": "docs/METRICS.md",
+    "section": "Definitions",
+    "anchor": "`bowl_economy` |",
+    "text": "Bowling economy measures runs conceded per over. Multiply conceded runs by six and divide by legal balls. The W02 ranking requires at least 120 legal balls and places lower economy first."
+  },
+  {
+    "id": "rate",
+    "title": "Team run rate formula",
+    "path": "docs/METRICS.md",
+    "section": "Definitions",
+    "anchor": "`team_run_rate` |",
+    "text": "Team run rate measures runs per over. Multiply total team runs by six and divide by total recorded legal balls for the selected innings. This is different from net run rate."
+  },
+  {
+    "id": "percentage",
+    "title": "Team win percentage for decided games",
+    "path": "docs/METRICS.md",
+    "section": "Definitions",
+    "anchor": "`decided_win_pct` |",
+    "text": "Divide ordinary and tie-break wins by all ordinary and tie-break wins and losses, then multiply by 100. Exclude draws, unresolved ties and no-results from the denominator."
+  },
+  {
+    "id": "batters",
+    "title": "Babar Azam and TH David batting profiles",
+    "path": "reports/eda.md",
+    "section": "7. Does the leading run scorer also have the highest strike rate?",
+    "anchor": "**Finding.** Babar Azam",
+    "text": "In the selected B02 batting spans, Babar Azam leads on total runs and TH David leads on strike rate among qualifying entries. The records describe spans, so they cannot answer individual season questions."
+  },
+  {
+    "id": "bowlers",
+    "title": "Rashid Khan and Wahab Riaz bowling profiles",
+    "path": "reports/eda.md",
+    "section": "9. Which bowlers combined wickets with a low economy rate?",
+    "anchor": "**Finding.** Wahab Riaz",
+    "text": "The W02 comparison contrasts the wicket tally of Wahab Riaz with the low economy of Rashid Khan. The list covers reported bowling spans and does not isolate a particular season."
+  },
+  {
+    "id": "teams",
+    "title": "Multan Sultans and Islamabad United team profiles",
+    "path": "reports/eda.md",
+    "section": "2. Which team won the largest share of its decided games?",
+    "anchor": "**Finding.** Multan Sultans",
+    "text": "Multan Sultans led the T03 comparison of decided win percentages across reported spans. Islamabad United also had a tie-break win in its summary. Each team has its own reporting period."
+  }
+]

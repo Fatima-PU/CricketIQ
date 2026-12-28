@@ -77,6 +77,10 @@ The [relationship report](reports/relationships.md) covers calendar dates, label
 
 From the project environment, run `python -m analysis.audit_relationships` for a summary. Use `--check` to compare the generated reports or `--write` to create absent reports. A passing reproduction check can include a review warning. Quetta has 44 wins in the team summary and 43 at the last timeline step. The record lists cannot resolve that difference.
 
+## Search the assigned PSL records
+
+The [local evidence search](docs/RAG.md) covers selected player and team comparisons, metric definitions and limits of the dataset. It requires the optional retrieval packages. No official rules, verified season summaries or chat answers are included.
+
 ## Check dashboard and prediction feasibility
 
 **Step 09 is blocked.** The [pre-toss data review](docs/FEATURES.md) explains why 215 provisional winners cannot establish all-match coverage and lists the evidence needed to resume prediction.

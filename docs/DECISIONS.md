@@ -166,6 +166,10 @@ See the [explorer tests](../tests/test_api_explorer.py) and [loopback checks](..
 
 Keep the candidate keys for the match explorer. Final scores determine which innings entered T01 and T02, even if a model would use only team names. Hold R4 and R5 pending instructor review of the [minimum fixture evidence](FEATURES.md). Never assign aggregate wins to specific matches. The selected-list classroom proposal remains unapproved.
 
+## Step 12 · Local search restricted to the assigned archive
+
+For R6 and R9, use reviewed project summaries of the assigned archive only. Keep the raw tables and local index outside Git. Use a small local TF-IDF encoder with LangChain and FAISS so the search needs no remote provider. See [the retrieval checks](RAG.md) for its lexical limitations. Abstain on edition questions and keep conflicting evidence visible. Route exact figures to analytics in the later assistant step.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
