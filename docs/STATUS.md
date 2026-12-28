@@ -1,8 +1,8 @@
 # CricketIQ task board
 
-**Step 03 · IN PROGRESS · Local cleaning verified**
+**Step 04 · IN PROGRESS · Shared calculations verified locally**
 
-The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. Branch review is pending.
+The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
 | Step | Work | Suggested branch | State | Evidence |
 | --- | --- | --- | --- | --- |
@@ -16,11 +16,15 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 02.5 | [Dashboard and ML feasibility](../reports/feasibility.md) | feature/data-audit | VERIFIED | 215 provisional winner labels. General prediction unsupported. Teaching scope pending review. |
 | 02.6 | [Consolidated dataset audit](../reports/data_audit.md) | feature/data-audit | VERIFIED | Four analyses reproduced and eight supporting files checked. R1–R9 mapped. |
 | 02.7 | Git review of dataset audit | feature/data-audit | VERIFIED | Merge `17c4ca9` and local main verified after PR 1. |
-| 03 | [Cleaning and data dictionary](../steps/03-clean.md) | feature/cleaning | In progress | Local pipeline checked. Review pending. |
+| 03 | [Cleaning and data dictionary](../steps/03-clean.md) | feature/cleaning | VERIFIED | Cleaning merged in [PR 2](https://github.com/Fatima-PU/CricketIQ/pull/2). |
 | 03.1 | Branch preparation | feature/cleaning | VERIFIED | Started at the Step 02 merge. |
 | 03.2 | [Field mapping and cleaning rules](DATA_DICTIONARY.md) | feature/cleaning | VERIFIED | 133 column positions mapped. All 866 dashes classified without replacing values. |
 | 03.3 | [Typed tables and reconciliation](../reports/cleaning.md) | feature/cleaning | VERIFIED | 1,378 rows preserved. Rebuild and join checks passed locally. |
-| 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | Planned | — |
+| 03.4 | Manual cleaning checks | feature/cleaning | VERIFIED | Score examples, missing markers and Git exclusions reviewed. |
+| 03.5 | Merge and verification | feature/cleaning | VERIFIED | Merge `bccaa27` checked on local main. |
+| 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | In progress | Manual review and Git checks pending. |
+| 04.1 | Branch preparation | feature/metrics | VERIFIED | Based on the verified Step 03 merge. |
+| 04.2 | [Metric formulas and filters](METRICS.md) | feature/metrics | VERIFIED | Reference, rate comparisons and test suite passed locally. |
 | 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | Planned | — |
 | 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | Planned | — |
 | 07 | [React overview](../steps/07-overview.md) | feature/overview | Planned | — |
@@ -130,6 +134,17 @@ The assigned archive matched its expected SHA-256 and passed the ZIP integrity c
 - The student's Step 03.2 Windows run passed 62 tests and four subtests. The subsequent cleaning checks reproduced the source audit, tested the parsers, built v1, reloaded its types and compared the output with an independent rebuild.
 - The 12 source tables retain 1,378 rows. The 866 dash cells have separate evidence. Seventy-two bare scores omit wickets. The observed team lists form 219 provisional fixture keys. See the [report](../reports/cleaning.md) for unmatched counts and key checks.
 
+### 2026-12-28 · Steps 03.4–03.5 · Cleaning review and merge
+
+- The student checked the first batting and team score examples and the five dash categories on Windows. Only the two placeholders were tracked under the data folders.
+- PR 2 merged cleaning commit `f650503` into `main`. The student's PowerShell output showed `main` and `origin/main` at `bccaa27`. The cleaned build passed verification and the suite passed 78 tests and four subtests.
+
+### Steps 04.1–04.2 · Shared analytics
+
+- The local run checked the metrics branch, exclusions, dependencies, assigned files and processed v1 build. It ran `python -m analysis.check_metrics --check` and `python -m pytest -q -p no:cacheprovider` successfully.
+- The T01 selection reconciled three Rawalpindi high totals for Multan Sultans in 2023. The 711 runs from 355 legal balls give 12.02 runs per over. The check compared 1,166 rates with printed values. Another 34 batting averages across overlapping lists lacked a reported not-out count.
+- The team lists retain 300 innings and 219 candidate keys. Team summary and timeline wins for Quetta still differ. Sample and coverage limits remain in [METRICS.md](METRICS.md).
+
 ## Handover
 
-Review the cleaning branch and Git exclusions before staging. Keep the Quetta discrepancy and the limits on winner prediction visible. The next coursework phase requires separate review.
+For Step 04.3, reproduce the [reference](METRICS.md#reproduce-one-result) manually and review the ranking thresholds, filters and changed paths before committing. The later EDA, API and assistant checks remain pending.

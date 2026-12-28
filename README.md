@@ -96,11 +96,23 @@ The first command builds twelve local CSVs plus a dash evidence file and a manif
 
 The [dictionary](docs/DATA_DICTIONARY.md) maps each field and explains the derived columns. In Python, use `from analysis.clean_dataset import load_table` and `load_table("B01")` for a typed copy of one list. A null cell with a possible zero flag remains null. Keep the overlapping rankings separate. No records were removed.
 
+## Verify the cricket metrics
+
+After checking the cleaned tables, run these commands from the same project root.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m analysis.check_metrics --check
+.\.venv\Scripts\python.exe -B -m analysis.check_metrics --reference
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+The [shared queries](backend/analytics.py) apply the [filters](backend/filters.py) and [metric definitions](docs/METRICS.md) to typed v1 tables. The reference uses three Multan Sultans innings in the 2023 Rawalpindi high-score list. The original rows yield 711 runs from 355 legal balls, or 12.02 runs per over. Keep this selection visible whenever reproducing the result.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
-| `backend/` and `tests/` | Python package, smoke tests and dataset tests |
+| `backend/` and `tests/` | Shared cricket statistics, smoke tests, data checks and metric tests |
 | `scripts/` | Local archive extraction and file verification |
 | `analysis/` | CSV inspection, cleaning and reconciliation |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
@@ -116,4 +128,4 @@ The [dictionary](docs/DATA_DICTIONARY.md) maps each field and explains the deriv
 
 ## Project records
 
-See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [candidate metrics](docs/METRICS.md). The audit is consolidated. The instructor's decision on a limited classroom model is pending.
+See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [metric definitions](docs/METRICS.md). The audit is consolidated. The instructor's decision on a limited classroom model is pending.
