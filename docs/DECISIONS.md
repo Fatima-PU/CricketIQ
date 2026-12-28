@@ -99,6 +99,15 @@ The [cleaning report](../reports/cleaning.md) and [tests](../tests/test_cleaning
 - Require exact aliases and explicit join cardinality. Leave ambiguous player identities separate. Team innings keep provisional keys and cannot establish complete match coverage.
 - Rebuild version 1 deterministically. Reject changed inputs, malformed values and conflicting outputs. Review the cause before creating a later version. Commit code, tests and documentation. Keep the output directory local.
 
+## Step 04.2 · Shared cricket metrics
+
+The [definitions](METRICS.md) and [reference check](../analysis/check_metrics.py) support R2, R3, R6, R7 and R9. They establish the calculation rules before any charts or endpoints consume the results.
+
+- Use a Python layer with explicit source IDs, filters and units. A batting contribution belongs to one team. A fixture search includes either perspective and counts the provisional key once. Tests cover single perspectives and collisions.
+- Use the sum of each component for pooled rates. Keep calculated and published averages separate. Suppress incomplete totals and report the usable count. This prevents silent undercounting when 72 scores omit wickets.
+- For comparisons, use minimum exposures of 100 balls faced, 10 dismissals or 120 legal balls bowled for the respective rate rankings. These are transparent project choices. They reduce the influence of small samples while retaining individual profiles. Show distribution summaries from three observations within a single selected batting list.
+- Check the same filtered T01 example against the original CSV and v1. Retain it for later integration checks. Quetta's two win figures still refer to separate sources.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.

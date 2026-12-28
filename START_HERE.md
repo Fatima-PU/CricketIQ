@@ -44,6 +44,14 @@ Run `python -m analysis.clean_dataset --check` in the project environment after 
 
 **Manual check.** In `data/processed/v1/T01.csv` the first two data rows should retain scores `262/3` and `253/8`. They share a provisional fixture key at Rawalpindi on 11 March 2023. Both innings remain in the file. In `B01.csv` compare the first two rows with the original list. The second duration stays empty and has an entry in `dash_evidence.csv`.
 
+## Check the shared metrics
+
+The cleaning pipeline was merged in [pull request 2](https://github.com/Fatima-PU/CricketIQ/pull/2). Use `feature/metrics` for Step 04. Read the [metric definitions](docs/METRICS.md) and follow the [verification commands](README.md#verify-the-cricket-metrics).
+
+**Manual check.** In `data/processed/v1/T01.csv`, select Multan Sultans batting in Rawalpindi during calendar year 2023. Check the source row numbers 1, 5 and 32. Convert 19.1 overs to 115 balls. Add all three run counts and ball counts separately, then multiply runs by six and divide by balls. Compare with `python -m analysis.check_metrics --reference`. The other side's innings belong in a fixture search.
+
+**Viva practice.** Why does the average of individual strike rates differ from the strike rate calculated from total runs and balls faced?
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
