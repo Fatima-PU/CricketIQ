@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 04 · IN PROGRESS · Shared calculations verified locally**
+**Step 05 · IN PROGRESS · Ten figures generated, manual review pending**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -22,10 +22,15 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 03.3 | [Typed tables and reconciliation](../reports/cleaning.md) | feature/cleaning | VERIFIED | 1,378 rows preserved. Rebuild and join checks passed locally. |
 | 03.4 | Manual cleaning checks | feature/cleaning | VERIFIED | Score examples, missing markers and Git exclusions reviewed. |
 | 03.5 | Merge and verification | feature/cleaning | VERIFIED | Merge `bccaa27` checked on local main. |
-| 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | In progress | Manual review and Git checks pending. |
+| 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | VERIFIED | Merged in [PR 3](https://github.com/Fatima-PU/CricketIQ/pull/3) and checked on main. |
 | 04.1 | Branch preparation | feature/metrics | VERIFIED | Based on the verified Step 03 merge. |
 | 04.2 | [Metric formulas and filters](METRICS.md) | feature/metrics | VERIFIED | Reference, rate comparisons and test suite passed locally. |
-| 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | Planned | — |
+| 04.3 | Manual reference | feature/metrics | VERIFIED | The independent PowerShell calculation matched 12.02 runs per over. |
+| 04.4 | Merge and verification | feature/metrics | VERIFIED | The student verified `fab2409` on main and origin/main. |
+| 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | In progress | Ten analyses reproduced. Manual review and publication pending. |
+| 05.1 | Branch and dependency inspection | feature/eda | VERIFIED | Clean branch from the metrics merge. Initial dependency check passed. |
+| 05.2 | [Plotting environment](../analysis/check_plotting.py) | feature/eda | VERIFIED | PNG and reference verified locally. Regression suite passed. |
+| 05.3 | [Figures and findings](../reports/eda.md) | feature/eda | VERIFIED | Ten figures, report, raw cross-checks and regression suite passed locally. |
 | 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | Planned | — |
 | 07 | [React overview](../steps/07-overview.md) | feature/overview | Planned | — |
 | 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | Planned | — |
@@ -145,6 +150,24 @@ The assigned archive matched its expected SHA-256 and passed the ZIP integrity c
 - The T01 selection reconciled three Rawalpindi high totals for Multan Sultans in 2023. The 711 runs from 355 legal balls give 12.02 runs per over. The check compared 1,166 rates with printed values. Another 34 batting averages across overlapping lists lacked a reported not-out count.
 - The team lists retain 300 innings and 219 candidate keys. Team summary and timeline wins for Quetta still differ. Sample and coverage limits remain in [METRICS.md](METRICS.md).
 
+### Steps 04.3–04.4 · Metrics review and merge
+
+The student's PowerShell review confirmed T01 rows 1, 5 and 32. The three Multan Sultans scores in Rawalpindi give 711 runs from 355 legal balls. PR 3 merged `99629c9`. On `main` at `fab2409` the student reported 108 tests and four subtests passing. The cleaned tables and metric checks passed. Only placeholders were tracked under the data folders.
+
+### Steps 05.1–05.2 · Plotting readiness
+
+The student created `feature/eda` from the merged metrics branch. The initial environment had pandas, NumPy and pytest. Matplotlib and Seaborn were missing.
+
+The local setup verified the current environment, the v1 data and the shared metrics. With Matplotlib 3.11.2 and Seaborn 0.13.2, `python -m analysis.check_plotting --preview` rendered a PNG for the three selected innings and matched the combined 12.02 runs per over. The dependency check and `python -m pytest -q -p no:cacheprovider` passed. The preview stays in the ignored output folder.
+
+### Step 05.3 · Exploration of the selected records
+
+The Step 05.2 Windows run passed 112 tests and four subtests. The preview showed the three innings and the 12.02 combined rate. The diagnostic preview remains excluded from Git.
+
+The local analysis ran `python -m analysis.eda --write` and `python -m analysis.eda --check`. The ten figures and Markdown report passed verification. The test suite ran with `python -m pytest -q -p no:cacheprovider`. The raw records and processed tables remained local.
+
+There are 219 provisional pairings across 300 listed innings. Only 228 scores give explicit wicket counts. The high list has no entry for 2018. The report documents sample bias, missing toss and season fields and the different Quetta totals.
+
 ## Handover
 
-For Step 04.3, reproduce the [reference](METRICS.md#reproduce-one-result) manually and review the ranking thresholds, filters and changed paths before committing. The later EDA, API and assistant checks remain pending.
+Review the ten charts and verify Multan’s 45 wins in 77 decisions using T03. Record a personal observation and a caveat for each figure. Review the Git changes and exclusions before staging. Publication and merge remain pending.

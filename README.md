@@ -31,7 +31,7 @@ python -I -B -m venv .venv
 
 Then run the two checks above. Using the executable directly avoids activation scripts and PowerShell policy changes.
 
-[requirements.txt](requirements.txt) pins pandas 3.1.2 for tables, NumPy 2.5.5 for numerical work and pytest 9.2.0 for tests. The pins match the working Windows installation. A clean reinstall from the file remains untested. Transitive dependencies may vary.
+[requirements.txt](requirements.txt) pins pandas, NumPy, pytest, Matplotlib and Seaborn. The plotting versions come from the verified project interpreter. A fresh installation of the expanded file remains untested. Transitive dependencies may vary.
 
 ## Set up and inspect the assigned data
 
@@ -108,13 +108,39 @@ After checking the cleaned tables, run these commands from the same project root
 
 The [shared queries](backend/analytics.py) apply the [filters](backend/filters.py) and [metric definitions](docs/METRICS.md) to typed v1 tables. The reference uses three Multan Sultans innings in the 2023 Rawalpindi high-score list. The original rows yield 711 runs from 355 legal balls, or 12.02 runs per over. Keep this selection visible whenever reproducing the result.
 
+## Verify plotting for EDA
+
+Use the existing project environment with the versions in [requirements.txt](requirements.txt) and the verified v1 tables. Run from the project root.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m analysis.check_plotting --check
+.\.venv\Scripts\python.exe -B -m analysis.check_plotting --preview
+```
+
+The [plotting check](analysis/check_plotting.py) compares the three selected innings with the [reference calculation](docs/METRICS.md#reproduce-one-result). The first command renders and decodes a PNG in memory. The second saves `reports/generated/eda_preview.png` locally. A different existing image is preserved. Review it before regenerating the preview on another system. This diagnostic chart is separate from the analytical figures.
+
+## Reproduce the exploratory analysis
+
+Read [ten questions about the PSL records](reports/eda.md). The charts compare provisional fixture coverage, team decisions, batting, team scores, wickets and bowling. The only input is the assigned dataset. Build v1 first, then use the project interpreter.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m analysis.clean_dataset --check
+.\.venv\Scripts\python.exe -B -m analysis.eda --write
+.\.venv\Scripts\python.exe -B -m analysis.eda --check
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
+```
+
+The [analysis](analysis/eda.py) uses the shared queries and verifies the reference selection. The write command creates only missing outputs. It preserves different files. The check command rebuilds in memory and checks the numbers, analysis code, report and saved PNG hashes against [the manifest](reports/eda_manifest.json). It also checks regenerated PNG bytes when the renderer matches. Investigate any differences before replacing reviewed work.
+
+The ten figures belong in `reports/figures/`. The separate plotting preview stays local. Review the [tests](tests/test_eda.py) and [analysis decisions](docs/DECISIONS.md) alongside the report.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
 | `backend/` and `tests/` | Shared cricket statistics, smoke tests, data checks and metric tests |
 | `scripts/` | Local archive extraction and file verification |
-| `analysis/` | CSV inspection, cleaning and reconciliation |
+| `analysis/` | CSV inspection, cleaning, reconciliation and exploratory analysis |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
 | `docs/` and `steps/` | Project records and student task cards |
@@ -122,7 +148,7 @@ The [shared queries](backend/analytics.py) apply the [filters](backend/filters.p
 
 ## Planned design
 
-- Pandas and NumPy will prepare data for Matplotlib and Seaborn analysis. FastAPI will serve filtered results to React and Recharts.
+- FastAPI will serve the same shared metrics used by the EDA report to React and Recharts.
 - A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
 - LangChain and FAISS will retrieve cited background material. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 

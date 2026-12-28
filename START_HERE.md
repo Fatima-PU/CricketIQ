@@ -52,6 +52,20 @@ The cleaning pipeline was merged in [pull request 2](https://github.com/Fatima-P
 
 **Viva practice.** Why does the average of individual strike rates differ from the strike rate calculated from total runs and balls faced?
 
+## Verify the EDA environment
+
+Use the [plotting commands](README.md#verify-plotting-for-eda) on `feature/eda` after the Step 04 merge. Open the local preview and read the chart from Multan's perspective. The team names at the left identify the opponents.
+
+**Manual check.** On 10 March, Multan scored 244 runs from 115 legal balls. Check that the bar reads 12.73. The dashed line represents 711 runs from all 355 legal balls and should read 12.02. Explain why these selected innings cannot describe the whole season.
+
+## Review the ten EDA figures
+
+Follow the [reproduction steps](README.md#reproduce-the-exploratory-analysis) and open the [report](reports/eda.md) in Markdown preview. Read each question, trace the sample back to its table and explain one finding and one limitation in your own words.
+
+**Manual check.** Find Multan Sultans in `data/processed/v1/T03.csv`. Add 45 ordinary wins, 31 ordinary losses and one tie-break loss. There are 77 decisions. The two no-results stay outside the denominator. Compare 100 × 45 / 77 with Figure 2.
+
+**Viva practice.** What would you need to know before using the spread of selected high scores as a measure of a batter’s career consistency?
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
