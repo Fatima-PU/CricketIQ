@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 08 · IN PROGRESS · Teams, players and matches**
+**Step 09 · BLOCKED · Pre-match features**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -41,12 +41,12 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 07.1 | Branch and tools | feature/overview | VERIFIED | Clean branch from `f7a5fda`. Windows Node 24.13.1 and npm 11.8.0. |
 | 07.2 | [Dashboard and API types](../README.md#run-the-react-overview) | feature/overview | VERIFIED | Contract, type check, client tests and production build passed. |
 | 07.3–07.11 | Windows browser and staging checks | feature/overview | VERIFIED | Filtered values, empty selection, reset, recovery and 19 staged paths reviewed. |
-| 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | In progress | Automated checks passed. Staged review and merge pending. |
+| 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | Merged | PR 7 merged at `c4afc76`. |
 | 08.1 | Branch and dependencies | feature/explorer | VERIFIED | Clean branch from `3170846`. Frontend packages listed and pip check passed on Windows. |
 | 08.2 | [Explorer](../README.md#explore-teams-rankings-players-and-matches) | feature/explorer | VERIFIED | API, contract, backend tests, TypeScript, client tests and build passed. |
 | 08.3 | Browser and API evidence | feature/explorer | Reviewed | Windows Overview and isolated desktop and mobile checks recorded. |
 | 08.4 | Working tree and exclusions | feature/explorer | VERIFIED | 26 expected paths before staging. Only data placeholders tracked. |
-| 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | Planned | — |
+| 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | BLOCKED | [Fixture evidence needed](FEATURES.md). Audit reproduced. |
 | 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
 | 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | Planned | — |
 | 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | Planned | — |
@@ -249,6 +249,16 @@ An independent API check covered all 15 team pairs in both orders. The 219 provi
 
 On feature/explorer at 3170846, Git listed 17 modified and nine new files. The unstaged whitespace check and tracked ignored-file check returned no findings. Only the two .gitkeep placeholders were tracked under data/raw and data/processed. The staged diff needs its own whitespace check, including the new files.
 
+### Step 08 · Merge verification
+
+PR 7 merged at `c4afc76`. Local main and origin/main matched when the student created feature/prematch-features. The working tree was clean.
+
+### Step 09 · Prediction data review
+
+The relationship, feasibility and consolidated audit checks reproduced the reports. All 30 focused audit tests passed. The 300 selected innings yield 219 provisional keys, 215 provisional winners and four unresolved ties. T02 rows 37 and 39 both record a tie in Sharjah on 2018-03-02.
+
+The [data gap](FEATURES.md) prevents verified pre-toss histories and an independent evaluation sample. No feature function, split or model was built. Leakage and split tests remain unrun. R4 and R5 remain open.
+
 ## Handover
 
-Review the 26 staged paths and run the cached whitespace check. Review the explorer in a pull request and verify the updated main branch after merge. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
+Request instructor approval for a complete fixture register and repeat the Step 09 checks before modelling. Analytics and retrieval work may proceed independently. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.

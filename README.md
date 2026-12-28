@@ -79,6 +79,8 @@ From the project environment, run `python -m analysis.audit_relationships` for a
 
 ## Check dashboard and prediction feasibility
 
+**Step 09 is blocked.** The [pre-toss data review](docs/FEATURES.md) explains why 215 provisional winners cannot establish all-match coverage and lists the evidence needed to resume prediction.
+
 The [feasibility report](reports/feasibility.md) maps proposed KPIs, ten EDA questions, filter limits and assistant routes to the assigned files. The [JSON companion](reports/feasibility.json) provides the counts and checked headers. Use `python -m analysis.audit_feasibility --check` to reproduce both, or `--write` to create missing reports. Existing differences require review.
 
 The two team lists contain 300 innings. Of 219 candidate fixtures, 215 have a provisional winner and four are tied. The records omit the middle of the score distribution. The proposed 167 earlier and 48 later cases illustrate a possible classroom split. These counts establish neither accuracy nor a general PSL forecast.

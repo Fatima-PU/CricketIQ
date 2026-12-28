@@ -162,6 +162,10 @@ See the [explorer tests](../tests/test_api_explorer.py) and [loopback checks](..
 - Highlight a profile within fixed count bands. Keep selected performance examples separate from those bands. The source lacks deliveries and cannot support direct batter-versus-bowler results or common-year splits for player spans.
 - Browser checks use the [explorer exercise](../START_HERE.md#check-the-explorer-screens). Keep the existing client dependencies.
 
+## Step 09 · Require independent fixture coverage
+
+Keep the candidate keys for the match explorer. Final scores determine which innings entered T01 and T02, even if a model would use only team names. Hold R4 and R5 pending instructor review of the [minimum fixture evidence](FEATURES.md). Never assign aggregate wins to specific matches. The selected-list classroom proposal remains unapproved.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
