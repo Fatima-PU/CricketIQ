@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 15 · Release review · Local demo checked, hosted deployment blocked**
+**Step 16 · Report and evidence prepared · Individual review and viva pending**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -47,8 +47,8 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 08.3 | Browser and API evidence | feature/explorer | Reviewed | Windows Overview and isolated desktop and mobile checks recorded. |
 | 08.4 | Working tree and exclusions | feature/explorer | VERIFIED | 26 expected paths before staging. Only data placeholders tracked. |
 | 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | BLOCKED | [Fixture evidence needed](FEATURES.md). Audit reproduced. |
-| 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
-| 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | Planned | — |
+| 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | BLOCKED | No independent match register. No training or evaluation. |
+| 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | BLOCKED | No valid trained model or prediction page. |
 | 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. Rules and complete edition summaries unavailable. |
 | 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Live generation and official editions unavailable. |
 | 13.1–13.2 | Branch and Windows checks | feature/assistant | VERIFIED | Base `7ec12c5`. API checks, retrieval, tests, TypeScript and build passed. |
@@ -60,7 +60,8 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 15 | [Release and deployment](../steps/15-release.md) | feature/release | PARTIAL | [Readiness review](DEPLOYMENT.md). No hosted URL verified. |
 | 15.1 | Merge and branch | feature/release | VERIFIED | PR 11 merged at `d874acb`. Clean branch and Windows type check confirmed. |
 | 15.2 | Release checks | feature/release | Reviewed locally | History screen and focused Windows tests passed during preparation. Visibility and account limits remain unverified. |
-| 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | Planned | — |
+| 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. No hosted URL. |
+| 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | IN REVIEW | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
 
 ## Evidence log
 
@@ -314,6 +315,16 @@ The Windows branch began clean at the PR 11 merge. The preparation check reviewe
 
 In an isolated Linux copy the v1 check, contract, type check, build, API smoke test and Chromium review passed. Missing tables returned 503 and a hosted frontend origin was rejected. The [deployment guide](DEPLOYMENT.md) records the measurements, official documentation, offline commands and remaining checks. No hosted test ran. Prediction remains blocked, official editions are unavailable and live generation is unverified.
 
+### Step 15 · Post-merge evidence
+
+[PR 12](https://github.com/Fatima-PU/CricketIQ/pull/12) merged `40ba16f`. The student's Windows log shows a clean main matching origin/main at `88fd581`. The local screen checked 257 objects and 158 historical paths. No ignored files were tracked. Only the two data placeholders were tracked in the raw, processed and index locations. All 218 Python tests and nine subtests passed, with one deprecation warning. All 21 frontend tests, type checking, OpenAPI and the production build passed. Two lucide-react warnings remained. Retrieval matched 18/18 first results and all nine limits. Remote visibility and public deployment remain unverified.
+
+### Step 16 · Final evidence review
+
+A fresh Linux project copy used Python 3.12.16, Node 24.24.0 and npm 11.21.3. A new environment, locked frontend install, extraction of the assigned ZIP, audit, v1 build, metrics, plotting, ten-figure verification, retrieval index, API smoke check and OpenAPI comparison passed. Python and client test counts matched Windows. The production build served the [six screen captures](../reports/coverage.md#screen-evidence) with the real local API. The browser verified the opponent filter and 13.10 for Quetta as opponent. The local copy lacked the student's Git history and Docker engine. Git and container evidence use the separate Windows logs.
+
+The [evidence matrix](../reports/coverage.md) distinguishes demonstrated results from gaps. Prediction remains blocked and edition coverage is incomplete. Live generation and a public site remain unverified. The project has two members. Both must verify the report and rehearse the individual viva exercises.
+
 ## Handover
 
-Inspect the six release-review changes and rerun the history and whitespace checks after staging. Confirm instructor access in the existing GitHub account. Keep the demo local until the origin, snapshot, permission and cost checks are resolved. Verify any future hosted URL separately. Keep local datasets, credentials, indexes and bundles out of Git.
+Review the report and attribution against personal work. Verify instructor access, review the changed paths and rehearse the [individual demo](VIVA.md). Retain the source, tests, evidence and Git history. Keep credentials, complete tables, generated indexes and builds local. No submission, release or assessment is recorded by this step.

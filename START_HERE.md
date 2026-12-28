@@ -1,6 +1,8 @@
 # CricketIQ student guide
 
-The first commit is complete. Use this guide to continue in the same checkout. The [README](README.md) contains the environment and test commands. The [task board](docs/STATUS.md) is the record of completed work.
+For the final demonstration, start with the [current setup](README.md#set-up-a-fresh-checkout), [project report](reports/project_report.md), [coverage matrix](reports/coverage.md) and [viva guide](docs/VIVA.md). Use the [local demo](README.md#run-the-react-overview). There is no verified live deployment or prediction model.
+
+The earlier exercises below document the development sequence. Branch names and file counts in those exercises refer to earlier reviews. Stay on the current checkout for the final demonstration. Use [the board](docs/STATUS.md) for current status.
 
 ## Open the right workspace
 
@@ -54,7 +56,7 @@ The cleaning pipeline was merged in [pull request 2](https://github.com/Fatima-P
 
 ## Verify the EDA environment
 
-Use the [plotting commands](README.md#verify-plotting-for-eda) on `feature/eda` after the Step 04 merge. Open the local preview and read the chart from Multan's perspective. The team names at the left identify the opponents.
+Run the [plotting check](README.md#verify-plotting-for-eda) and use `python -B -m analysis.check_plotting --preview` with the project interpreter for the local preview. Read the chart from Multan's perspective. The team names at the left identify the opponents.
 
 **Manual check.** On 10 March, Multan scored 244 runs from 115 legal balls. Check that the bar reads 12.73. The dashed line represents 711 runs from all 355 legal balls and should read 12.02. Explain why these selected innings cannot describe the whole season.
 
@@ -116,7 +118,7 @@ With the [retrieval index](docs/RAG.md) built, start the [dashboard and API](REA
 
 Use the [integration report](reports/testing.md) to compare T01 for Multan Sultans in Rawalpindi. The dashboard and Assistant should show 12.02 in 2023 and 10.70 in 2024. Both show no records in 2018. Follow the [Docker exercise](README.md#test-the-api-with-docker) if a local Linux container engine is available. Record the actual container result separately. Keep prediction and live generation gaps visible.
 
-## Later coursework
+## Development references
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
 
