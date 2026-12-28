@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 09 · BLOCKED · Pre-match features**
+**Step 12 · PARTIAL · Local evidence search**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -49,7 +49,7 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | BLOCKED | [Fixture evidence needed](FEATURES.md). Audit reproduced. |
 | 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
 | 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | Planned | — |
-| 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | Planned | — |
+| 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. Rules and complete edition summaries unavailable. |
 | 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | Planned | — |
 | 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | Planned | — |
 | 15 | [Release and deployment](../steps/15-release.md) | feature/release | Planned | — |
@@ -259,6 +259,14 @@ The relationship, feasibility and consolidated audit checks reproduced the repor
 
 The [data gap](FEATURES.md) prevents verified pre-toss histories and an independent evaluation sample. No feature function, split or model was built. Leakage and split tests remain unrun. R4 and R5 remain open.
 
+### Step 09 · Merge verification
+
+PR 8 merged at `5f2470a`. The Windows feasibility and consolidated audit checks passed. Pytest reported 170 passes, nine passing subtests and two warnings. Only the two data placeholders were tracked. The assigned dataset remains the sole allowed source. Steps 09–11 remain blocked for prediction.
+
+### Step 12 · Retrieval review
+
+A separate Linux checkout used 19 project notes grounded in the assigned archive. All 18 answerable development questions retrieved the expected passage first, and nine limit checks passed. The full suite reported 180 passes, nine passing subtests and one warning. This verifies retrieval only. No generated replies or chat interface were tested. See [the review](RAG.md) for limitations and reproduction.
+
 ## Handover
 
-Request instructor approval for a complete fixture register and repeat the Step 09 checks before modelling. Analytics and retrieval work may proceed independently. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
+Review the local citations and missing edition responses. Keep ML blocked under the assigned-only restriction. Preserve those limits when planning the assistant. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.

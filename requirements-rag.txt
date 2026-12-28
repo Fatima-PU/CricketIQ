@@ -1,0 +1,4 @@
+# Install with -c requirements.txt in the existing project environment.
+faiss-cpu==1.16.1
+langchain-core==1.9.7
+langchain-text-splitters==1.2.0
