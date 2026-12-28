@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 05 · IN PROGRESS · Ten figures generated, manual review pending**
+**Step 06 · IN PROGRESS · Local analytics API**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -27,11 +27,16 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 04.2 | [Metric formulas and filters](METRICS.md) | feature/metrics | VERIFIED | Reference, rate comparisons and test suite passed locally. |
 | 04.3 | Manual reference | feature/metrics | VERIFIED | The independent PowerShell calculation matched 12.02 runs per over. |
 | 04.4 | Merge and verification | feature/metrics | VERIFIED | The student verified `fab2409` on main and origin/main. |
-| 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | In progress | Ten analyses reproduced. Manual review and publication pending. |
+| 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | VERIFIED | [PR 4](https://github.com/Fatima-PU/CricketIQ/pull/4) merged and checked on main. |
 | 05.1 | Branch and dependency inspection | feature/eda | VERIFIED | Clean branch from the metrics merge. Initial dependency check passed. |
 | 05.2 | [Plotting environment](../analysis/check_plotting.py) | feature/eda | VERIFIED | PNG and reference verified locally. Regression suite passed. |
 | 05.3 | [Figures and findings](../reports/eda.md) | feature/eda | VERIFIED | Ten figures, report, raw cross-checks and regression suite passed locally. |
-| 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | Planned | — |
+| 05.4–05.10 | EDA review and merge | feature/eda | VERIFIED | Ten plots reviewed, 58.44% reproduced, merge `36e3cc6` verified. |
+| 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | In progress | Eleven routes checked locally. Manual explorer review and merge pending. |
+| 06.1 | Branch and environment | feature/analytics-api | VERIFIED | Clean branch from `36e3cc6`. Initial package check passed. |
+| 06.2 | [Local API](API.md) | feature/analytics-api | VERIFIED | Three routes, OpenAPI, local HTTP check and automated tests passed. |
+| 06.3 | Manual check in Swagger | feature/analytics-api | VERIFIED | Student confirmed health, filters, overview and two calendar years. |
+| 06.4 | [Explorer and statistics](API.md) | feature/analytics-api | VERIFIED | Eight more read-only routes. Loopback and regression checks passed. |
 | 07 | [React overview](../steps/07-overview.md) | feature/overview | Planned | — |
 | 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | Planned | — |
 | 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | Planned | — |
@@ -168,6 +173,26 @@ The local analysis ran `python -m analysis.eda --write` and `python -m analysis.
 
 There are 219 provisional pairings across 300 listed innings. Only 228 scores give explicit wicket counts. The high list has no entry for 2018. The report documents sample bias, missing toss and season fields and the different Quetta totals.
 
+### Steps 05.4–05.10 · EDA review and merge
+
+The manual check reproduced 45 / 77 × 100 = 58.44% for Multan. PR 4 merged `316c0eb` at `36e3cc6`. The student's Windows output showed local main and origin/main together. All ten figures matched. The suite passed 128 tests and four subtests. Both data directories tracked only their placeholders.
+
+### Steps 06.1–06.2 · Local service
+
+The student started `feature/analytics-api` from `36e3cc6` with Python 3.14.11 and a clean package check. The API setup checked the assigned data, v1 build and EDA outputs. It preserved installed versions and recorded the verified API dependencies.
+
+The local `python -m scripts.check_api` check returned 200 for health, filter options and the overview. The Multan Sultans selection in Rawalpindi gave 12.02 runs per over in 2023 and 10.70 in 2024. The 2018 selection returned an empty result. A season parameter returned 422. The automated suite passed, including tests of unavailable input (503).
+
+### Step 06.3 · Student review on Windows
+
+The first API run passed 145 tests and four subtests with two dependency deprecation warnings in the TestClient stack. The interpreter reported no broken requirements. Swagger returned HTTP 200 for readiness, filter options and both T01 queries. For Multan Sultans in Rawalpindi, the 2023 response contained 3 innings, 711 runs, 355 legal balls and 14 wickets lost. Changing only the year to 2024 returned 2 innings, 428 runs, 240 legal balls and 9 wickets lost.
+
+### Step 06.4 · Explorer and statistics
+
+The extended `python -m scripts.check_api` check verified the OpenAPI paths and live HTTP results. It found 262 and 253 runs in one provisional pairing, separate Quetta win totals of 44 and 43, distinct W02 entries and the two grouped rates of 12.02 and 10.70. A missing player row returned 404. Invalid grouping and an excessive page size returned 422.
+
+The local `python -m pytest -q -p no:cacheprovider` suite passed, including checks for a missing table (503), a valid empty result (200), invalid filters, tied ranks and stable pagination. The remaining coverage limits include incomplete seasons, provisional keys, missing wicket counts, ambiguous player identities and no toss choices.
+
 ## Handover
 
-Review the ten charts and verify Multan’s 45 wins in 77 decisions using T03. Record a personal observation and a caveat for each figure. Review the Git changes and exclusions before staging. Publication and merge remain pending.
+Manually compare both batting perspectives in the [interactive API](API.md#explore-the-lists) and inspect grouped statistics. Review the changed paths and data exclusions before staging. This local API has no published deployment. Git review and merge remain pending.

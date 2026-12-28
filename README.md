@@ -31,7 +31,7 @@ python -I -B -m venv .venv
 
 Then run the two checks above. Using the executable directly avoids activation scripts and PowerShell policy changes.
 
-[requirements.txt](requirements.txt) pins pandas, NumPy, pytest, Matplotlib and Seaborn. The plotting versions come from the verified project interpreter. A fresh installation of the expanded file remains untested. Transitive dependencies may vary.
+[requirements.txt](requirements.txt) pins the analysis packages, test tools and local API dependencies verified in the project environment. A fresh installation of the expanded file remains untested. Transitive dependencies may vary.
 
 ## Set up and inspect the assigned data
 
@@ -134,12 +134,25 @@ The [analysis](analysis/eda.py) uses the shared queries and verifies the referen
 
 The ten figures belong in `reports/figures/`. The separate plotting preview stays local. Review the [tests](tests/test_eda.py) and [analysis decisions](docs/DECISIONS.md) alongside the report.
 
+## Run the local analytics API
+
+The local service exposes 11 read-only routes for readiness, filters, overview, team spans, head-to-head scores, leaderboards, player search and profiles, player comparison, provisional fixtures and statistics. Use the [local API guide](docs/API.md) to reproduce the Multan Sultans query, compare calendar years and interpret empty selections. Run from the project root after building v1.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m scripts.check_api
+.\.venv\Scripts\python.exe -B -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [interactive documentation](http://127.0.0.1:8000/docs) while the server is running. Stop it with Ctrl+C. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is the contract for future clients.
+
+For a first check, open [this team pairing](http://127.0.0.1:8000/api/v1/teams/compare?team=Multan&opponent=Quetta&year=2023&venue=Rawalpindi). One provisional fixture has both innings listed. The [route guide](docs/API.md#explore-the-lists) includes the expected scores, supported metrics and pagination rules. A missing reply stays unknown. No route accepts SQL or custom formulas.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
-| `backend/` and `tests/` | Shared cricket statistics, smoke tests, data checks and metric tests |
-| `scripts/` | Local archive extraction and file verification |
+| `backend/` and `tests/` | Shared statistics, FastAPI routes, data checks and tests |
+| `scripts/` | Local archive extraction, file verification and API checks |
 | `analysis/` | CSV inspection, cleaning, reconciliation and exploratory analysis |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
@@ -148,7 +161,7 @@ The ten figures belong in `reports/figures/`. The separate plotting preview stay
 
 ## Planned design
 
-- FastAPI will serve the same shared metrics used by the EDA report to React and Recharts.
+- The planned React and Recharts dashboard will consume the [FastAPI contract](docs/API.md) and display the same metric definitions as the EDA report.
 - A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
 - LangChain and FAISS will retrieve cited background material. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 

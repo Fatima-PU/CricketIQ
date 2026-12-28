@@ -126,6 +126,27 @@ The [EDA report](../reports/eda.md) addresses R2 and supports R1, R7 and R9. The
 - Apply the Step 04 thresholds to ranking and spread. Preserve the two W02 identities under review. Never pool B01 with the overlapping B04 list. These descriptive findings do not select predictors or tune a model.
 - Keep the English report, ten analytical PNGs and verification record together. Changes in renderer may alter pixels. Hash the analytical inputs separately and require identical PNGs for the same renderer.
 
+## Step 06.2 · Local API and data boundaries
+
+This increment supports R3, R7 and R9. See the [contract](API.md), [route tests](../tests/test_api.py) and [HTTP check](../scripts/check_api.py).
+
+- Load the two team lists once per process and report readiness separately from empty results. Check the build against the assigned archive and processed hashes. Restart after rebuilding v1.
+- Use the same `Filters`, `select_rows` and `calculate` functions as the reference query. The overview uses one selection across all three measures. Count only provisional keys represented in that selection.
+- Reject unknown and repeated inputs. Distinguish a valid but empty selection (200), invalid dimensions (422) and unavailable data (503). Preserve the reason for missing measures.
+- Limit browser access to configured local origins. Keep the interactive schema and read-only summaries available without a frontend. Future list routes need bounded pagination and stable ordering.
+
+## Step 06.4 · Analytics routes and record identity
+
+These decisions support R3, R7 and R9. The [statistics contract](API.md#supported-statistics) also provides a bounded interface for future R6 work.
+
+- Load nine verified inputs together. If one is unavailable, fail readiness for the snapshot. This prevents the client from mixing builds or silently showing partial rankings.
+- Keep T03 summaries and L01 final counts separate. Head-to-head results use the two batting lists. Search both sides of a fixture, group its observations and paginate the resulting keys. Each side's score still uses its own batting rows.
+- Identify a span by data version, source and source row. Retain the original label, ambiguity flag and reported years. A profile can show a rate that fails the ranking threshold. Never combine overlapping player lists.
+- Apply competition ranks before search and paging. A page can split a tie, so retain the rank on every item and use deterministic secondary keys. Search is a literal substring.
+- Restrict statistics to existing metric definitions, compatible inputs and at most one named grouping. Group rates use pooled counts. Suppress incomplete totals and show missing reasons. Unsupported combinations return 422.
+
+See the [explorer tests](../tests/test_api_explorer.py) and [loopback checks](../scripts/check_api.py) for examples and regression coverage.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
