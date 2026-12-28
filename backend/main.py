@@ -51,7 +51,7 @@ def create_app(*, loader=load_snapshot, data_dir: Path | None = None) -> FastAPI
         finally:
             api.state.snapshot = None
 
-    api = FastAPI(title="CricketIQ Analytics", version="1.1.0", lifespan=lifespan,
+    api = FastAPI(title="CricketIQ Analytics", version="1.2.0", lifespan=lifespan,
                   description="Read-only statistics from selected PSL records. Years are calendar years.")
     api.add_middleware(CORSMiddleware, allow_origins=local_origins(), allow_methods=["GET"],
                        allow_credentials=False)

@@ -2,6 +2,7 @@
 from backend.analytics import fixture_summary
 from backend.api_data import SCOPE, SOURCES, dimensions, overview
 from backend.api_spans import PLAYER_SCOPE, TEAM_SCOPE, context, identity, page, player_row
+from backend.explorer import outcomes
 from backend.filters import CAREERS, COMBINED, Filters, select_rows
 from backend.metrics import calculate, count, definition
 
@@ -20,7 +21,8 @@ def head_to_head(snapshot, params):
     coverage = fixture_summary(snapshot.tables, where)
     reverse = Filters(team=where.opponent, opponent=where.team, year=where.year, venue=where.venue)
     coverage["scope"] = FIXTURE_SCOPE + " Each side includes only its own batting contributions."
-    return dict(**coverage, sides=[overview(snapshot, COMBINED, side) for side in (where, reverse)])
+    return dict(**coverage, outcomes=outcomes(snapshot.tables, where),
+                sides=[overview(snapshot, COMBINED, side) for side in (where, reverse)])
 
 
 def innings(row):

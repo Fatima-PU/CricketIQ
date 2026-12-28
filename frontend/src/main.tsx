@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BookOpen, ChevronDown, CircleAlert, FilterX, RotateCcw, X, Info, Layers3, CalendarDays, MapPin, Shield, Swords } from 'lucide-react'
 import { dashboard, defaults, latest, options } from './api.ts'
@@ -7,6 +7,15 @@ import { Results } from './Results.tsx'
 import Stadium from './Stadium.tsx'
 import '@fontsource-variable/manrope'
 import './style.css'
+import './explorer.css'
+import type { DetailParams, MatchesParams } from './contract.ts'
+import Rankings from './Rankings.tsx'
+import Players from './Players.tsx'
+import Matches from './Matches.tsx'
+
+const Teams=lazy(()=>import('./Teams.tsx'))
+const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer'}
+type Page=keyof typeof pages
 
 function Guide() {
   const ref = useRef<HTMLDialogElement>(null)
@@ -22,6 +31,8 @@ function Guide() {
         <dt>Run rate (RPO)</dt><dd>Runs per over. Six times the total runs divided by total legal balls. Short innings contribute fewer balls.</dd>
         <dt>Wickets lost</dt><dd>A dash means at least one score lacks a wicket count. A recorded zero is shown as zero.</dd>
         <dt>Calendar years</dt><dd>The chart keeps other calendar years for comparison. A gap means no listed score for that combination.</dd>
+        <dt>Team results</dt><dd>Each listed fixture counts once. Conflicting result markers leave it unresolved. T03 and L01 report separate win counts.</dd>
+        <dt>Player records</dt><dd>Rankings apply sample thresholds before search. Profiles show individual reported spans. Select Compare players to hold one row and choose another from the same list.</dd>
       </dl>
       <div className="unavailable"><button disabled>Season</button><button disabled>Toss</button> No verified season IDs or toss choices.</div>
     </dialog>
@@ -52,6 +63,16 @@ function Controls({values, selected, change}: {values: Options, selected: Select
 }
 
 function App() {
+  const [page,show]=useState<Page>('Overview')
+  const [match,setMatch]=useState<MatchesParams>({})
+  const [player,setPlayer]=useState<DetailParams>()
+  function visit(next:Page,fixture:MatchesParams={},row?:DetailParams) {
+    if(next===page) return
+    show(next); setMatch(fixture); setPlayer(row)
+    if(filters) { setError(''); setResult(undefined) }
+    window.scrollTo(0,0)
+    requestAnimationFrame(()=>document.querySelector<HTMLElement>('#dashboard')?.focus({preventScroll:true}))
+  }
   const [filters,setFilters] = useState<Options>()
   const [selection,setSelection] = useState<Selection>(defaults)
   const [result,setResult] = useState<Data>()
@@ -59,9 +80,9 @@ function App() {
   const [attempt,retry] = useState(0)
   useEffect(()=> latest(options,setFilters,setError), [attempt])
   useEffect(()=>{
-    if (!filters) return
+    if (!filters || page!=='Overview') return
     return latest(signal => dashboard(filters,selection,signal), setResult, setError)
-  }, [filters,selection])
+  }, [filters,selection,page])
   function change(next: Selection) {
     setResult(undefined)
     setError('')
@@ -79,18 +100,26 @@ function App() {
     <header>
       <div className="bar wrap">
         <div className="brand"><img alt="" src="/mark.svg"/>Cricket<span>IQ</span></div>
+        <nav aria-label="CricketIQ">{(Object.keys(pages) as Page[]).map(k=>
+          <button key={k} aria-current={page===k?'page':undefined} onClick={()=>visit(k)}>{k}</button>)}</nav>
         <div className="tools">
-          <span className={'connection '+(error?'offline':filters?'ready':'')}><i/>
-            {error?'Data unavailable':filters?'API connected':'Connecting'}</span>
+          {page==='Overview'&&<span className={'connection '+(error?'offline':filters?'ready':'')}><i/>
+            {error?'Data unavailable':filters?'API connected':'Connecting'}</span>}
           <Guide/>
         </div>
       </div>
       <div className="hero"><Stadium/><div className="wrap">
-        <div className="league">Pakistan Super League{filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
-        <h1>Performance overview</h1>
+        <div className="league">Pakistan Super League{page!=='Rankings'&&page!=='Players'&&filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
+        <h1>{pages[page]}</h1>
       </div></div>
     </header>
     <main id="dashboard" className="wrap" tabIndex={-1}>
+      {filters && page!=='Overview' ?
+        <Suspense fallback={<div className="box notice" role="status">Loading explorer…</div>}>
+          {page==='Teams'?<Teams options={filters} open={q=>visit('Matches',q)}/>:
+            page==='Rankings'?<Rankings open={p=>visit('Players',{},p)}/>:
+            page==='Players'?<Players initial={player}/>:<Matches options={filters} initial={match}/>}
+        </Suspense> : <>
       {filters&&<Controls values={filters} selected={selection} change={change}/>}
       {error ? <section role="alert" className="box message">
         <CircleAlert/><h2>Couldn’t load the dashboard</h2><p>{error}</p>
@@ -103,8 +132,9 @@ function App() {
         <p>No records match these filters. Try a different year, team or score list.</p>
         <button className="action" onClick={()=>change(defaults)}>Reset filters</button>
       </section> : <Results data={result} selection={selection} change={change}/>}
+      </>}
       <footer>
-        <span><Info size={15}/>Selected scores only. Calendar years have incomplete coverage.</span>
+        <span><Info size={15}/>{page==='Players'||page==='Rankings'?'Selected spans only. Coverage varies by list.':'Selected scores only. Calendar years have incomplete coverage.'}</span>
         <span>Source · <a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noreferrer">Muhammad Khalid, Kaggle</a>
         {filters&&' · '+filters.data_version}</span>
       </footer>

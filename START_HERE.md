@@ -97,6 +97,17 @@ The selected year changes the cards, ranking and highlighted point. The chart re
 
 **Viva practice.** Why divide six times the total runs by the total legal balls when innings lengths differ?
 
+## Check the explorer screens
+
+Start the [API and dashboard](README.md#run-the-react-overview) in separate terminals. Keep both processes running.
+
+1. In Teams, select Multan Sultans and Quetta Gladiators, 2023 and Rawalpindi. Look for one provisional fixture and one Multan win. The table should show 13.10 and 12.65 runs per over in 2023.
+2. Choose **View matches** and expand 2023-03-11. Confirm 262/3 and 253/8. Reset to 219 candidates, try oldest first, advance a page and search for the date. An unmatched search should give an empty state.
+3. In Rankings, choose Bowling and Economy. Check the minimum of 120 legal balls. Return to Batting, open Babar Azam and compare with Fakhar Zaman. Check runs and innings. Try selecting the first row twice.
+4. In Players, switch to Bowling and search for Mohammad Irfan. Check both flagged rows. Reset and repeat the navigation on a narrow screen.
+
+**Viva practice.** What would you report alongside a comparison of a two-innings sample and a forty-innings sample?
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.

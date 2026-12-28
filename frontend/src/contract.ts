@@ -28,6 +28,78 @@ export type StatsParams = {
 }
 export type StatsResponse = Stats
 
+export const teamsPath = "/api/v1/teams"
+export type TeamsParams = {
+  team?: string | null
+}
+export type TeamsResponse = Teams
+
+export const playersPath = "/api/v1/players"
+export type PlayersParams = {
+  page?: number
+  page_size?: number
+  search?: string | null
+  sort?: "name" | "row"
+  source?: "B02" | "B03" | "W02" | "F01" | "F02"
+}
+export type PlayersResponse = Players
+
+export const leaderboardsPath = "/api/v1/leaderboards"
+export type LeaderboardsParams = {
+  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
+  page?: number
+  page_size?: number
+  search?: string | null
+  source: "B02" | "B03" | "W02" | "F01" | "F02" | "T03"
+}
+export type LeaderboardsResponse = Ranking
+
+export const comparisonPath = "/api/v1/comparison"
+export type ComparisonParams = {
+  left: number
+  right: number
+  source: "B02" | "B03" | "W02" | "F01" | "F02"
+}
+export type ComparisonResponse = Comparison
+
+export const matchesPath = "/api/v1/matches"
+export type MatchesParams = {
+  opponent?: string | null
+  page?: number
+  page_size?: number
+  search?: string | null
+  sort?: "newest" | "oldest"
+  team?: string | null
+  venue?: string | null
+  year?: number | null
+}
+export type MatchesResponse = Matches
+
+export const duelPath = "/api/v1/teams/compare"
+export type DuelParams = {
+  opponent: string
+  team: string
+  venue?: string | null
+  year?: number | null
+}
+export type DuelResponse = HeadToHead
+
+export const detailPath = "/api/v1/players/{source}/{source_row}"
+export type DetailParams = {
+  source: "B02" | "B03" | "W02" | "F01" | "F02"
+  source_row: number
+}
+export type DetailResponse = Profile
+
+export type Comparison = {
+  data_version: string
+  filters: Record<string, string | number>
+  left: Player
+  right: Player
+  scope: string
+  source: string
+}
+
 export type FilterOptions = {
   data_version: string
   scope: string
@@ -37,6 +109,59 @@ export type FilterOptions = {
   teams: Array<string>
   venues: Array<string>
   years: Array<number>
+}
+
+export type HeadToHead = {
+  candidate_fixtures: number
+  data_version: string
+  filters: Record<string, string | number>
+  outcomes: Outcomes
+  paired_innings: number
+  scope: string
+  selected_innings: number
+  sides: Array<Overview>
+  single_innings: number
+  source: string
+}
+
+export type Matches = {
+  data_version: string
+  filters: Record<string, string | number>
+  items: Array<Fixture>
+  page: number
+  page_size: number
+  scope: string
+  selected_innings: number
+  sort: string
+  source: string
+  total: number
+}
+
+export type Fixture = {
+  both_listed: boolean
+  fixture_key: string
+  innings: Array<Innings>
+  match_date: string
+  venue: string
+}
+
+export type Innings = {
+  innings_number: 1 | 2
+  legal_balls: number
+  opponent: string
+  result: string
+  source: "T01" | "T02"
+  source_row: number
+  team: string
+  team_runs: number
+  wickets_lost: number | null
+}
+
+export type Outcomes = {
+  opponent_wins: number
+  team_wins: number
+  tied: number
+  unresolved: number
 }
 
 export type Overview = {
@@ -62,6 +187,123 @@ export type Measure = {
   value: number | null
 }
 
+export type Player = {
+  innings: number | null
+  label: string
+  matches: number | null
+  metrics: Array<Statistic>
+  review_identity: boolean
+  source_row: number
+  span: string
+}
+
+export type Players = {
+  data_version: string
+  filters: Record<string, string | number>
+  items: Array<Identity>
+  page: number
+  page_size: number
+  scope: string
+  sort: string
+  source: string
+  total: number
+}
+
+export type Identity = {
+  label: string
+  review_identity: boolean
+  source_row: number
+  span: string
+}
+
+export type Profile = {
+  data_version: string
+  distribution: Distribution
+  examples: Examples | null
+  filters: Record<string, string | number>
+  item: Player
+  scope: string
+  source: string
+}
+
+export type Distribution = {
+  bins: Array<Band>
+  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
+  total: number
+  unit: string
+  usable: number
+}
+
+export type Band = {
+  frequency: number
+  high: number
+  low: number
+  selected: boolean
+}
+
+export type Examples = {
+  iqr_runs: number | null
+  median_runs: number | null
+  points: Array<Performance>
+  reason: "small_sample" | "no_records" | "missing_input" | "identity_review" | null
+  source: "B01" | "B04" | "W01"
+  unit: "runs" | "wickets"
+}
+
+export type Performance = {
+  day: string
+  source_row: number
+  value: number | null
+  venue: string
+}
+
+export type Ranking = {
+  below_minimum: number
+  data_version: string
+  eligible: number
+  filters: Record<string, string | number>
+  items: Array<Ranked>
+  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
+  minimum: number
+  minimum_unit: string
+  page: number
+  page_size: number
+  rows: number
+  scope: string
+  sort: string
+  source: string
+  total: number
+  unavailable: number
+  unit: string
+}
+
+export type Ranked = {
+  denominator: number | null
+  label: string
+  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
+  numerator: number | null
+  rank: number
+  reason: "no_records" | "missing_input" | "zero_denominator" | null
+  review_identity: boolean
+  rows: number
+  source_row: number
+  span: string
+  unit: string
+  usable_rows: number
+  value: number | null
+}
+
+export type Statistic = {
+  denominator: number | null
+  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
+  numerator: number | null
+  reason: "no_records" | "missing_input" | "zero_denominator" | null
+  rows: number
+  unit: string
+  usable_rows: number
+  value: number | null
+}
+
 export type Stats = {
   data_version: string
   filters: Record<string, string | number>
@@ -79,20 +321,32 @@ export type GroupValue = {
   measure: Statistic
 }
 
-export type Identity = {
-  label: string
-  review_identity: boolean
-  source_row: number
-  span: string
+export type Teams = {
+  data_version: string
+  filters: Record<string, string | number>
+  items: Array<Summary>
+  scope: string
+  source: string
+  total: number
 }
 
-export type Statistic = {
-  denominator: number | null
-  metric_id: "bat_runs" | "bat_sr" | "bat_avg" | "bat_sixes" | "bowl_wickets" | "bowl_economy" | "field_catches" | "keeper_dismissals" | "keeper_catches" | "keeper_stumpings" | "team_runs" | "team_run_rate" | "team_wickets_lost" | "span_matches" | "ordinary_wins" | "tiebreak_wins" | "decided_wins" | "decided_win_pct"
-  numerator: number | null
-  reason: "no_records" | "missing_input" | "zero_denominator" | null
+export type Summary = {
+  losses: number | null
+  metrics: Array<Statistic>
+  no_results: number | null
+  source_row: number
+  span: string
+  team: string
+  tie_break_losses: number | null
+  timeline_wins: Timeline
+  wins_disagree: boolean | null
+}
+
+export type Timeline = {
+  reason: "missing_input" | "no_records" | null
   rows: number
+  source: "L01"
+  step: number | null
   unit: string
-  usable_rows: number
   value: number | null
 }

@@ -6,6 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from backend import api_catalog as schema
 from backend import api_selections as selections
 from backend import api_spans as spans
+from backend.explorer import distribution, listed_examples
 from backend.api_data import Snapshot
 from backend.api_models import Error
 
@@ -71,7 +72,10 @@ def get_profile(source: schema.Career, source_row: schema.Row, request: Request,
     """Read one source span, including measures below ranking thresholds."""
     if request.query_params:
         raise HTTPException(422, detail="Use just the source and row in the path.")
+    row = run(spans.player_row, data, source, source_row)
     return dict(**spans.context(source, spans.PLAYER_SCOPE, source_row=source_row),
+                distribution=run(distribution, data.tables, source, source_row),
+                examples=run(listed_examples, data.tables, source, row),
                 item=run(spans.profile, data, source, source_row))
 
 

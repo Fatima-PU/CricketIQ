@@ -6,7 +6,7 @@ export const defaults: Selection = { source: 'team_innings' }
 export type Data = Awaited<ReturnType<typeof dashboard>>
 export type Options = FiltersResponse
 
-export function address(base: string, path: string, params: OverviewParams | StatsParams) {
+export function address(base: string, path: string, params: Record<string, string | number | null | undefined>) {
   const url = new URL(base.replace(/\/+$/, '') + path)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.hash || url.search) {
     throw new Error('Check the public API address.')
@@ -17,7 +17,7 @@ export function address(base: string, path: string, params: OverviewParams | Sta
   return url
 }
 
-async function get<T>(path: string, query: OverviewParams | StatsParams, signal: AbortSignal): Promise<T> {
+export async function get<T>(path: string, query: Record<string, string | number | null | undefined>, signal: AbortSignal): Promise<T> {
   const base = import.meta.env?.VITE_API_BASE_URL || 'http://127.0.0.1:8000'
   const response = await fetch(address(base, path, query), {
     signal, credentials: 'omit', cache: 'no-store', headers: { Accept: 'application/json' },

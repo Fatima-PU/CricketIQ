@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 07 · IN PROGRESS · React overview**
+**Step 08 · IN PROGRESS · Teams, players and matches**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -37,11 +37,15 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 06.2 | [Local API](API.md) | feature/analytics-api | VERIFIED | Three routes, OpenAPI, local HTTP check and automated tests passed. |
 | 06.3 | Manual check in Swagger | feature/analytics-api | VERIFIED | Student confirmed health, filters, overview and two calendar years. |
 | 06.4 | [Explorer and statistics](API.md) | feature/analytics-api | VERIFIED | Eight more read-only routes. Loopback and regression checks passed. |
-| 07 | [React overview](../steps/07-overview.md) | feature/overview | In progress | Windows overview checks passed. Commit and merge pending. |
+| 07 | [React overview](../steps/07-overview.md) | feature/overview | VERIFIED | PR 6 merged at `3170846`. Windows post-merge checks passed. |
 | 07.1 | Branch and tools | feature/overview | VERIFIED | Clean branch from `f7a5fda`. Windows Node 24.13.1 and npm 11.8.0. |
 | 07.2 | [Dashboard and API types](../README.md#run-the-react-overview) | feature/overview | VERIFIED | Contract, type check, client tests and production build passed. |
 | 07.3–07.11 | Windows browser and staging checks | feature/overview | VERIFIED | Filtered values, empty selection, reset, recovery and 19 staged paths reviewed. |
-| 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | Planned | — |
+| 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | In progress | Automated checks passed. Staged review and merge pending. |
+| 08.1 | Branch and dependencies | feature/explorer | VERIFIED | Clean branch from `3170846`. Frontend packages listed and pip check passed on Windows. |
+| 08.2 | [Explorer](../README.md#explore-teams-rankings-players-and-matches) | feature/explorer | VERIFIED | API, contract, backend tests, TypeScript, client tests and build passed. |
+| 08.3 | Browser and API evidence | feature/explorer | Reviewed | Windows Overview and isolated desktop and mobile checks recorded. |
+| 08.4 | Working tree and exclusions | feature/explorer | VERIFIED | 26 expected paths before staging. Only data placeholders tracked. |
 | 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | Planned | — |
 | 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
 | 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | Planned | — |
@@ -221,6 +225,30 @@ The OpenAPI contract check and TypeScript check passed. Pytest reported 163 pass
 
 The initial staged review included 19 paths. The cached whitespace check and tracked ignored-file check returned no findings. Only the two placeholders were tracked under the raw and processed data directories.
 
+### Step 07 · Merge verification
+
+The student merged PR 6 and fast-forwarded local main to `3170846`. Windows reported 163 Python tests and four subtests passed, eight client tests passed, a clean contract check, type check and successful production build. Two TestClient deprecation warnings and two lucide-react directive warnings remained. Only the two placeholders were tracked under raw and processed data. Git status was clean.
+
+### Step 08.2 · Explorer implementation and isolated review
+
+The isolated Linux check used the assigned v1 tables, a local FastAPI process and a production build in Chromium. The HTTP and OpenAPI checks, 168 unittest cases across data, cleaning, metrics, EDA and API suites, TypeScript, 16 Node tests and the build passed. The project-environment smoke tests belong to the student checkout.
+
+- Multan Sultans and Quetta Gladiators in Rawalpindi in 2023 returned one candidate with one Multan win. The table showed 13.10 and 12.65. Opening 2023-03-11 showed 262/3 and 253/8. Switching sides, reset, sorting, pagination, date search and a no-result search were exercised.
+- Bowling economy showed Rashid Khan at 6.14 from 666 legal balls. B02 profiles showed Babar Azam with 3,504 runs in 88 innings and Fakhar Zaman with 2,525 in 84. The first row was disabled as a second choice. Two Mohammad Irfan entries remained separate in W02.
+- The browser checked all five pages at 390 CSS pixels. This does not establish support on every device. Verified season IDs and direct delivery matchups remain unavailable.
+
+### Step 08.3 · Windows checks and independent verification
+
+On Windows, the API check and OpenAPI comparison passed for the updated service. Pytest reported 170 passing tests and nine passing subtests. TypeScript and all 16 client tests passed. Vite built the client in a temporary directory. The two TestClient deprecation warnings, two lucide-react directive warnings and temporary output directory notice did not stop the checks.
+
+The Windows screenshot showed all five navigation tabs and the connected Overview with 47,997 runs, 35,095 legal balls, 8.21 runs per over, 219 provisional fixtures and six teams. Wickets were reported for 228 of 300 innings. Only Overview was confirmed visually on Windows. The other browser checks were performed in the isolated environment described above.
+
+An independent API check covered all 15 team pairs in both orders. The 219 provisional fixtures included 81 with both scores listed. Four had tied result markers. Both date orders reconciled to the same 300 innings. Checks also covered six ranking metrics, profiles and comparisons across five player lists, repeated-row rejection and an empty match search. A fresh build matched the files used for the isolated browser review.
+
+### Step 08.4 · Pre-staging review
+
+On feature/explorer at 3170846, Git listed 17 modified and nine new files. The unstaged whitespace check and tracked ignored-file check returned no findings. Only the two .gitkeep placeholders were tracked under data/raw and data/processed. The staged diff needs its own whitespace check, including the new files.
+
 ## Handover
 
-Review the overview in a pull request and verify it on the updated main branch after merge. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
+Review the 26 staged paths and run the cached whitespace check. Review the explorer in a pull request and verify the updated main branch after merge. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.

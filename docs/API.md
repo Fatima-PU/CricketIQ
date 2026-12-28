@@ -79,6 +79,14 @@ All examples below use GET with the prefix `/api/v1`. Responses identify the sou
 | `/matches?team=Multan&year=2023&venue=Rawalpindi&sort=newest` | Search either side of the combined T01/T02 lists. Add `opponent` only with `team`. The default is newest first. `sort=oldest` reverses date order. Fixture key breaks date ties. |
 | `/stats?source=T01&metric_id=team_run_rate&team=Multan&venue=Rawalpindi&group_by=year` | One summary and observed groups. Compare 2023 and 2024 to the manual overview check. |
 
+### Explorer response fields in API 1.2.0
+
+`GET /api/v1/teams/compare` includes `outcomes`. A candidate contributes once to `team_wins`, `opponent_wins`, `tied` or `unresolved`. Each batting marker is read from the batting side's perspective. Unsupported or conflicting markers leave the candidate unresolved. Scores never determine the winner. The sum of the four counts equals `candidate_fixtures`.
+
+`GET /api/v1/players/{source}/{source_row}` includes `distribution` with a metric, unit, total spans, usable spans and inclusive integer bins. Each bin gives `low`, `high`, `frequency` and `selected`. Widths are 500 runs in B02, 15 sixes in B03, 15 wickets in W02, 6 catches in F01 and 12 dismissals in F02. Unavailable counts have no selected bin.
+
+The separate nullable `examples` field lists dated high performances by exact display name only. B02 uses B01, B03 uses B04 and W02 uses W01. Fielding and keeping return null. Ambiguous labels suppress examples. Only selected batting scores with enough usable evidence support a median and interquartile range. These points cannot establish a career history or link identities across lists.
+
 Run these requests in a second PowerShell terminal with the service running.
 
 ```powershell
@@ -133,10 +141,10 @@ The server reads process environment variables on startup. The example file is a
 | `DATA_DIR` | `data/processed` | Directory containing `v1/`. Relative paths resolve from the repository root. |
 | `FRONTEND_ORIGIN` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated local browser origins. Wildcards and non-local hosts are rejected. |
 
-The process reads the assigned manifest and loads T01, T02, T03, L01, B02, B03, W02, F01 and F02 once per startup. Readiness requires all nine. The loader checks archive identity, processed hashes, keys and score inputs. Changes on disk require a restart. The full cleaning verification checks all tables separately. No API key or external dataset is required.
+The process reads the assigned manifest and loads T01, T02, T03, L01, B01, B02, B03, B04, W01, W02, F01 and F02 once per startup. Readiness requires all twelve. The loader checks archive identity, processed hashes, keys and score inputs. Changes on disk require a restart. The full cleaning verification checks all tables separately. No API key or external dataset is required.
 
 ## Verification and remaining scope
 
 Run `python -m pytest -q tests/test_api.py tests/test_api_explorer.py -p no:cacheprovider` with the project interpreter. [Tests](../tests/test_api.py) use isolated fixtures and the local v1 reference when present. The [HTTP check](../scripts/check_api.py) requires the assigned files.
 
-The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. Explorer screens remain pending. The service has no general expression or SQL interface.
+The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. The explorer also uses team summaries, team comparisons, rankings, player search, profiles, comparisons and matches. Run `python -m scripts.check_overview_contract --check` to compare all ten client routes with OpenAPI. The service has no general expression or SQL interface.
