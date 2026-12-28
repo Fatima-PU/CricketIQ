@@ -4,7 +4,7 @@
 
 Instructor — Dr. Muhammad Nadeem Majeed
 
-CricketIQ aims to help fans compare Pakistan Super League teams and players, interpret a pre-match forecast and find evidence for season-specific rules. The overview reads statistics from the local Python API. The planned assistant will reuse that API.
+CricketIQ aims to help fans compare Pakistan Super League teams and players, interpret a pre-match forecast and find evidence for season-specific rules. The overview and four explorer pages read statistics from the local Python API. The planned assistant will reuse that API.
 
 **Current scope.** The [consolidated dataset audit](reports/data_audit.md) explains what the twelve assigned files support. The records cover selected innings, rankings, team spans and cumulative steps. Complete seasons and general winner probabilities remain unsupported. See the [task board](docs/STATUS.md) for progress on the application and prediction scope.
 
@@ -143,7 +143,7 @@ The local service exposes 11 read-only routes for readiness, filters, overview, 
 .\.venv\Scripts\python.exe -B -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
 
-Open [interactive documentation](http://127.0.0.1:8000/docs) while the server is running. Stop it with Ctrl+C. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is the contract for future clients.
+Open [interactive documentation](http://127.0.0.1:8000/docs) while the server is running. Stop it with Ctrl+C. The [OpenAPI schema](http://127.0.0.1:8000/openapi.json) is the contract for the React client.
 
 For a first check, open [this team pairing](http://127.0.0.1:8000/api/v1/teams/compare?team=Multan&opponent=Quetta&year=2023&venue=Rawalpindi). One provisional fixture has both innings listed. The [route guide](docs/API.md#explore-the-lists) includes the expected scores, supported metrics and pagination rules. A missing reply stays unknown. No route accepts SQL or custom formulas.
 
@@ -166,7 +166,7 @@ npm.cmd run dev
 
 Open [the dashboard](http://127.0.0.1:5173/). The API defaults to `http://127.0.0.1:8000`. To change it, set `VITE_API_BASE_URL` in `frontend/.env.local` to the public base URL without `/api/v1` and restart Vite. Keep secrets out of the frontend. Both loopback origins on port 5173 are allowed by default. If overriding `FRONTEND_ORIGIN` in the backend process, include `http://127.0.0.1:5173`.
 
-**Repeatable checks** run from the project root. The contract check compares the tracked TypeScript types against the FastAPI schema for filter choices, summaries and grouped statistics. Use `--write` only after reviewing an intentional contract change.
+**Repeatable checks** run from the project root. The contract check compares the tracked TypeScript types against the FastAPI schema for all ten analytics routes, including profile path parameters. Use `--write` only after reviewing an intentional contract change.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m scripts.check_overview_contract --check
@@ -177,13 +177,26 @@ npm.cmd --prefix frontend run build
 
 See [the browser exercise](START_HERE.md#check-the-overview-screen). The dashboard covers selected records. Fixture identities are provisional and calendar years may be incomplete.
 
+## Explore teams, rankings, players and matches
+
+Use the same two terminals as the overview. Restart an older API process before testing. The new responses require API 1.2.0 and all twelve verified v1 tables. The dependency lock is unchanged.
+
+| Page | What to try | Scope |
+| --- | --- | --- |
+| Teams | Select a pair, venue and year. Swap sides, switch the chart to a table or open the selected matches. | Cards count each candidate once. The trend keeps all calendar years. Team records cover independent T03 spans. |
+| Rankings | Switch between batting and bowling, select a metric and open a ranked row. | The API applies thresholds before search and paging. Economy ranks lower values first. |
+| Players | Search a list, open a profile and choose **Compare players**. | Compare two distinct rows in the same list. Check the full label, span and sample size. No delivery records support direct encounters. |
+| Matches | Search a team, venue or ISO date, sort by date and expand an entry. | T01 and T02 can contribute one or both scores to a provisional fixture. |
+
+Follow the [explorer exercise](START_HERE.md#check-the-explorer-screens) to reproduce the reference cases. The client has no verified season, toss or delivery filters.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
 | `backend/` and `tests/` | Shared statistics, FastAPI routes, data checks and tests |
 | `scripts/` | Local archive extraction, file verification, API and contract checks |
-| `frontend/` | React overview, generated types, API client and tests |
+| `frontend/` | React overview, explorer screens, generated types, API client and tests |
 | `analysis/` | CSV inspection, cleaning, reconciliation and exploratory analysis |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
@@ -192,7 +205,7 @@ See [the browser exercise](START_HERE.md#check-the-overview-screen). The dashboa
 
 ## Planned design
 
-- The first React screen uses the [FastAPI contract](docs/API.md). Team, player and fixture detail pages are future work.
+- The dashboard uses the [FastAPI contract](docs/API.md) for all five screens.
 - A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
 - LangChain and FAISS will retrieve cited background material. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 

@@ -116,7 +116,15 @@ class Teams(Result):
     items: list[Summary]
 
 
+class Outcomes(Contract):
+    team_wins: int
+    opponent_wins: int
+    tied: int
+    unresolved: int
+
+
 class HeadToHead(Result):
+    outcomes: Outcomes
     candidate_fixtures: int
     single_innings: int
     paired_innings: int
@@ -141,7 +149,40 @@ class Players(Page):
     items: list[Identity]
 
 
+class Band(Contract):
+    low: int
+    high: int
+    frequency: int
+    selected: bool
+
+
+class Distribution(Contract):
+    metric_id: MetricID
+    unit: str
+    usable: int
+    total: int
+    bins: list[Band]
+
+
+class Performance(Contract):
+    day: date
+    source_row: int
+    venue: str
+    value: int | None
+
+
+class Examples(Contract):
+    source: Literal["B01", "B04", "W01"]
+    unit: Literal["runs", "wickets"]
+    points: list[Performance]
+    median_runs: float | None
+    iqr_runs: float | None
+    reason: Literal["small_sample", "no_records", "missing_input", "identity_review"] | None
+
+
 class Profile(Result):
+    distribution: Distribution
+    examples: Examples | None
     item: Player
 
 

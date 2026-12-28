@@ -88,7 +88,11 @@ def check_explorer(port, paths):
     irfan = get("players", source="W02", search="Mohammad Irfan")
     require(irfan["total"] == 2 and all(r["review_identity"] for r in irfan["items"]), "Check names")
     first, second = (x["source_row"] for x in bats)
-    player = get(f"players/B02/{first}")["item"]
+    profile = get(f"players/B02/{first}")
+    player = profile["item"]
+    require(comparison["outcomes"]["team_wins"] == 1, "Check selected fixture outcome")
+    require(sum(b["frequency"] for b in profile["distribution"]["bins"]) == 150, "Check distribution")
+    require(len(profile["examples"]["points"]) == 9, "Check separate B01 label selection")
     pair = get("comparison", source="B02", left=first, right=second)
     require(pair["left"] == player and pair["right"]["label"] == bats[1]["label"], "Check profiles")
     print("PASS: batting and economy rankings | two distinct Irfan entries | profiles and comparison")

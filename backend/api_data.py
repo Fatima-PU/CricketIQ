@@ -12,7 +12,7 @@ from backend.filters import CAREERS, COMBINED, TEAM_LISTS, Filters, checked_tabl
 from backend.metrics import calculate
 from scripts.setup_dataset import load_manifest, plain_path, require
 
-TABLES = (*TEAM_LISTS, "T03", "L01", *CAREERS)
+TABLES = (*TEAM_LISTS, "T03", "L01", *CAREERS, "B01", "B04", "W01")
 SOURCES = {"T01": "Highest totals", "T02": "Lowest totals", COMBINED: "Both team totals lists"}
 SCOPE = "Selected batting innings only. Candidate keys are provisional. Season coverage is incomplete."
 
@@ -39,7 +39,7 @@ def prepare(tables):
 
 
 def load_snapshot(folder: Path):
-    """Load all nine API tables from one verified build. Fail as a unit."""
+    """Load all twelve API tables from one verified build. Fail as a unit."""
     plain_path(folder.parent)
     plain_path(folder)
     manifest = folder / "manifest.json"

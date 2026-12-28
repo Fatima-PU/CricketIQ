@@ -219,3 +219,66 @@ class TestAssignedExplorer(Checks):
                     response = client.get(route)
                     self.assertEqual(response.status_code, 503)
                     self.assertNotIn(tmp, response.text)
+
+
+class TestStep08(Checks):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = cls.enterClassContext(TestClient(create_app(loader=lambda _: example())))
+
+    def test_outcomes_are_symmetric_and_count_paired_result_once(self):
+        for first, other, key in [("United", "Kings", "team_wins"), ("Kings", "United", "opponent_wins")]:
+            p = self.request("teams/compare", team=first, opponent=other)
+            self.assertEqual(p["outcomes"][key], 2)
+            self.assertEqual(sum(p["outcomes"].values()), p["candidate_fixtures"])
+
+    def test_conflicting_results_unknown_and_ties(self):
+        from backend.explorer import outcomes
+        from backend.filters import Filters
+        tables = example().tables
+        tables["T02"].loc[0, "result"] = "won"
+        tables["T02"].loc[1, "result"] = "tied"
+        result = outcomes(tables, Filters(team="United", opponent="Kings"))
+        self.assertEqual(result, dict(team_wins=0, opponent_wins=0, unresolved=1, tied=1))
+
+    def test_span_distribution_and_missing_examples(self):
+        p = self.request("players/B02/1")
+        bins = p["distribution"]["bins"]
+        self.assertEqual(sum(b["frequency"] for b in bins), 4)
+        self.assertEqual(sum(b["selected"] for b in bins), 1)
+        self.assertEqual(p["examples"]["reason"], "no_records")
+
+    def test_unsupported_filters_remain_rejected(self):
+        for path in ("comparison?source=W02&left=1&right=1", "players/B02/1?year=2023",
+                     "comparison?source=B02&left=1&right=2&venue=Lahore",
+                     "matches?team=United&opponent=Islamabad", "matches?opponent=Multan"):
+            self.request(path, 422)
+
+
+@unittest.skipUnless((OUT / "manifest.json").is_file(), "Requires local processed data")
+class TestStep08Snapshot(Checks):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = cls.enterClassContext(TestClient(create_app(data_dir=OUT.parent)))
+
+    def test_distributions_have_source_bound_samples(self):
+        for code, source in (("B02", "B01"), ("B03", "B04"), ("W02", "W01"), ("F01", None), ("F02", None)):
+            with self.subTest(code=code):
+                p = self.request(f"players/{code}/1")
+                d = p["distribution"]
+                self.assertEqual(sum(x["frequency"] for x in d["bins"]), d["usable"])
+                self.assertEqual((p["examples"] or {}).get("source"), source)
+        p = self.request("players/B02/1")["examples"]
+        self.assertEqual((len(p["points"]), p["iqr_runs"]), (9, 12))
+
+    def test_no_automatic_link_for_ambiguous_label(self):
+        rows = self.request("players", source="W02", search="Mohammad Irfan")["items"]
+        self.assertEqual(len(rows), 2)
+        for row in rows:
+            p = self.request("players/W02/" + str(row["source_row"]))
+            self.assertEqual(p["examples"]["points"], [])
+            self.assertEqual(p["examples"]["reason"], "identity_review")
+
+    def test_outcome_reference(self):
+        p = self.request("teams/compare", team="Multan", opponent="Quetta", year=2023, venue="Rawalpindi")
+        self.assertEqual(p["outcomes"], dict(team_wins=1, opponent_wins=0, tied=0, unresolved=0))

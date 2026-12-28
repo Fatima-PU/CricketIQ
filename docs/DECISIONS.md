@@ -154,6 +154,14 @@ See the [explorer tests](../tests/test_api_explorer.py) and [loopback checks](..
 - Count batting sides from grouped rows. Use the API's provisional fixture count. Show the coverage of explicit wicket counts and preserve a missing aggregate as a dash. No verified season identifiers or toss choices exist.
 - The client cancels obsolete requests, rejects inconsistent versions and offers a retry. Node tests use small synthetic fixtures. The running dashboard reads the API only.
 
+## Step 08 · Explorer evidence and identity
+
+- R3, R7 and R9 use the existing read-only service. Extend two responses and generate TypeScript from all analytics routes. The three extra performance lists bring startup validation to twelve tables.
+- Team pair results use recorded markers, one vote outcome per provisional key. A conflict stays unresolved. The pair chart uses calendar years because the source lacks verified season IDs.
+- Keep rankings, samples and distributions within a single reported list. Directory searches change visible choices only. A different list clears any comparison. The source and row identify a record even when two labels match.
+- Highlight a profile within fixed count bands. Keep selected performance examples separate from those bands. The source lacks deliveries and cannot support direct batter-versus-bowler results or common-year splits for player spans.
+- Browser checks use the [explorer exercise](../START_HERE.md#check-the-explorer-screens). Keep the existing client dependencies.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
