@@ -1,0 +1,30 @@
+{
+  "analysis_sha256": {
+    "check_plotting.py": "eb314a1597e51ea5a49e03d45cbfed6443414ee9796a263410b56f768814a5eb",
+    "eda.py": "0e644078bf6d0922149a1f6e0d93e9a358e551b7825121d3c69c371e4592cc39",
+    "eda_charts.py": "b0b8fc582026d4e83470748d35b28d9c7158ebb42814652654c8b09578cc0eab",
+    "eda_report.py": "5e2bf30eed2a6af5d27007126e09ea7616e523b4f1e90e8105d9e751958795e7",
+    "eda_stats.py": "85e3de2134f7f5ca7d5574c6bfb2c51bdb885e4441e8c66127f8e12bd07325a4"
+  },
+  "data_version": "v1",
+  "inputs_sha256": "eae16c04023367bd55976ec40a5a8c0957bb73248ce855c619bc2474c3b5f888",
+  "renderer": {
+    "freetype": "2.14.3",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "system": "Windows"
+  },
+  "sha256": {
+    "eda.md": "80ba88cc2d8fb519d8276fac7bbd71b2ce8ece4854b047fe61af273555d5dc30",
+    "figures/01_fixture_coverage.png": "95125184b88d39a14c639841b9825da304fe8407f1a4a71f997eade92ce02684",
+    "figures/02_team_decisions.png": "7bf8b85a7a1ff4fbef165be410308173673bc133625f439b8981f0beafa6b2f7",
+    "figures/03_batting_correlations.png": "daf122d93fb031ae5f4330207e3f1d026d675a4d1fd2b65105a0a807825753da",
+    "figures/04_team_totals.png": "75a6dcba0780e0679f00d50bfe1ee28b2f563b68c249361c141d31490236ae9f",
+    "figures/05_run_rates.png": "ff360d6de57f16666fed2917fd13662bf9ab0ef4dba7bd12db694f1c225ce39c",
+    "figures/06_wickets_by_ground.png": "5d4b4b9b4467482612ab100c7bfe716f7e2bd32e98a29698b7651f526d2b61d3",
+    "figures/07_batting_pace.png": "b03e69301f1f5b269a3c5ba6edeea468ed6dd66ff06ca5065a7b10d2a1744833",
+    "figures/08_batting_averages.png": "9e5d310ee5fc5ee73edb24451ff4961c1805b795d89f9918d0abbd042295b43f",
+    "figures/09_bowling_economy.png": "7f3c21bcf44a7c129199b4810743306c1971c4e2829e722086c48732817001e5",
+    "figures/10_high_score_spread.png": "5aecb349cc503b6fba8f0e65aca9c0071129766faa9ea00f67c1106dbaaafa7d"
+  }
+}

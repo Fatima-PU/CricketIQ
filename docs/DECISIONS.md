@@ -108,6 +108,24 @@ The [definitions](METRICS.md) and [reference check](../analysis/check_metrics.py
 - For comparisons, use minimum exposures of 100 balls faced, 10 dismissals or 120 legal balls bowled for the respective rate rankings. These are transparent project choices. They reduce the influence of small samples while retaining individual profiles. Show distribution summaries from three observations within a single selected batting list.
 - Check the same filtered T01 example against the original CSV and v1. Retain it for later integration checks. Quetta's two win figures still refer to separate sources.
 
+## Step 05.2 · Reproducible plotting
+
+This step supports R2, R7 and R9. See the [plotting tests](../tests/test_eda_plotting.py) and [reference query](METRICS.md#reproduce-one-result).
+
+- Render with the Matplotlib Agg canvas and Seaborn styling so the chart can run without a desktop display. Record the two direct package versions in `requirements.txt` after the rendering and regression checks succeed.
+- Compare plotted values and the reference marker with the underlying counts. Pixel hashes can change with the operating system and fonts. The local preview is ignored by Git and does not count toward the analytical figures.
+- Keep the selection explicit. The reference chart illustrates the scoring rate of Multan Sultans in three listed high totals. There is no season-wide inference.
+
+## Step 05.3 · Interpreting selected records
+
+The [EDA report](../reports/eda.md) addresses R2 and supports R1, R7 and R9. The [checks](../tests/test_eda.py) test sample sizes, rates, chart inputs, exclusions and preservation of conflicting files.
+
+- Count provisional team pairings by calendar year. The archive lacks season identifiers and complete fixture coverage. Use decided games within each reported T03 span for team percentages. Keep the Quetta discrepancy visible.
+- Replace the toss question with a rank correlation analysis. No toss decisions are recorded. The same 135 qualified B02 rows support each cell. Some measures share formula inputs.
+- Compare high and low lists separately for rates and spread. Wicket means include explicit counts only. Show how many scores provide that information. Retain extreme scores and report the separate IQR checks.
+- Apply the Step 04 thresholds to ranking and spread. Preserve the two W02 identities under review. Never pool B01 with the overlapping B04 list. These descriptive findings do not select predictors or tune a model.
+- Keep the English report, ten analytical PNGs and verification record together. Changes in renderer may alter pixels. Hash the analytical inputs separately and require identical PNGs for the same renderer.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
