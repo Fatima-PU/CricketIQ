@@ -4,3 +4,10 @@ numpy==2.5.5
 pytest==9.2.0
 matplotlib==3.11.2
 seaborn==0.13.2
+
+# Local analytics API and route tests
+fastapi==0.141.1
+httpx==0.28.1
+pydantic==2.13.5
+starlette==1.6.0
+uvicorn==0.52.4

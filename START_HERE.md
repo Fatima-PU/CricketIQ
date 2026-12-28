@@ -66,6 +66,22 @@ Follow the [reproduction steps](README.md#reproduce-the-exploratory-analysis) an
 
 **Viva practice.** What would you need to know before using the spread of selected high scores as a measure of a batter’s career consistency?
 
+## Check the first API routes
+
+Use the [API guide](docs/API.md) to start the local server. Open `/docs`, expand `GET /api/v1/overview` and select **Try it out**. Choose source `T01`, team `Multan Sultans`, venue `Rawalpindi` and year `2023`. Leave the opponent blank. Execute and inspect `filters` and `team_run_rate`.
+
+**Manual check.** Change only the year to 2024. Confirm that the echoed year and sample size change. Compare the first result of 711 runs from 355 legal balls with 428 from 240 in the second. In 2018 the same selection is empty.
+
+**Viva practice.** Why should an empty selection return a null rate instead of zero?
+
+## Check the explorer routes
+
+In the [interactive API](http://127.0.0.1:8000/docs), expand `GET /api/v1/teams/compare` and choose **Try it out**. Enter `Multan Sultans`, `Quetta Gladiators`, `Rawalpindi` and `2023` for team, opponent, venue and year. One provisional fixture contains two batting innings. The first side has 262 runs, the second 253. Swap the sides. The two contributions switch order and the fixture count remains one.
+
+Try `GET /api/v1/stats` with `source=T01`, `metric_id=team_run_rate`, `team=Multan`, `venue=Rawalpindi` and `group_by=year`. Leave the year blank. Compare the 2023 and 2024 entries to the overview. Only calendar years represented in the selection appear.
+
+**Viva practice.** Why group innings by fixture before splitting match results into pages?
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
