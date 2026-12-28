@@ -82,6 +82,21 @@ Try `GET /api/v1/stats` with `source=T01`, `metric_id=team_run_rate`, `team=Mult
 
 **Viva practice.** Why group innings by fixture before splitting match results into pages?
 
+## Check the overview screen
+
+Follow the [two-terminal instructions](README.md#run-the-react-overview). Open Data guide for metric definitions and coverage. Check the Network tab for `overview` and both `stats` requests.
+
+Choose **Highest totals**, **Multan Sultans** as the batting team and **Rawalpindi**. Leave the opponent unrestricted. Change only the calendar year.
+
+| Year | Innings | Runs | Legal balls | Runs per over | Wickets lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 3 | 711 | 355 | 12.02 | 14 |
+| 2024 | 2 | 428 | 240 | 10.70 | 9 |
+
+The selected year changes the cards, ranking and highlighted point. The chart retains other years for context. Check the tooltip or switch to the table. Try 2018 for an empty result, then reset. Stop the API with Ctrl+C in terminal 1, refresh the dashboard and check the visible error. Restart the API and select Retry.
+
+**Viva practice.** Why divide six times the total runs by the total legal balls when innings lengths differ?
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
