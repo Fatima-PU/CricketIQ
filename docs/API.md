@@ -1,6 +1,6 @@
 # CricketIQ Analytics API
 
-The local service exposes eleven read-only routes for the assigned PSL records. The [generated OpenAPI document](http://127.0.0.1:8000/openapi.json) defines the interface. Use its query fields, response types and error codes when building clients. The [interactive documentation](http://127.0.0.1:8000/docs) uses the same schema.
+The local service exposes eleven GET routes and one read-only assistant POST for the assigned PSL records. The [generated OpenAPI document](http://127.0.0.1:8000/openapi.json) defines the interface. Use its query fields, response types and error codes when building clients. The [interactive documentation](http://127.0.0.1:8000/docs) uses the same schema.
 
 ## Run on Windows
 
@@ -143,8 +143,22 @@ The server reads process environment variables on startup. The example file is a
 
 The process reads the assigned manifest and loads T01, T02, T03, L01, B01, B02, B03, B04, W01, W02, F01 and F02 once per startup. Readiness requires all twelve. The loader checks archive identity, processed hashes, keys and score inputs. Changes on disk require a restart. The full cleaning verification checks all tables separately. No API key or external dataset is required.
 
+## Ask CricketIQ
+
+`POST /api/v1/assistant` accepts JSON with a question of 1–320 characters and an optional integer `choice` from a prior clarification. Resubmit the same question with the selected source row. Query parameters and extra body fields return 422. Missing data or an unverifiable stats response returns 503. The response identifies the route and mode, message, citations, choices and the optional full Stats reply. See the [evaluation](../reports/assistant.md).
+
+```powershell
+$url = 'http://127.0.0.1:8000/api/v1/assistant'
+$body = @{question='Multan Sultans run rate in Rawalpindi 2023 T01'} | ConvertTo-Json
+Invoke-RestMethod -Uri $url -Method Post -ContentType 'application/json' -Body $body
+$body = @{question='Mohammad Irfan wickets'; choice=17} | ConvertTo-Json
+Invoke-RestMethod -Uri $url -Method Post -ContentType 'application/json' -Body $body
+```
+
+Default document mode is `retrieval_only`. Optional extractive generation uses a locally running Ollama service at `127.0.0.1:11434`. Set backend process variables `LLM_PROVIDER=ollama` and `LLM_MODEL` to the name of an already installed local model. Leave both unset for evidence only. No model is installed or downloaded by CricketIQ. When a provider is offline or returns an unverified excerpt the full passage remains visible. No credentials or provider settings belong in the React bundle.
+
 ## Verification and remaining scope
 
 Run `python -m pytest -q tests/test_api.py tests/test_api_explorer.py -p no:cacheprovider` with the project interpreter. [Tests](../tests/test_api.py) use isolated fixtures and the local v1 reference when present. The [HTTP check](../scripts/check_api.py) requires the assigned files.
 
-The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. The explorer also uses team summaries, team comparisons, rankings, player search, profiles, comparisons and matches. Run `python -m scripts.check_overview_contract --check` to compare all ten client routes with OpenAPI. The service has no general expression or SQL interface.
+The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. The explorer also uses team summaries, team comparisons, rankings, player search, profiles, comparisons and matches. Run `python -m scripts.check_overview_contract --check` to compare the ten analytics GET routes and assistant POST with OpenAPI. The service has no general expression or SQL interface.

@@ -1,0 +1,45 @@
+.askGrid { display:grid; grid-template-columns:minmax(0,2fr) minmax(285px,1fr); gap:20px; align-items:start; font-size:14px; overflow-wrap:anywhere }
+.askGrid h2 { font-size:18px; letter-spacing:-.5px; margin:0 }
+.askGrid small { font-size:12px; color:var(--muted); display:block; margin-top:5px }
+.askGrid button:disabled { opacity:.55 }
+.chatTitle,.suggestions { padding:20px 24px }
+.chatTitle { display:flex; gap:10px; align-items:center; color:var(--green); border-bottom:1px solid var(--edge) }
+.chatTitle button { margin-left:auto; font-size:13px }
+.history { height:clamp(320px,42vh,550px); overflow:auto; padding:20px 24px; scrollbar-width:thin }
+.welcome { margin:auto; max-width:390px; display:grid; justify-items:center; align-content:center; text-align:center; height:100%; gap:12px }
+.welcome img { width:54px; padding:10px; border-radius:18px; background:#063b38 }
+.welcome h2 { font-size:23px }
+.welcome p,.suggestions p { color:var(--muted); line-height:1.65 }
+.welcome button,.pick { background:#eef8f4; border:1px solid #c9e6dc; padding:10px 14px; border-radius:12px; color:var(--green); font-size:13px; margin-top:6px }
+.suggestions h2 { margin-bottom:9px }
+.suggestions button { text-align:left; width:100%; justify-content:space-between; font-size:13.5px; padding:15px 0; line-height:1.5; border-bottom:1px solid var(--edge) }
+.suggestions svg { flex-shrink:0; color:var(--green) }
+.suggestions button:hover { color:var(--green) }
+.suggestions p { padding-top:18px; font-size:12px }
+.conversation { min-width:0 }
+.question { margin:2px 0 18px auto; max-width:88%; width:fit-content; background:#074543; color:white; border-radius:15px 15px 3px 15px; padding:11px 16px }
+.response { line-height:1.65; margin:0 0 24px }
+.response b { display:flex; gap:8px; align-items:center; color:var(--green); font-size:12px; margin:6px 0 }
+.response b img { width:24px; background:#063b38; padding:4px; border-radius:8px }
+.response details { margin-top:10px; border-top:1px solid #cfe3db; padding-top:9px; font-size:13px }
+.response details p { margin:9px 0 }
+.response summary { color:var(--green); cursor:pointer; font-weight:750 }
+.response svg { vertical-align:middle }
+.answerStat { background:#eff8f4; border-radius:12px; padding:10px 16px 14px; margin-top:9px }
+.answerStat strong { font-size:26px; color:#005a48; margin-right:6px }
+.answerStat span { font-size:13px }
+.conversation form { padding:15px 22px; border-top:1px solid var(--edge) }
+.conversation form>div { display:flex; padding:6px; border:1px solid #c4d9d4; border-radius:13px; align-items:center }
+.conversation form>div:focus-within { outline:2px solid var(--green) }
+.conversation input { border:0; min-width:0; flex:1; padding:8px; color:inherit; font:inherit; outline:0 }
+.conversation form button { background:var(--green); color:white; border-radius:10px; width:38px; height:38px }
+@media(max-width:880px) {
+ .askGrid { grid-template-columns:minmax(0,1fr); gap:12px }
+ .chatTitle,.suggestions,.history,.conversation form { padding:14px }
+ .welcome h2 { font-size:20px }
+}
+@media(max-width:480px) {
+ .bar nav { display:grid; grid-template-columns:repeat(3,1fr); height:auto; gap:0 }
+ .bar nav button { min-height:34px; font-size:12px }
+ .conversation input { font-size:16px }
+}

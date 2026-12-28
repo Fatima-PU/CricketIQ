@@ -13,6 +13,7 @@ from fastapi.responses import JSONResponse
 from backend.api_data import Snapshot, checked_filters, load_snapshot, overview
 from backend.api_models import Error, FilterOptions, Health, Overview, OverviewQuery
 from backend.api_routes import current, router
+from backend.assistant import router as assistant_router
 from scripts.setup_dataset import ROOT
 
 DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
@@ -51,9 +52,9 @@ def create_app(*, loader=load_snapshot, data_dir: Path | None = None) -> FastAPI
         finally:
             api.state.snapshot = None
 
-    api = FastAPI(title="CricketIQ Analytics", version="1.2.0", lifespan=lifespan,
+    api = FastAPI(title="CricketIQ Analytics", version="1.3.0", lifespan=lifespan,
                   description="Read-only statistics from selected PSL records. Years are calendar years.")
-    api.add_middleware(CORSMiddleware, allow_origins=local_origins(), allow_methods=["GET"],
+    api.add_middleware(CORSMiddleware, allow_origins=local_origins(), allow_methods=["GET", "POST"],
                        allow_credentials=False)
 
     @api.exception_handler(RequestValidationError)
@@ -93,6 +94,7 @@ def create_app(*, loader=load_snapshot, data_dir: Path | None = None) -> FastAPI
         return overview(snapshot, params.source, where)
 
     api.include_router(router)
+    api.include_router(assistant_router)
     return api
 
 

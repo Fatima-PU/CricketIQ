@@ -91,6 +91,39 @@ export type DetailParams = {
 }
 export type DetailResponse = Profile
 
+export const assistantPath = "/api/v1/assistant"
+export type AssistantBody = Question
+export type AssistantResponse = Answer
+
+export type Answer = {
+  choices: Array<Choice>
+  citations: Array<Citation>
+  message: string
+  mode: "retrieval_only" | "local_extract" | "statistics" | "notice"
+  route: "document" | "statistic" | "mixed" | "clarification" | "unsupported"
+  stats: Stats | null
+}
+
+export type Choice = {
+  label: string
+  row: number
+  source: string
+  span: string
+}
+
+export type Citation = {
+  dataset: string
+  id: string
+  line: number
+  path: string
+  publisher: string
+  review_date: string
+  season: string | null
+  section: string
+  text: string
+  title: string
+}
+
 export type Comparison = {
   data_version: string
   filters: Record<string, string | number>
@@ -255,6 +288,11 @@ export type Performance = {
   source_row: number
   value: number | null
   venue: string
+}
+
+export type Question = {
+  choice?: number | null
+  question: string
 }
 
 export type Ranking = {
