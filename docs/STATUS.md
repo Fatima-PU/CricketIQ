@@ -1,22 +1,25 @@
 # CricketIQ task board
 
-**Step 02.7 · LOCAL REVIEW VERIFIED · 2026-12-28**
+**Step 03 · IN PROGRESS · Local cleaning verified**
 
-The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The local review covers 31 changed paths. See the pull request and Git history for publication and merge status.
+The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. Branch review is pending.
 
 | Step | Work | Suggested branch | State | Evidence |
 | --- | --- | --- | --- | --- |
 | 00 | [Environment check](../steps/00-preflight.md) | Read only | VERIFIED | Windows toolchain confirmed |
 | 01 | [Project foundation](../steps/01-foundation.md) | main | VERIFIED | Two tests passed, 12 exclusions and 39 included paths checked |
-| 02 | [Dataset audit](../steps/02-audit.md) | feature/data-audit | VERIFIED | Dataset audit and local checks complete. Git publication is tracked separately. |
+| 02 | [Dataset audit](../steps/02-audit.md) | feature/data-audit | VERIFIED | Audit merged in [PR 1](https://github.com/Fatima-PU/CricketIQ/pull/1). |
 | 02.1 | [Dataset setup](DATA_SOURCE.md) | feature/data-audit | VERIFIED | Local feature branch and 12 CSVs verified |
 | 02.2 | [CSV loading and schema](../reports/dataset_schema.md) | feature/data-audit | VERIFIED | 12 tables, source hashes and both reports verified |
 | 02.3 | [Missing values and duplicates](../reports/data_quality.md) | feature/data-audit | VERIFIED | All 12 files checked, 866 dash markers, no exact within-file duplicates |
 | 02.4 | [Data relationships](../reports/relationships.md) | feature/data-audit | VERIFIED | 44 candidate batting pairs and 219 provisional fixtures. Quetta discrepancy recorded. |
 | 02.5 | [Dashboard and ML feasibility](../reports/feasibility.md) | feature/data-audit | VERIFIED | 215 provisional winner labels. General prediction unsupported. Teaching scope pending review. |
 | 02.6 | [Consolidated dataset audit](../reports/data_audit.md) | feature/data-audit | VERIFIED | Four analyses reproduced and eight supporting files checked. R1–R9 mapped. |
-| 02.7 | Git review of dataset audit | feature/data-audit | Local review verified | Five updated documents and 26 new files. Confirm publication in the pull request. |
-| 03 | [Cleaning and data dictionary](../steps/03-clean.md) | feature/cleaning | Planned | — |
+| 02.7 | Git review of dataset audit | feature/data-audit | VERIFIED | Merge `17c4ca9` and local main verified after PR 1. |
+| 03 | [Cleaning and data dictionary](../steps/03-clean.md) | feature/cleaning | In progress | Local pipeline checked. Review pending. |
+| 03.1 | Branch preparation | feature/cleaning | VERIFIED | Started at the Step 02 merge. |
+| 03.2 | [Field mapping and cleaning rules](DATA_DICTIONARY.md) | feature/cleaning | VERIFIED | 133 column positions mapped. All 866 dashes classified without replacing values. |
+| 03.3 | [Typed tables and reconciliation](../reports/cleaning.md) | feature/cleaning | VERIFIED | 1,378 rows preserved. Rebuild and join checks passed locally. |
 | 04 | [Shared cricket metrics](../steps/04-metrics.md) | feature/metrics | Planned | — |
 | 05 | [Exploratory analysis](../steps/05-eda.md) | feature/eda | Planned | — |
 | 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | Planned | — |
@@ -113,6 +116,20 @@ The assigned archive matched its expected SHA-256 and passed the ZIP integrity c
 - The student's Windows check verified commit `6c60a9d` on `feature/data-audit`. All 31 reviewed paths matched. The run passed 48 tests and four subtests.
 - The [source record](DATA_SOURCE.md) identifies the Kaggle author, license, upstream credit and use of examples. The README includes the attribution. GitHub publication and merge require separate verification.
 
+### Step 02.7F · Merge verification
+
+- The student verified `main` and `origin/main` at `17c4ca9` after merging PR 1. The Windows run passed 48 tests and four subtests. The audit confirmed 31 paths and the original 12 CSVs.
+
+### Step 03.1–03.2 · Branch and rules
+
+- The branch was created from the verified merge. The local setup checked the original archive contents against the manifest, reproduced the audit, validated the field plan and ran the test suite.
+- The plan classifies 123 unreported durations, 437 possible zeros and 306 other unresolved markers. It writes no processed data.
+
+### Step 03.3 · Cleaning and verification
+
+- The student's Step 03.2 Windows run passed 62 tests and four subtests. The subsequent cleaning checks reproduced the source audit, tested the parsers, built v1, reloaded its types and compared the output with an independent rebuild.
+- The 12 source tables retain 1,378 rows. The 866 dash cells have separate evidence. Seventy-two bare scores omit wickets. The observed team lists form 219 provisional fixture keys. See the [report](../reports/cleaning.md) for unmatched counts and key checks.
+
 ## Handover
 
-Use the GitHub pull request from `feature/data-audit` to `main` to confirm the review and merge. Verify that the updated local `main` matches the remote before continuing. The data remain unchanged. Quetta wins and the scope of a possible teaching model still require review.
+Review the cleaning branch and Git exclusions before staging. Keep the Quetta discrepancy and the limits on winner prediction visible. The next coursework phase requires separate review.

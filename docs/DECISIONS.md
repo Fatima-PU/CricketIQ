@@ -79,6 +79,26 @@ The task board records local checks. The GitHub pull request and branch history 
 
 Credit Muhammad Khalid and link the Kaggle listing and CC BY 4.0 terms in the README. The reports contain source examples as well as derived statistics. Record both uses in the [source record](DATA_SOURCE.md) and keep the full input files local. The archive hash verifies the input, while the Kaggle listing supplies the license information. This decision supports R1, R8 and R9.
 
+## Step 03.2 · Field mapping and dash interpretation
+
+This plan supports R1 and the verification and documentation work in R7–R9. See the [dictionary](DATA_DICTIONARY.md) and [rule tests](../tests/test_cleaning_rules.py).
+
+| Decision | Evidence and effect |
+| --- | --- |
+| Preserve the original marker and classify each dash using its field and row. | A global zero fill would give 123 missing durations a false value. Deleting all affected rows would remove 552 records across the source lists. |
+| Keep evidence for a possible zero separate from a recorded zero. | Same-span high scores, best figures and balanced keeper totals identify 437 candidates. No inferred values enter the source. The other 306 non-duration markers remain unresolved under these rules. |
+| Map fields by table and header. | Balls faced and balls bowled have different meanings. The literal header `0` and the unnamed timeline header require explicit entries. |
+| Keep player labels and source rows intact. | Shortened names risk merging distinct careers. Candidate links require evidence and cardinality checks before any aggregation. Preserve both sources of the Quetta discrepancy. |
+
+## Step 03.3 · Reproducible local tables
+
+The [cleaning report](../reports/cleaning.md) and [tests](../tests/test_cleaning.py) provide evidence for R1, R7, R8 and R9.
+
+- Keep 12 separate tables keyed by their source ID and row number within the assigned archive. Preserve all 1,378 source records. A single pooled table would mix incompatible units.
+- Keep source dashes nullable. The companion evidence file preserves the distinction between an unreported measurement, a possible zero and an unresolved count. Never expand a source row once per marker when calculating statistics.
+- Require exact aliases and explicit join cardinality. Leave ambiguous player identities separate. Team innings keep provisional keys and cannot establish complete match coverage.
+- Rebuild version 1 deterministically. Reject changed inputs, malformed values and conflicting outputs. Review the cause before creating a later version. Commit code, tests and documentation. Keep the output directory local.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
