@@ -178,6 +178,10 @@ R6, R7 and R9 use a constrained question router. Statistics travel through the v
 
 For R3 and R6–R9, run the real browser against FastAPI and compare v1 values before rounding. The [test report](../reports/testing.md) distinguishes a fresh host setup from Docker execution. Use one API image with a hashed Linux amd64 runtime lock. Keep React on the host for this review. The API reads a read-only processed snapshot and builds its small FAISS index from allowlisted notes during the image build. This avoids sending raw data and local credentials to the builder. The lock requires review for other CPU architectures. The assigned records still preclude prediction-order checks.
 
+## 2026-12-28 · Step 15 · Local release rehearsal
+
+For R7–R9, retain the single repository and separate a Git merge from a live deployment. The [hosting review](DEPLOYMENT.md) compares a static React build and a container API. A hosted origin fails the current validator and the image requires an external v1 snapshot. Keep the existing restrictions, retrieval-only mode and an offline demo. Revisit after origin tests, approved artifact delivery, attribution, account costs and a separate live check. The review adds no service, prediction model, alternate dataset or provider credential.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
