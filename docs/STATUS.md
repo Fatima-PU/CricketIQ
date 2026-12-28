@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 12 · PARTIAL · Local evidence search**
+**Step 13 · PARTIAL · Cited assistant**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -50,7 +50,10 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
 | 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | Planned | — |
 | 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. Rules and complete edition summaries unavailable. |
-| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | Planned | — |
+| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Live generation and official editions unavailable. |
+| 13.1–13.2 | Branch and Windows checks | feature/assistant | VERIFIED | Base `7ec12c5`. API checks, retrieval, tests, TypeScript and build passed. |
+| 13.3–13.4 | Windows browser review | feature/assistant | Reviewed | Rashid Khan economy, two Mohammad Irfan entries and missing edition coverage. |
+| 13.5 | Pre-staging review | feature/assistant | VERIFIED | 11 modified and eight new paths. No tracked data or generated index files. |
 | 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | Planned | — |
 | 15 | [Release and deployment](../steps/15-release.md) | feature/release | Planned | — |
 | 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | Planned | — |
@@ -267,6 +270,24 @@ PR 8 merged at `5f2470a`. The Windows feasibility and consolidated audit checks 
 
 A separate Linux checkout used 19 project notes grounded in the assigned archive. All 18 answerable development questions retrieved the expected passage first, and nine limit checks passed. The full suite reported 180 passes, nine passing subtests and one warning. This verifies retrieval only. No generated replies or chat interface were tested. See [the review](RAG.md) for limitations and reproduction.
 
+### Step 12 · Merge verification
+
+PR 9 merged at `7ec12c5`. On Windows the 19 passages produced 18/18 top-one hits and nine passing boundary checks. All 180 Python tests and nine subtests passed with one warning. Local main matched origin/main and no generated index files were tracked.
+
+### Step 13 · Assistant implementation
+
+The isolated Linux run passed 204 Python tests, nine subtests, 21 Node tests, type checking, contract comparison and production build. Chromium exercised the assigned v1 API at three widths. [Evidence](../reports/assistant.md) distinguishes actual retrieval and stats from mocked model calls.
+
+### Step 13.1–13.5 · Windows checks before staging
+
+The student created `feature/assistant` from `7ec12c5`. On Windows, `pip check`, the API smoke test and the OpenAPI comparison passed. Retrieval matched 18/18 first results and 9/9 boundary cases. Pytest passed 204 tests and nine subtests with one Starlette deprecation warning. TypeScript, 21 client tests and the temporary production build passed. Vite reported two lucide-react directive warnings and a temporary output directory notice.
+
+The Windows browser showed the bowling economy formula and 6.14 runs charged per over for Rashid Khan (W02 row 18, 2021–2023). It offered separate choices for Mohammad Irfan (W02 rows 17 and 48). For PSL 8 standings on equal points, it explained that the archive lacks verified editions. The Windows evidence covers the choices and the displayed passage. The separate Linux review covered citation expansion and row selection.
+
+A separate Linux API check matched both selected rows to the assigned W02 table. Row 17 had 45 wickets and row 48 had 22. The API also returned 3,504 runs for Babar Azam and 12.02 runs per over on display for Multan Sultans in Rawalpindi in 2023 (T01, 711 runs from 355 legal balls). Live model generation remains unverified. The document response used retrieval only.
+
+Before staging, `git status -sb -uall` listed 11 modified and eight new files. The unstaged whitespace check found no issues in tracked changes. Git listed no tracked ignored files, only the two data placeholders and no files under `knowledge/index`.
+
 ## Handover
 
-Review the local citations and missing edition responses. Keep ML blocked under the assigned-only restriction. Preserve those limits when planning the assistant. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
+Review the 19 staged paths and the cached whitespace check before committing. Verify the merged branch after review. Keep missing edition support and live generation visible as gaps. ML remains blocked under the assigned-only restriction. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.

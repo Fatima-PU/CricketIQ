@@ -4,7 +4,7 @@
 
 Instructor — Dr. Muhammad Nadeem Majeed
 
-CricketIQ aims to help fans compare Pakistan Super League teams and players, interpret a pre-match forecast and find evidence for season-specific rules. The overview and four explorer pages read statistics from the local Python API. The planned assistant will reuse that API.
+CricketIQ aims to help fans compare Pakistan Super League teams and players, interpret a pre-match forecast and find evidence for season-specific rules. The overview and four explorer pages read statistics from the local Python API. The assistant combines local citations with verified statistics from that API.
 
 **Current scope.** The [consolidated dataset audit](reports/data_audit.md) explains what the twelve assigned files support. The records cover selected innings, rankings, team spans and cumulative steps. Complete seasons and general winner probabilities remain unsupported. See the [task board](docs/STATUS.md) for progress on the application and prediction scope.
 
@@ -77,6 +77,10 @@ The [relationship report](reports/relationships.md) covers calendar dates, label
 
 From the project environment, run `python -m analysis.audit_relationships` for a summary. Use `--check` to compare the generated reports or `--write` to create absent reports. A passing reproduction check can include a review warning. Quetta has 44 wins in the team summary and 43 at the last timeline step. The record lists cannot resolve that difference.
 
+## Ask CricketIQ
+
+Start the [local dashboard](#run-the-react-overview) with the [retrieval index](docs/RAG.md) built. Choose **Assistant**. Try “Multan Sultans run rate in Rawalpindi 2023 T01” or “Explain strike rate and show Babar Azam's strike rate”. Open the source or calculation below the reply. See [verification and limits](reports/assistant.md). Document responses default to retrieved passages. Official edition rules and forecasting remain unavailable.
+
 ## Search the assigned PSL records
 
 The [local evidence search](docs/RAG.md) covers selected player and team comparisons, metric definitions and limits of the dataset. It requires the optional retrieval packages. No official rules, verified season summaries or chat answers are included.
@@ -142,7 +146,7 @@ The ten figures belong in `reports/figures/`. The separate plotting preview stay
 
 ## Run the local analytics API
 
-The local service exposes 11 read-only routes for readiness, filters, overview, team spans, head-to-head scores, leaderboards, player search and profiles, player comparison, provisional fixtures and statistics. Use the [local API guide](docs/API.md) to reproduce the Multan Sultans query, compare calendar years and interpret empty selections. Run from the project root after building v1.
+The local service provides an assistant POST and 11 GET routes for readiness, filters, overview, team spans, head-to-head scores, leaderboards, player search and profiles, player comparison, provisional fixtures and statistics. Use the [local API guide](docs/API.md) to reproduce the Multan Sultans query, compare calendar years and interpret empty selections. Run from the project root after building v1.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m scripts.check_api
@@ -172,7 +176,7 @@ npm.cmd run dev
 
 Open [the dashboard](http://127.0.0.1:5173/). The API defaults to `http://127.0.0.1:8000`. To change it, set `VITE_API_BASE_URL` in `frontend/.env.local` to the public base URL without `/api/v1` and restart Vite. Keep secrets out of the frontend. Both loopback origins on port 5173 are allowed by default. If overriding `FRONTEND_ORIGIN` in the backend process, include `http://127.0.0.1:5173`.
 
-**Repeatable checks** run from the project root. The contract check compares the tracked TypeScript types against the FastAPI schema for all ten analytics routes, including profile path parameters. Use `--write` only after reviewing an intentional contract change.
+**Repeatable checks** run from the project root. The contract check compares the tracked TypeScript types against the FastAPI schema for the assistant POST and all ten analytics GET routes, including profile path parameters. Use `--write` only after reviewing an intentional contract change.
 
 ```powershell
 .\.venv\Scripts\python.exe -B -m scripts.check_overview_contract --check
@@ -211,9 +215,9 @@ Follow the [explorer exercise](START_HERE.md#check-the-explorer-screens) to repr
 
 ## Planned design
 
-- The dashboard uses the [FastAPI contract](docs/API.md) for all five screens.
+- The dashboard uses the [FastAPI contract](docs/API.md) for the analytics screens and assistant.
 - A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
-- LangChain and FAISS will retrieve cited background material. Use the analytics API for supported exact statistics and explain gaps in season coverage.
+- LangChain and FAISS retrieve local evidence. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 
 ## Project records
 

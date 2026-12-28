@@ -170,6 +170,10 @@ Keep the candidate keys for the match explorer. Final scores determine which inn
 
 For R6 and R9, use reviewed project summaries of the assigned archive only. Keep the raw tables and local index outside Git. Use a small local TF-IDF encoder with LangChain and FAISS so the search needs no remote provider. See [the retrieval checks](RAG.md) for its lexical limitations. Abstain on edition questions and keep conflicting evidence visible. Route exact figures to analytics in the later assistant step.
 
+## Step 13 · Cited assistant
+
+R6, R7 and R9 use a constrained question router. Statistics travel through the validated local stats endpoint, independently of retrieved passages. The browser shows coverage and the full value. Only a verbatim local evidence excerpt may replace the full passage. No remote text submission is needed. Official rules and season histories remain unavailable under the assigned-source restriction. See [tests and limitations](../reports/assistant.md).
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.

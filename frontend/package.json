@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/overview.test.mjs tests/explorer.test.mjs",
+    "test": "node --experimental-strip-types --test tests/overview.test.mjs tests/explorer.test.mjs tests/assistant.test.mjs",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort"
   },

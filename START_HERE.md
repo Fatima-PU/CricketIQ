@@ -108,6 +108,10 @@ Start the [API and dashboard](README.md#run-the-react-overview) in separate term
 
 **Viva practice.** What would you report alongside a comparison of a two-innings sample and a forty-innings sample?
 
+## Check the assistant
+
+With the [retrieval index](docs/RAG.md) built, start the [dashboard and API](README.md#run-the-react-overview) and choose **Assistant**. Try “Explain bowling economy and show Rashid Khan’s economy”. Expand the source and check the Definitions heading in docs/METRICS.md. Check W02 row 18 and 6.14 in the numeric card. Ask “Mohammad Irfan wickets” and choose one of the two rows. Ask about PSL 8 points and confirm that the answer explains missing coverage.
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.

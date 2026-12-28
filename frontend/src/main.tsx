@@ -8,13 +8,14 @@ import Stadium from './Stadium.tsx'
 import '@fontsource-variable/manrope'
 import './style.css'
 import './explorer.css'
+import Assistant from './Assistant.tsx'
 import type { DetailParams, MatchesParams } from './contract.ts'
 import Rankings from './Rankings.tsx'
 import Players from './Players.tsx'
 import Matches from './Matches.tsx'
 
 const Teams=lazy(()=>import('./Teams.tsx'))
-const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer'}
+const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer',Assistant:'Ask CricketIQ'}
 type Page=keyof typeof pages
 
 function Guide() {
@@ -96,7 +97,7 @@ function App() {
   }
   const empty = result?.summary.selected_innings === 0
   return <>
-    <a href="#dashboard" className="skip">Skip to filters</a>
+    <a href="#dashboard" className="skip">Skip to content</a>
     <header>
       <div className="bar wrap">
         <div className="brand"><img alt="" src="/mark.svg"/>Cricket<span>IQ</span></div>
@@ -109,12 +110,12 @@ function App() {
         </div>
       </div>
       <div className="hero"><Stadium/><div className="wrap">
-        <div className="league">Pakistan Super League{page!=='Rankings'&&page!=='Players'&&filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
+        <div className="league">Pakistan Super League{page!=='Rankings'&&page!=='Players'&&page!=='Assistant'&&filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
         <h1>{pages[page]}</h1>
       </div></div>
     </header>
     <main id="dashboard" className="wrap" tabIndex={-1}>
-      {filters && page!=='Overview' ?
+      {page==='Assistant' ? <Assistant/> : filters && page!=='Overview' ?
         <Suspense fallback={<div className="box notice" role="status">Loading explorer…</div>}>
           {page==='Teams'?<Teams options={filters} open={q=>visit('Matches',q)}/>:
             page==='Rankings'?<Rankings open={p=>visit('Players',{},p)}/>:
