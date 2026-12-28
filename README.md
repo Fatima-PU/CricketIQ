@@ -8,6 +8,10 @@ CricketIQ aims to help fans compare Pakistan Super League teams and players, int
 
 **Current scope.** The [consolidated dataset audit](reports/data_audit.md) explains what the twelve assigned files support. The records cover selected innings, rankings, team spans and cumulative steps. Complete seasons and general winner probabilities remain unsupported. See the [task board](docs/STATUS.md) for progress on the application and prediction scope.
 
+## Release status
+
+The [release review](docs/DEPLOYMENT.md) covers the offline demo, Git history screen, hosting limits and rollback. The dashboard runs locally. Public deployment is blocked by loopback-only origins and the missing hosted v1 bootstrap. No live URL has been verified.
+
 ## Test the API with Docker
 
 Use a local Docker engine in Linux container mode with amd64 support. Start from the repository root with the [v1 tables](#build-the-cleaned-tables) already checked. The first build downloads a base image and pinned wheels. To build, start, check the container health and verify real responses in one run, use the project virtual environment.
