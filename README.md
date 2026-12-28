@@ -83,13 +83,26 @@ The [feasibility report](reports/feasibility.md) maps proposed KPIs, ten EDA que
 
 The two team lists contain 300 innings. Of 219 candidate fixtures, 215 have a provisional winner and four are tied. The records omit the middle of the score distribution. The proposed 167 earlier and 48 later cases illustrate a possible classroom split. These counts establish neither accuracy nor a general PSL forecast.
 
+## Build the cleaned tables
+
+Run the following from the project root after the raw setup. The existing environment already contains the required dependencies.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m analysis.clean_dataset --write
+.\.venv\Scripts\python.exe -B -m analysis.clean_dataset --check
+```
+
+The first command builds twelve local CSVs plus a dash evidence file and a manifest in `data/processed/v1/`. A repeated write accepts identical outputs. A changed or incomplete directory stops the run for review. The second command reproduces the results in memory, checks hashes, restores types and verifies [the report](reports/cleaning.md).
+
+The [dictionary](docs/DATA_DICTIONARY.md) maps each field and explains the derived columns. In Python, use `from analysis.clean_dataset import load_table` and `load_table("B01")` for a typed copy of one list. A null cell with a possible zero flag remains null. Keep the overlapping rankings separate. No records were removed.
+
 ## Repository layout
 
 | Location | Role |
 | --- | --- |
 | `backend/` and `tests/` | Python package, smoke tests and dataset tests |
 | `scripts/` | Local archive extraction and file verification |
-| `analysis/` | Reproducible CSV inspection |
+| `analysis/` | CSV inspection, cleaning and reconciliation |
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
 | `docs/` and `steps/` | Project records and student task cards |

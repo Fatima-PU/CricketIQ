@@ -32,6 +32,18 @@ Use `git status -sb -uall` to review the branch and changed files. In the origin
 
 In the pull request, compare `feature/data-audit` against `main`. Review the scope of the examples, the two different Quetta win counts and the limitation on prediction. The pull request and Git history provide the record of publication and merge.
 
+## Review the cleaning rules
+
+The audit was merged in [pull request 1](https://github.com/Fatima-PU/CricketIQ/pull/1). Work on `feature/cleaning` for Step 03. Start with the [dictionary](docs/DATA_DICTIONARY.md). Reproduce the plan with `python -m analysis.plan_cleaning --check` from the project root using the existing environment.
+
+**Manual check.** Compare B01 and B04 in the dictionary. The 54 and 69 unreported batting durations sum to 123. A dash in minutes supplies no duration. The F02 dismissal total may support a zero for a missing component when the other component already equals the total. Explain why the two cases need different rules.
+
+## Check the cleaned tables
+
+Run `python -m analysis.clean_dataset --check` in the project environment after the [build](README.md#build-the-cleaned-tables). Read the [cleaning report](reports/cleaning.md). The original audit and field checks remain reproducible.
+
+**Manual check.** In `data/processed/v1/T01.csv` the first two data rows should retain scores `262/3` and `253/8`. They share a provisional fixture key at Rawalpindi on 11 March 2023. Both innings remain in the file. In `B01.csv` compare the first two rows with the original list. The second duration stays empty and has an entry in `dash_evidence.csv`.
+
 ## Later coursework
 
 Use one public or instructor-approved GitHub repository. Keep `main` stable and branch from the updated main branch for each task. Follow the [requirements](docs/REQUIREMENTS.md) and use the branch suggestions on the task board. Record commands, actual results and limitations. Review changes through a pull request where useful.
