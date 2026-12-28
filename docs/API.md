@@ -139,4 +139,4 @@ The process reads the assigned manifest and loads T01, T02, T03, L01, B02, B03, 
 
 Run `python -m pytest -q tests/test_api.py tests/test_api_explorer.py -p no:cacheprovider` with the project interpreter. [Tests](../tests/test_api.py) use isolated fixtures and the local v1 reference when present. The [HTTP check](../scripts/check_api.py) requires the assigned files.
 
-The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. Manual browser review of these routes and integration with React remain separate work. The service has no general expression or SQL interface.
+The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. Explorer screens remain pending. The service has no general expression or SQL interface.

@@ -147,13 +147,20 @@ These decisions support R3, R7 and R9. The [statistics contract](API.md#supporte
 
 See the [explorer tests](../tests/test_api_explorer.py) and [loopback checks](../scripts/check_api.py) for examples and regression coverage.
 
+## Step 07.2 · React overview and filter scope
+
+- R3, R7 and R9 use one typed client for `filters`, `overview` and `stats`. The [contract check](../scripts/check_overview_contract.py) derives query and success types from FastAPI. API validation remains authoritative for ranges and allowed combinations.
+- Cards and team rankings use the full selection. The annual trend omits just the year filter so adjacent years remain comparable. Runs and legal balls come from the run-rate numerator and denominator. Empty years inside a series stay gaps. Year selection highlights the matching point or row.
+- Count batting sides from grouped rows. Use the API's provisional fixture count. Show the coverage of explicit wicket counts and preserve a missing aggregate as a dash. No verified season identifiers or toss choices exist.
+- The client cancels obsolete requests, rejects inconsistent versions and offers a retry. Node tests use small synthetic fixtures. The running dashboard reads the API only.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.
 
 | Area | Proposed approach | Revisit when |
 | --- | --- | --- |
-| Structure | One repository with Python in `backend/`, a future React client in `frontend/`, scripts in `analysis/` and reviewed outputs in `reports/`. | The layout creates duplicated logic or a deployment constraint. |
+| Structure | One repository with Python in `backend/`, the React client in `frontend/`, scripts in `analysis/` and reviewed outputs in `reports/`. | The layout creates duplicated logic or a deployment constraint. |
 | Dashboard | React, TypeScript, Vite and Recharts with a shared API contract. | The frontend compatibility check identifies a conflict. |
 | Data | Preserve raw files and produce versioned derived tables separately. | Source format, size, licensing and join keys are known. |
 | Prediction | Keep a limited pre-toss demonstration under review. Exclude historical form derived from incomplete lists. | The instructor reviews the selected-record scope. |

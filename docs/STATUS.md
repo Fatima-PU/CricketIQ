@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 06 · IN PROGRESS · Local analytics API**
+**Step 07 · IN PROGRESS · React overview**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -32,12 +32,15 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 05.2 | [Plotting environment](../analysis/check_plotting.py) | feature/eda | VERIFIED | PNG and reference verified locally. Regression suite passed. |
 | 05.3 | [Figures and findings](../reports/eda.md) | feature/eda | VERIFIED | Ten figures, report, raw cross-checks and regression suite passed locally. |
 | 05.4–05.10 | EDA review and merge | feature/eda | VERIFIED | Ten plots reviewed, 58.44% reproduced, merge `36e3cc6` verified. |
-| 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | In progress | Eleven routes checked locally. Manual explorer review and merge pending. |
+| 06 | [FastAPI analytics](../steps/06-api.md) | feature/analytics-api | VERIFIED | [PR 5](https://github.com/Fatima-PU/CricketIQ/pull/5) merged at `f7a5fda`. HTTP and regression checks passed on main. |
 | 06.1 | Branch and environment | feature/analytics-api | VERIFIED | Clean branch from `36e3cc6`. Initial package check passed. |
 | 06.2 | [Local API](API.md) | feature/analytics-api | VERIFIED | Three routes, OpenAPI, local HTTP check and automated tests passed. |
 | 06.3 | Manual check in Swagger | feature/analytics-api | VERIFIED | Student confirmed health, filters, overview and two calendar years. |
 | 06.4 | [Explorer and statistics](API.md) | feature/analytics-api | VERIFIED | Eight more read-only routes. Loopback and regression checks passed. |
-| 07 | [React overview](../steps/07-overview.md) | feature/overview | Planned | — |
+| 07 | [React overview](../steps/07-overview.md) | feature/overview | In progress | Windows overview checks passed. Commit and merge pending. |
+| 07.1 | Branch and tools | feature/overview | VERIFIED | Clean branch from `f7a5fda`. Windows Node 24.13.1 and npm 11.8.0. |
+| 07.2 | [Dashboard and API types](../README.md#run-the-react-overview) | feature/overview | VERIFIED | Contract, type check, client tests and production build passed. |
+| 07.3–07.11 | Windows browser and staging checks | feature/overview | VERIFIED | Filtered values, empty selection, reset, recovery and 19 staged paths reviewed. |
 | 08 | [Teams, players and matches](../steps/08-explorer.md) | feature/explorer | Planned | — |
 | 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | Planned | — |
 | 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | Planned | — |
@@ -193,6 +196,31 @@ The extended `python -m scripts.check_api` check verified the OpenAPI paths and 
 
 The local `python -m pytest -q -p no:cacheprovider` suite passed, including checks for a missing table (503), a valid empty result (200), invalid filters, tied ranks and stable pagination. The remaining coverage limits include incomplete seasons, provisional keys, missing wicket counts, ambiguous player identities and no toss choices.
 
+### Step 06 · Merge and Windows verification
+
+After PR 5, `main` and `origin/main` matched at `f7a5fda`. The API check passed for all eleven routes. Pytest reported 163 passes, four passing subtests and two TestClient dependency deprecation warnings. Only the two placeholders were tracked in the raw and processed directories.
+
+### Step 07.2 · Overview verification
+
+The OpenAPI comparison, TypeScript check, eight Node tests and production build passed. With the v1 API and Vite running in an isolated Linux checkout, Chromium showed 711 runs at 12.02 in 2023 and 428 at 10.70 in 2024 for T01, Multan Sultans, Rawalpindi. The 2018 empty state, reset, chart and table controls, narrow screens and retry after simulated connection refusal were checked. The client test suite exercises late responses.
+
+### Step 07.3–07.11 · Windows overview review
+
+The student reviewed the React dashboard against the local v1 API on Windows. Both lists together showed 47,997 runs from 35,095 legal balls at 8.21 runs per over, six batting sides and 219 provisional fixtures. Only 228 of 300 innings reported wickets. The total wickets card showed a dash.
+
+For Highest totals (T01), Multan Sultans batting in Rawalpindi against all opponents, the dashboard matched the reference API results.
+
+| Calendar year | Listed innings | Runs | Legal balls | Runs per over | Wickets lost |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 2023 | 3 | 711 | 355 | 12.02 | 14 |
+| 2024 | 2 | 428 | 240 | 10.70 | 9 |
+
+The same selection in 2018 showed “No listed innings”. Reset restored the default totals. With Uvicorn stopped, the dashboard showed “Data unavailable” and a Retry button. After restarting the API, the connected dashboard and default cards returned.
+
+The OpenAPI contract check and TypeScript check passed. Pytest reported 163 passing tests, four passing subtests and two TestClient deprecation warnings. All eight frontend tests passed. The production build succeeded with two bundler warnings about the `use client` directive in `lucide-react`.
+
+The initial staged review included 19 paths. The cached whitespace check and tracked ignored-file check returned no findings. Only the two placeholders were tracked under the raw and processed data directories.
+
 ## Handover
 
-Manually compare both batting perspectives in the [interactive API](API.md#explore-the-lists) and inspect grouped statistics. Review the changed paths and data exclusions before staging. This local API has no published deployment. Git review and merge remain pending.
+Review the overview in a pull request and verify it on the updated main branch after merge. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
