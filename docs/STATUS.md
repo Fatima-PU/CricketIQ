@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 13 · PARTIAL · Cited assistant**
+**Step 14 · Integration and Docker checks passed for supported workflows**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -54,7 +54,9 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 13.1–13.2 | Branch and Windows checks | feature/assistant | VERIFIED | Base `7ec12c5`. API checks, retrieval, tests, TypeScript and build passed. |
 | 13.3–13.4 | Windows browser review | feature/assistant | Reviewed | Rashid Khan economy, two Mohammad Irfan entries and missing edition coverage. |
 | 13.5 | Pre-staging review | feature/assistant | VERIFIED | 11 modified and eight new paths. No tracked data or generated index files. |
-| 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | Planned | — |
+| 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | VERIFIED for supported workflows | [Host integration, browser and Docker evidence](../reports/testing.md). Prediction order remains blocked. |
+| 14.1–14.2 | Host integration | feature/testing-docker | VERIFIED | Windows and Linux tests passed. The browser review used Linux. |
+| 14.3–14.4 | Docker Desktop and API container | feature/testing-docker | VERIFIED | Linux engine, build, health, overview, assistant and citation passed on Windows. |
 | 15 | [Release and deployment](../steps/15-release.md) | feature/release | Planned | — |
 | 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | Planned | — |
 
@@ -288,6 +290,18 @@ A separate Linux API check matched both selected rows to the assigned W02 table.
 
 Before staging, `git status -sb -uall` listed 11 modified and eight new files. The unstaged whitespace check found no issues in tracked changes. Git listed no tracked ignored files, only the two data placeholders and no files under `knowledge/index`.
 
+### Step 13 · Merge verification
+
+PR 10 merged at `6b77a78`. Windows main and origin/main matched. The dependency check, 18 retrieval cases, nine limits, API, OpenAPI, 204 Python tests, nine subtests, TypeScript, 21 frontend tests and production build passed. One Starlette warning and two bundler warnings remained. Only the data placeholders were tracked. Live generation and official edition evidence remain open.
+
+### Step 14 · Integration review
+
+In a fresh Linux directory, dependencies installed from project files and the assigned CSVs reproduced 12 tables. The API, Python query, React dashboard and assistant agreed for the reference year, alternate year and empty selection. The full run passed 213 Python tests, nine subtests and 21 frontend tests. The separate minimal runtime passed the loopback smoke test. See [testing](../reports/testing.md) for browser coverage, warnings, lock details and limitations. Docker was unavailable in that environment.
+
+### Step 14 · Windows host and container verification
+
+The Windows host passed 213 Python tests including nine integration cases, nine subtests, 21 frontend tests, API and contract checks, type checking and the production build. The Docker Desktop Linux engine became reachable after the initial connection error. The linux/amd64 build passed its health check. HTTP requests verified the v1 overview and matching assistant statistics for Multan Sultans in Rawalpindi in 2023 (T01, 711 runs, 355 legal balls and 12.02 runs per over). The assistant returned the expected batting strike rate citation. The [testing report](../reports/testing.md) records the commands, image ID and separate browser coverage. Prediction order remains blocked and live generation remains unverified.
+
 ## Handover
 
-Review the 19 staged paths and the cached whitespace check before committing. Verify the merged branch after review. Keep missing edition support and live generation visible as gaps. ML remains blocked under the assigned-only restriction. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.
+Review all 12 paths and run the cached whitespace check. After PR review and merge, verify the updated main branch. Keep missing edition support and live generation visible as gaps. ML remains blocked under the assigned-only restriction. Keep generated bundles, dependencies, local settings and datasets untracked. The dashboard is local and unpublished.

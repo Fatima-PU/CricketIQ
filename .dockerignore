@@ -1,0 +1,17 @@
+# Permit only the API runtime, reviewed notes and the evidence they cite.
+**
+!Dockerfile
+!requirements-api.lock
+!analysis/*.py
+!backend/*.py
+!scripts/__init__.py
+!scripts/setup_dataset.py
+!scripts/check_retrieval.py
+!knowledge/psl_v1.json
+!docs/dataset_manifest.json
+!docs/DATA_DICTIONARY.md
+!docs/METRICS.md
+!docs/FEATURES.md
+!reports/data_audit.md
+!reports/relationships.md
+!reports/eda.md

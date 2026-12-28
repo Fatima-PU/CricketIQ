@@ -174,6 +174,10 @@ For R6 and R9, use reviewed project summaries of the assigned archive only. Keep
 
 R6, R7 and R9 use a constrained question router. Statistics travel through the validated local stats endpoint, independently of retrieved passages. The browser shows coverage and the full value. Only a verbatim local evidence excerpt may replace the full passage. No remote text submission is needed. Official rules and season histories remain unavailable under the assigned-source restriction. See [tests and limitations](../reports/assistant.md).
 
+## 2026-12-28 · Step 14 · Integration and API packaging
+
+For R3 and R6–R9, run the real browser against FastAPI and compare v1 values before rounding. The [test report](../reports/testing.md) distinguishes a fresh host setup from Docker execution. Use one API image with a hashed Linux amd64 runtime lock. Keep React on the host for this review. The API reads a read-only processed snapshot and builds its small FAISS index from allowlisted notes during the image build. This avoids sending raw data and local credentials to the builder. The lock requires review for other CPU architectures. The assigned records still preclude prediction-order checks.
+
 ## Proposed design choices
 
 These proposals remain subject to evidence from later steps.

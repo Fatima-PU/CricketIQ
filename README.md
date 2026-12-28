@@ -8,6 +8,28 @@ CricketIQ aims to help fans compare Pakistan Super League teams and players, int
 
 **Current scope.** The [consolidated dataset audit](reports/data_audit.md) explains what the twelve assigned files support. The records cover selected innings, rankings, team spans and cumulative steps. Complete seasons and general winner probabilities remain unsupported. See the [task board](docs/STATUS.md) for progress on the application and prediction scope.
 
+## Test the API with Docker
+
+Use a local Docker engine in Linux container mode with amd64 support. Start from the repository root with the [v1 tables](#build-the-cleaned-tables) already checked. The first build downloads a base image and pinned wheels. To build, start, check the container health and verify real responses in one run, use the project virtual environment.
+
+```powershell
+.\.venv\Scripts\python.exe -B -m scripts.check_container --docker
+```
+
+The checker uses an ephemeral host port, binds the v1 folder read-only, stops its own container and leaves the built image in the local cache. To keep the API running for the dashboard, stop any process using host port 8000, then run these commands instead.
+
+```powershell
+$v1 = (Resolve-Path .\data\processed\v1).Path
+docker build --platform linux/amd64 -t cricketiq-api:step14 .
+docker run --rm --platform linux/amd64 --read-only --tmpfs /tmp:rw,nosuid,size=64m -p 127.0.0.1:8000:8000 --mount "type=bind,src=$v1,dst=/app/data/processed/v1,readonly" cricketiq-api:step14
+```
+
+In a second terminal run `.\.venv\Scripts\python.exe -B -m scripts.check_container --port 8000`, then `npm.cmd --prefix frontend run dev`. Open [the dashboard](http://127.0.0.1:5173/). Use Ctrl+C in each terminal when finished.
+
+The API listens on 0.0.0.0 inside the container. The host browser uses http://127.0.0.1:8000 and the allowed UI origins are loopback port 5173. The image uses DATA_DIR=/app/data/processed and appends v1. Missing or invalid tables produce HTTP 503. Check Docker Desktop folder sharing and read permissions for UID 10001. Restart after changing the snapshot.
+
+The build context excludes raw and processed data, local settings, credentials, frontend assets and the host index. The image builds and verifies its own tiny index in /app/knowledge/index from the reviewed v1 notes. No prediction artifact, provider key or hosted generation is used. The optional local extract provider is a host-only setup. Container loopback refers to the container itself. See [the testing report](reports/testing.md) for the actual checks, lock and remaining gaps.
+
 ## Check an existing Windows setup
 
 Open PowerShell in the folder containing `AGENTS.md` and `requirements.txt`. If the project already has a working `.venv`, use these commands directly.
@@ -31,7 +53,7 @@ python -I -B -m venv .venv
 
 Then run the two checks above. Using the executable directly avoids activation scripts and PowerShell policy changes.
 
-[requirements.txt](requirements.txt) pins the analysis packages, test tools and local API dependencies verified in the project environment. A fresh installation of the expanded file remains untested. Transitive dependencies may vary.
+[requirements.txt](requirements.txt) pins the analysis packages, test tools and local API dependencies verified in the project environment. The [Linux clean setup](reports/testing.md) used the development and retrieval requirements together. Transitive development dependencies may vary.
 
 ## Set up and inspect the assigned data
 
@@ -211,14 +233,14 @@ Follow the [explorer exercise](START_HERE.md#check-the-explorer-screens) to repr
 | `data/raw/` and `data/processed/` | Local inputs and derived tables. Only the placeholders belong in Git. |
 | `reports/` | Reviewed outputs. Temporary figures under `reports/generated/` stay local. |
 | `docs/` and `steps/` | Project records and student task cards |
-| `.env.example` | Proposed configuration with blank provider credentials |
+| `.env.example` | Host settings and optional local provider names |
 
 ## Planned design
 
 - The dashboard uses the [FastAPI contract](docs/API.md) for the analytics screens and assistant.
-- A limited Scikit-learn baseline and Random Forest comparison on selected records is pending instructor review. Inputs must be available before the toss.
+- Prediction is blocked under the [assigned-data restriction](docs/FEATURES.md). The selected records do not support reliable pre-toss evaluation.
 - LangChain and FAISS retrieve local evidence. Use the analytics API for supported exact statistics and explain gaps in season coverage.
 
 ## Project records
 
-See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [metric definitions](docs/METRICS.md). The audit is consolidated. The instructor's decision on a limited classroom model is pending.
+See the [student guide](START_HERE.md), [requirements](docs/REQUIREMENTS.md), [decisions](docs/DECISIONS.md), [source record](docs/DATA_SOURCE.md) and [metric definitions](docs/METRICS.md). The audit is consolidated. Only the assigned dataset is permitted.
