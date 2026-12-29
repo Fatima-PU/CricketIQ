@@ -14,6 +14,7 @@ const ideas=[
 ] as const
 
 export default function Assistant(){
+  const [edition,setEdition]=useState(8)
   const [turns,set]=useState<Turn[]>([])
   const [draft,type]=useState('')
   const [pending,busy]=useState(false)
@@ -30,7 +31,7 @@ export default function Assistant(){
   function clear(){
     active.current?.abort()
     active.current=null
-    set([]); busy(false); type(''); input.current?.focus()
+    setEdition(8);set([]); busy(false); type(''); input.current?.focus()
   }
   async function send(question:string,choice?:number,resolved=resolveTurn(question,last)){
     question=question.trim()
@@ -79,9 +80,25 @@ export default function Assistant(){
       </form>
     </section>
     <aside className="box suggestions">
+      <div className="archiveSelect">
+        <label htmlFor="edition">PSL archive</label>
+        <select id="edition" value={edition} onChange={e=>setEdition(Number(e.target.value))}>
+          {Array.from({length:11},(_,i)=>11-i).map(n=>
+            <option value={n} key={n}>PSL {n} · {2015+n}</option>)}
+        </select>
+        <div>
+          <button disabled={pending} onClick={()=>send('PSL '+edition+' summary')}>Season recap</button>
+          <button disabled={pending} onClick={()=>send('PSL '+edition+' final result')}>Final</button>
+          {[8,9,11].includes(edition) && <>
+            <button disabled={pending} onClick={()=>send('PSL '+edition+' playoff format')}>Playoffs</button>
+            <button disabled={pending} onClick={()=>send('PSL '+edition+' standings on equal points')}>Equal points</button>
+          </>}
+        </div>
+        <small>Finals and awards for PSL 1–11. Selected rules for 8, 9 and 11.</small>
+      </div>
       <h2>Try a question</h2>
       {prompts.map(q=><button disabled={pending} key={q} onClick={()=>send(q,undefined,q)}>{q}<ArrowUpRight size={16}/></button>)}
-      <p>Statistics use selected Kaggle records. Forecasts use a separate Cricsheet snapshot. Official season rules are unavailable.</p>
+      <p>Statistics use Kaggle lists. Forecasts use Cricsheet. Season notes link to PCB and PSL sources.</p>
     </aside>
   </div>
 }

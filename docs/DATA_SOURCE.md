@@ -88,10 +88,10 @@ Use `python -m analysis.audit_feasibility --check` to reproduce the [scope revie
 | Reconciled wins · UNCERTAIN | T03 Won plus Tie+W yields 44 for Quetta. L01 ends at 43. No date or match ID supports resolution. |
 | Complete tournament forecast · MISSING | No outcome-independent fixture frame with stable match IDs, chronological coverage and final winner evidence. The selected team scores exclude 165–189 runs. |
 
-No other dataset is in scope. The instructor question in the feasibility report concerns the limits of an experiment on the assigned archive.
+This original restriction applied to the initial analysis. See the later modeling and documentary sources below. The instructor question in the feasibility report concerns the limits of an experiment on the assigned archive.
 
-## Knowledge sources to inspect later
-These are research leads, not an indexed corpus. Record exact sections and check use permissions before including text. Align documents to the question's season. A rules document does not expand the match data.
+## Original research leads
+The [Step 19 catalogue](PSL.md) identifies the exact sources used for original notes. This earlier list recorded possible sources. Record exact sections and check use permissions before including text. Align documents to the question's season. A rules document does not expand the match data.
 
 - [PCB · PSL 8 playing conditions (2023)](https://www.pcb.com.pk/downloads/PSL-8-Playing-Conditions-2023.pdf) — check section 16.10 for standings.
 - [PCB · PSL 11 playing conditions update](https://www.pcb.com.pk/press-release-detail/update-on-hbl-psl-11-playing-conditions.html) — example of a season-specific change.

@@ -90,6 +90,16 @@ def serve(folder):
             assert round(forecast["first"]["probability"]*100,1)==68.8
             pred = c.post("/api/v1/assistant",json={"question":"Predict Multan vs Quetta"}).json()
             assert pred["forecast"] == forecast
+            def lookup(text):
+                return c.post("/api/v1/assistant", json={"question": text}).raise_for_status().json()
+            rule = lookup("PSL 8 standings on equal points")
+            assert rule["mode"] == "edition" and "16.10.2" in rule["citations"][0]["section"]
+            recap = lookup("PSL 11 summary")
+            assert [(r["season"], r["topic"]) for r in recap["citations"]] == [
+                ("PSL 11", "final"), ("PSL 11", "award")]
+            missing = lookup("PSL 10 standings on equal points")
+            assert missing["mode"] == "notice" and not missing["citations"]
+            print("PASS PSL archive | PSL 8 rule, PSL 11 recap, PSL 10 rule withheld")
             print("PASS local demo | UI assets, v1 data, citation, player and chat forecast")
         return
 

@@ -11,7 +11,8 @@ export const prompts = [
   'PSL 8 standings on equal points',
 ]
 export const labels = {
-  retrieval_only: 'Retrieved passage · partial',
+  retrieval_only: 'Retrieved passage',
+  edition: 'PSL archive',
   local_extract: 'Local model · excerpt',
   statistics: 'Verified statistics',
   comparison: 'Comparison',
@@ -44,10 +45,31 @@ export async function ask(body: AssistantBody, signal: AbortSignal): Promise<Ans
         !a.table.rows.every(r=>r.length===a.table!.headers.length)))
     || (a.mode==='prediction' && !validForecast(a.forecast))
     || (a.mode!=='prediction' && a.forecast)
+    || (a.mode==='edition' && !validEdition(a))
+    || (a.mode!=='edition' && a.citations.some(c=>c.url || c.season))
     || (a.mode==='statistics' && !a.stats)
     || (['retrieval_only','local_extract'].includes(a.mode) && !a.citations.length))
     throw Error('Incomplete assistant response.')
   return a
+}
+
+const topics: Record<string,string> = {
+  final:'final result', award:'Player of the Tournament', equal:'standings on equal points',
+  playoffs:'playoff format', points:'league points', nrr:'net run rate', reserve:'reserve day',
+  super:'Super Over', lineup:'team sheets',
+}
+
+function validEdition(a:Answer){
+  const refs=a.citations
+  const season=refs[0]?.season
+  if(!season || !/^PSL (?:[1-9]|1[01])$/.test(season) || refs.length>2 || a.stats || a.forecast || a.table)return false
+  const n=Number(season.slice(4))
+  return a.message===refs.map(c=>c.text).join(' ') && refs.every(c=>
+    c.season===season && c.dataset==='PSL archive' && c.path==='knowledge/editions.json' &&
+    !!c.topic && Object.hasOwn(topics,c.topic) && c.id.startsWith('psl'+n+'-'+c.topic+'-') &&
+    c.text.startsWith(season+' ('+(2015+n)+') · ') &&
+    !!c.source_date && !!c.section && !!c.publisher &&
+    /^https:\/\/(?:www\.pcb\.com\.pk|psl-t20\.com)\/[^\s]+$/.test(c.url??''))
 }
 
 function validForecast(f:Answer['forecast']){
@@ -61,6 +83,14 @@ function validForecast(f:Answer['forecast']){
 // Only send one resolved question. Never send transcripts or guessed row IDs.
 export function resolveTurn(raw:string,a?:Answer){
   const q=raw.trim()
+  if(a?.mode==='edition' && a.citations[0]?.season){
+    const previous=a.citations[0]
+    const next=q.match(/^(?:and |aur |what about |how about )?(?:in )?(?:psl[ -]?)?(20\d\d|\d{1,2}|[ivx]+)\s*\??$/i)
+    const topic=a.citations.length===2?'summary':topics[previous.topic??'']
+    if(next && topic)return 'PSL '+next[1]+' '+topic
+    if(/^(?:and |aur |what about )?(?:the )?(?:who won|runner[ -]?up|final result|player of the tournament|player of the match|final player of the match|playoff format|equal points|net run rate|league points|reserve day|summary)\s*\??$/i.test(q))
+      return previous.season+' '+q.replace(/^(?:and |aur |what about )/i,'').replace(/^player of the match/i,'final player of the match')
+  }
   const name=a?.stats?.identity?.label.split(' (')[0]
   if(name){
     const follow=q.replace(/\b(he|his|him|uska|uski|uske|usko|usay|usne)\b/gi,name)
@@ -84,6 +114,12 @@ export function resolveTurn(raw:string,a?:Answer){
 }
 
 export function suggestions(a:Answer){
+  if(a.mode==='edition'){
+    const c=a.citations[0]
+    const s=c.season
+    const keys=['final','award',...(['PSL 8','PSL 9','PSL 11'].includes(s??'')?['equal','playoffs','nrr']:[])]
+    return keys.filter(k=>!a.citations.some(r=>r.topic===k)).slice(0,3).map(k=>s+' '+topics[k])
+  }
   const name=a.stats?.identity?.label.split(' (')[0]
   if(name && !a.stats?.identity?.review_identity){
     if(a.stats?.source==='W02')return [name+' wickets',name+' economy','Top 5 wicket takers']

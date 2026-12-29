@@ -104,7 +104,7 @@ export type Answer = {
   citations: Array<Citation>
   forecast?: Forecast | null
   message: string
-  mode: "retrieval_only" | "local_extract" | "statistics" | "notice" | "prediction" | "comparison" | "ranking"
+  mode: "edition" | "retrieval_only" | "local_extract" | "statistics" | "notice" | "prediction" | "comparison" | "ranking"
   route: "document" | "statistic" | "mixed" | "clarification" | "unsupported" | "prediction" | "comparison" | "ranking"
   stats: Stats | null
   table?: ChatTable | null
@@ -135,8 +135,11 @@ export type Citation = {
   review_date: string
   season: string | null
   section: string
+  source_date?: string | null
   text: string
   title: string
+  topic?: string | null
+  url?: string | null
 }
 
 export type Comparison = {
@@ -245,6 +248,7 @@ export type Overview = {
   candidate_fixtures: number
   data_version: string
   filters: Partial<Record<"year" | "venue" | "team" | "opponent", number | string>>
+  reported_wickets_lost: number | null
   scope: string
   selected_innings: number
   source: "T01" | "T02" | "team_innings"

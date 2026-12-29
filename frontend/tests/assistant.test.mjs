@@ -55,3 +55,29 @@ test('incomplete comparison or forecast responses cannot be rendered',async t=>{
   for(mode of ['comparison','ranking','prediction'])
     await assert.rejects(ask({question:'Test'}, new AbortController().signal),/Incomplete/)
 })
+
+const rule={season:'PSL 8',topic:'equal',id:'psl8-equal-abc',dataset:'PSL archive',
+  publisher:'Pakistan Cricket Board',path:'knowledge/editions.json',section:'16.10.2',
+  url:'https://www.pcb.com.pk/downloads/PSL-8-Playing-Conditions-2023.pdf',
+  text:'PSL 8 (2023) · Example',source_date:'2023'}
+const archive={mode:'edition',message:rule.text,citations:[rule],choices:[]}
+test('edition follow-ups keep only the last topic or edition',()=>{
+  assert.equal(resolveTurn('And PSL 10?',archive),'PSL 10 standings on equal points')
+  assert.equal(resolveTurn('What about 2026?',archive),'PSL 2026 standings on equal points')
+  assert.equal(resolveTurn('Who won?',archive),'PSL 8 Who won?')
+  assert.equal(resolveTurn('Babar Azam runs',archive),'Babar Azam runs')
+  assert.ok(suggestions(archive).every(s=>s.startsWith('PSL 8 ')))
+})
+test('edition cards reject missing evidence, wrong years and unreviewed hosts',async t=>{
+  let reply=archive
+  t.mock.method(globalThis,'fetch',async()=>Response.json(reply))
+  const send=()=>ask({question:'PSL 8 equal points'},new AbortController().signal)
+  assert.equal((await send()).message,rule.text)
+  for(const bad of [{url:'https://www.pcb.com.pk.example.org/'},{url:'javascript:void(0)'},
+      {season:'PSL 11'},{text:'PSL 8 (2024) · Example'},{section:''}]){
+    reply={...archive,citations:[{...rule,...bad}]}
+    await assert.rejects(send(),/Incomplete/)
+  }
+  reply={...archive,citations:[]}
+  await assert.rejects(send())
+})

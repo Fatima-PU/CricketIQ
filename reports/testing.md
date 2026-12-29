@@ -152,3 +152,21 @@ $py = '.\.venv\Scripts\python.exe'
 ## Windows chat extension
 
 The team’s Windows logs showed 261 Python tests and nine subtests passing with a Starlette deprecation warning. All 28 frontend tests passed. The API contract, build and local release screen passed before the source launcher update. Docker tested the team reversal, holdout size, chat forecast, wicket ranking, player comparison, overview and citation. The local Ollama check ran separately on the host through the ZIP. See [examples](assistant.md#windows-demonstration). The later source launcher was checked on Linux and still needs a Windows rehearsal.
+
+## Step 19 · Edition checks on Linux
+
+The original dataset, audit, cleaning, metrics, EDA, 354 forecast comparisons, API, contract and index checks passed. Pytest passed 277 tests plus nine subtests with one Starlette warning. The client passed 30 tests, type checking and production build with the previous bundler warnings. Chromium exercised the [archive](../docs/PSL.md) at 320, 390, 768, 1120 and 1440 pixels. The host HTTP probe verified the PSL 8 citation. The source launcher verified the PSL 11 recap and PSL 10 boundary alongside three local Qwen excerpts. The Windows results follow.
+
+## Step 19 · Windows verification
+
+The team ran these checks on feature/psl-knowledge from PR 15 (b9ca78a), before staging. The [walkthrough](../docs/PSL.md#check-the-installed-source) lists the commands. The preview also displayed PSL 8 and 11 finals, separate final and tournament awards, PSL 9 playoffs and the PSL 8 league Super Over limit.
+
+| Check | Observed result |
+| --- | --- |
+| Python and API | pip check passed. Pytest passed 277 tests and nine subtests in 19.91 seconds with one Starlette deprecation warning. The API and OpenAPI contract checks passed, including the expected 404 and 422 cases in the API probe. |
+| Frontend | Type checking passed. All 30 tests passed with zero skips. The production build succeeded in 1.41 seconds with two lucide-react directive warnings. The temporary classroom build also reported an output directory notice. |
+| Retrieval | 59 notes and 447 TF-IDF dimensions. Expected first and top-three results for 28/28 development questions and 11/11 expected boundaries. |
+| Host assistant | qwen2.5:0.5b returned local_extract for strike rate, bowling economy and batting average. W02 row 18 displayed 6.14. The archive returned the PSL 8 rule and PSL 11 recap and withheld the unsupported PSL 10 rule. |
+| Docker Desktop | The linux/amd64 API passed health and real HTTP checks, the PSL 8 source, comparison, wicket rankings, forecast reversal, holdout size, chat forecast and the 711 runs from 355 balls reference. The Ollama checks used the host process separately. |
+
+Local Docker image ID from the Windows run was `sha256:2aa3c00350abacaaf6d111a20b9535e030442b27f5e9dbd458ac4bb530616bd7`. A rebuild may produce a different ID. These checks cover local execution only. Public hosting remains unverified.

@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**29 December 2026 · Windows and Linux chat evidence recorded · Source launcher rehearsal pending on Windows**
+**29 December 2026 · Step 19 · Edition retrieval verified on Linux and Windows · Docker Desktop passed**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -49,8 +49,8 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 09 | Pre-toss features | feature/psl-prediction | VERIFIED locally | [Prior-only feature and leakage checks](FEATURES.md) |
 | 10 | Baseline and Random Forest | feature/psl-prediction | VERIFIED locally | [Evaluation on 76 later decisions](MODEL_CARD.md) |
 | 11 | Prediction | feature/psl-prediction | VERIFIED locally | [Local browser snapshot](screenshots/prediction.png) |
-| 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. Rules and complete edition summaries unavailable. |
-| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Ollama trial recorded separately. Official editions unavailable. |
+| 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. See [Step 19](PSL.md) for later edition coverage. |
+| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Ollama trial recorded separately. Selected editions added in Step 19. |
 | 13.1–13.2 | Branch and Windows checks | feature/assistant | VERIFIED | Base `7ec12c5`. API checks, retrieval, tests, TypeScript and build passed. |
 | 13.3–13.4 | Windows browser review | feature/assistant | Reviewed | Rashid Khan economy, two Mohammad Irfan entries and missing edition coverage. |
 | 13.5 | Pre-staging review | feature/assistant | VERIFIED | 11 modified and eight new paths. No tracked data or generated index files. |
@@ -63,7 +63,8 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. No hosted URL. |
 | 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | IN REVIEW | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
 | 17 | Prediction integration | feature/psl-prediction | VERIFIED locally | [Windows reproduction and Docker](../reports/testing.md#windows-prediction-verification). No public hosting verified. |
-| 18 | [Conversational assistant](CHAT.md) | feature/advanced-assistant | Local pass | Windows host, Docker probe and three local model excerpts verified. Edition rules unavailable. |
+| 18 | [Conversational assistant](CHAT.md) | feature/advanced-assistant | Local pass | Windows host, Docker probe and three local model excerpts verified. PR 15 merged at b9ca78a. |
+| 19 | [PSL archive](PSL.md) | feature/psl-knowledge | Local pass | 11 final recaps and awards, selected rules for 8, 9 and 11. [Windows verification](../reports/testing.md#step-19--windows-verification). |
 
 ## Evidence log
 
@@ -347,6 +348,20 @@ The Windows host passed 261 Python tests, nine subtests and 28 frontend tests. T
 
 The [source launcher](CHAT.md#launch-from-the-installed-project) passed a Linux check of the three formulas, source references and economy value. Chromium verified the three local model labels. Repeat the launcher check in the Windows checkout before submission.
 
+### Step 19 · PSL archive
+
+The Windows source launcher passed the three local Qwen excerpts before PR 15. The new clean branch started at b9ca78a with 19 passages, 18/18 first hits and 9/9 boundaries. The isolated Linux review passed 28/28 first hits and 11/11 boundaries across 59 passages. See [tests](../reports/testing.md#step-19--edition-checks-on-linux). No remote change was made by this review.
+
+### Step 19.3 · Windows verification
+
+The team rebuilt the local index from 59 passages in 447 dimensions. Retrieval matched 28/28 first results and 11/11 limits. The [installed source checks](PSL.md#check-the-installed-source) passed, including the host Qwen checks and the separate Docker API probe. The local Git scan found no flagged content. It cannot guarantee that every credential would be detected. Only the two data placeholders were tracked under the checked data and index folders.
+
+### Step 19.4 · Overview detail
+
+The Kaggle credit and coverage notes now appear in Data guide. The overview distinguishes partial wicket counts from complete totals. Its default card shows 1,428 wickets from 228 reporting innings. Missing scores do not contribute a zero. Using a negative top margin for the header overlap leaves 48 CSS pixels of bottom padding. The updated Linux build passed 279 Python tests, nine subtests, 30 frontend tests and the contract check. Chromium verified both lists, each list alone and the end spacing at five widths. Recheck this follow-up on Windows before committing.
+
 ## Handover
+
+Review the 43 changed paths and staged diff before committing. Confirm that official source links open on the presentation machine. After review and merge, verify the updated main branch.
 
 Review the report and attribution against personal work. Verify instructor access, review the changed paths and rehearse the [individual demo](VIVA.md). Retain the source, tests, evidence and Git history. Keep credentials, complete tables, generated indexes and builds local. No submission, release or assessment is recorded by this step.

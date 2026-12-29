@@ -8,6 +8,7 @@
 !scripts/setup_dataset.py
 !scripts/check_retrieval.py
 !knowledge/psl_v1.json
+!knowledge/editions.json
 !docs/dataset_manifest.json
 !docs/DATA_DICTIONARY.md
 !docs/METRICS.md

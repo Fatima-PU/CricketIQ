@@ -10,11 +10,11 @@ How quickly did Multan Sultans score at Rawalpindi? The answer depends on which 
 
 [Quick demo and rehearsal](docs/DEMO.md) · [Prediction setup](#prediction-setup)
 
-**Windows classroom demo with local Qwen.** From the prepared project root, run `.\.venv\Scripts\python.exe -B -m scripts.classroom --ollama`. This launches the current frontend and API together at http://127.0.0.1:8765/. See [setup and verification](docs/CHAT.md#launch-from-the-installed-project).
+**Windows classroom demo with local Qwen.** Rebuild the local index with `python -B -m scripts.check_retrieval --build` in the project environment after this update. From the prepared project root, run `.\.venv\Scripts\python.exe -B -m scripts.classroom --ollama`. This launches the current frontend and API together at http://127.0.0.1:8765/. See [setup and verification](docs/CHAT.md#launch-from-the-installed-project).
 
 **[Ask CricketIQ](docs/CHAT.md).** Type a question, follow up about the last player or team pair, compare results and see a separate forecast. [See the comparison](docs/screenshots/chat.png).
 
-**Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. Official edition rules are missing. Optional Ollama extraction was tested separately on Linux.
+**Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. The [PSL archive](docs/PSL.md) covers finals and tournament awards for PSL 1–11 and selected playing conditions for PSL 8, 9 and 11. [View the recap](docs/screenshots/editions.png). Optional Ollama extraction was tested separately on Linux.
 
 ![The 2023 Multan Sultans high totals at Rawalpindi show 711 runs from 355 legal balls and a run rate of 12.02](docs/screenshots/overview.png)
 
@@ -24,7 +24,7 @@ The original analytics and assistant use Muhammad Khalid's [Pakistan Super Leagu
 
 - The [audit](reports/data_audit.md) covers 12 CSVs and 1,378 records of different kinds. The [cleaning pipeline](reports/cleaning.md) retained all rows and stored 866 dash cells as nulls.
 - T01 and T02 contain 300 selected team innings and omit scores from 165 through 189. Their 219 candidate fixtures have no official match IDs. Calendar years describe the dates present.
-- The combined lists contain 47,997 runs in 35,095 legal balls, or 8.21 runs per over. Only 228 innings report wickets. The dashboard withholds the incomplete wicket total.
+- The combined lists contain 47,997 runs in 35,095 legal balls, or 8.21 runs per over. The dashboard labels 1,428 wickets as a partial count from 228 of 300 innings. The other 72 innings have no explicit count.
 
 ## Explore teams, rankings, players and matches
 
@@ -44,7 +44,7 @@ Screenshots come from Chromium running the production frontend with the local v1
 
 1. [Setup](scripts/setup_dataset.py) checks the assigned archive. [Cleaning](analysis/clean_dataset.py) creates versioned tables under `data/processed/v1`. [EDA](analysis/eda.py) and the API reuse [Python filters](backend/filters.py), [metrics](backend/metrics.py) and [queries](backend/analytics.py).
 2. [FastAPI](backend/main.py) loads a snapshot at startup. A [contract check](scripts/check_overview_contract.py) compares OpenAPI with the [TypeScript client types](frontend/src/contract.ts). React and Recharts display the selected data and round rates for presentation.
-3. The [assistant router](backend/assistant_route.py) sends numerical questions through the validated statistics endpoint. [Local retrieval](backend/retrieval.py) searches 19 reviewed notes with LangChain, TF-IDF and FAISS. Ambiguity prompts a choice and unsupported requests receive a coverage message.
+3. The [assistant router](backend/assistant_route.py) sends numerical questions through the validated statistics endpoint. [Local retrieval](backend/retrieval.py) searches 59 reviewed notes with LangChain, TF-IDF and FAISS. Ambiguity prompts a choice and unsupported requests receive a coverage message.
 
 4. [Prediction](backend/prediction.py) loads a reviewed JSON forest at startup. [Offline training](scripts/train_forecast.py) and API inference share pre-toss history logic. The separate [Cricsheet PSL archive](https://cricsheet.org/downloads/psl_json.zip) is available under [ODC-By 1.0](https://cricsheet.org/licensing/).
 
@@ -184,7 +184,8 @@ With Docker Desktop running a Linux engine and the processed v1 folder ready, ru
 | --- | --- |
 | Windows after [PR 12](https://github.com/Fatima-PU/CricketIQ/pull/12) | 218 Python tests and 9 subtests passed. 21 frontend tests, type checking, contract and build passed. One Starlette warning and two lucide-react build warnings remained. |
 | Fresh Linux reproduction | Same test counts. The API, browser, data checks and ten EDA figures were verified separately from Windows Docker. |
-| [Retrieval review](docs/RAG.md) | 18/18 expected passages ranked first and 18/18 appeared in the top three. All 9 limit cases passed. Development prompts were used for tuning. |
+| [PSL archive](docs/PSL.md) on Linux and Windows | Each host passed 277 Python tests, 9 subtests and 30 frontend tests. The [Windows checks](reports/testing.md#step-19--windows-verification) also covered Docker and local Qwen. Rebuild the index after updating. |
+| [Retrieval review](docs/RAG.md) | 28/28 expected passages ranked first and 28/28 appeared in the top three. All 11 limit cases passed. Development prompts were used for tuning. |
 | [Prediction](docs/FEATURES.md) | 354 decisions. On 76 later matches, forest accuracy was 50.0% and majority accuracy was 57.9%. [Model card](docs/MODEL_CARD.md). |
 | [Chat extension](reports/assistant.md) on Linux | 261 Python tests, 9 subtests and 28 client tests passed. Five screen widths and five local Qwen selections checked. The Windows host passed the same test counts. Docker passed API probes. The Windows preview showed three local model extracts. |
 | New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed.

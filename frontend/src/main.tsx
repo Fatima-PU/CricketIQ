@@ -19,7 +19,7 @@ const Teams=lazy(()=>import('./Teams.tsx'))
 const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer',Prediction:'Match prediction',Assistant:'Ask CricketIQ'}
 type Page=keyof typeof pages
 
-function Guide() {
+function Guide({version}: {version?: string}) {
   const ref = useRef<HTMLDialogElement>(null)
   return <>
     <button className="guide" onClick={() => ref.current?.showModal()}><BookOpen size={17}/>Data guide</button>
@@ -27,12 +27,16 @@ function Guide() {
       <button className="close" aria-label="Close guide" onClick={() => ref.current?.close()}><X size={20}/></button>
       <h2 id="guide-title">How to read these numbers</h2>
       <dl>
-        <dt>Prediction</dt><dd>Only this page uses a second source, Cricsheet. It estimates outcomes for a hypothetical match following 3 May 2026. The other pages use selected Kaggle records.</dd>
-        <dt>Score lists</dt><dd>The highest and lowest totals lists cover selected innings. Scores between the two lists are missing. These records cannot describe a whole season.</dd>
+        <dt>Data source{version && ' · '+version}</dt>
+        <dd><a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noopener noreferrer">Muhammad Khalid, Kaggle</a></dd>
+        <dt>Coverage</dt><dd>The score lists cover selected innings. Calendar years are incomplete, and player records can span different periods.</dd>
+        <dt>Prediction</dt><dd>Forecasts on the Prediction page and in chat use a separate Cricsheet snapshot through 3 May 2026.</dd>
+        <dt>PSL archive</dt><dd>Season recaps and selected rules in the assistant link to their PCB and PSL sources.</dd>
+        <dt>Score lists</dt><dd>The highest and lowest totals lists omit the scores between them. Compare only the innings shown.</dd>
         <dt>Candidate fixtures</dt><dd>One date, ground and team pair counts once, even when both batting scores appear. The source has no official match ID.</dd>
         <dt>Teams and runs</dt><dd>Each team contributes its own listed batting innings, including extras. Team counts cover batting sides in your selection.</dd>
         <dt>Run rate (RPO)</dt><dd>Runs per over. Six times the total runs divided by total legal balls. Short innings contribute fewer balls.</dd>
-        <dt>Wickets lost</dt><dd>A dash means at least one score lacks a wicket count. A recorded zero is shown as zero.</dd>
+        <dt>Wickets lost</dt><dd>The card adds only reported wicket counts. Partial shows how many selected innings provided a count. A dash means none did. A recorded zero stays zero.</dd>
         <dt>Calendar years</dt><dd>The chart keeps other calendar years for comparison. A gap means no listed score for that combination.</dd>
         <dt>Team results</dt><dd>Each listed fixture counts once. Conflicting result markers leave it unresolved. T03 and L01 report separate win counts.</dd>
         <dt>Player records</dt><dd>Rankings apply sample thresholds before search. Profiles show individual reported spans. Select Compare players to hold one row and choose another from the same list.</dd>
@@ -108,7 +112,7 @@ function App() {
         <div className="tools">
           {page==='Overview'&&<span className={'connection '+(error?'offline':filters?'ready':'')}><i/>
             {error?'Data unavailable':filters?'API connected':'Connecting'}</span>}
-          <Guide/>
+          <Guide version={filters?.data_version}/>
         </div>
       </div>
       <div className="hero"><Stadium/><div className="wrap">
@@ -136,13 +140,9 @@ function App() {
         <button className="action" onClick={()=>change(defaults)}>Reset filters</button>
       </section> : <Results data={result} selection={selection} change={change}/>}
       </>}
-      {page==='Prediction'?<footer>
+      {page==='Prediction' && <footer>
         <span><Info size={15}/>Fixed match archive · 2016–2026</span>
         <span>Source · <a href="https://cricsheet.org/downloads/">Cricsheet</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a></span>
-      </footer>:<footer>
-        <span><Info size={15}/>{page==='Players'||page==='Rankings'?'Selected spans only. Coverage varies by list.':'Selected scores only. Calendar years have incomplete coverage.'}</span>
-        <span>Source · <a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noreferrer">Muhammad Khalid, Kaggle</a>
-        {filters&&' · '+filters.data_version}</span>
       </footer>}
     </main>
   </>

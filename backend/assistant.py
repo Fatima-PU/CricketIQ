@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 
 from backend.api_catalog import Stats, StatsQuery
+from backend.editions import intent
 from backend.conversation import ChatTable, Forecast, extra, roman
 from backend.api_models import Contract, Error
 from backend.api_routes import Data
@@ -26,11 +27,14 @@ class Citation(Contract):
     text: str
     publisher: str
     review_date: str
+    url: str | None = None
+    source_date: str | None = None
+    topic: str | None = None
 
 
 class Answer(Contract):
     route: Literal["document", "statistic", "mixed", "clarification", "unsupported", "prediction", "comparison", "ranking"]
-    mode: Literal["retrieval_only", "local_extract", "statistics", "notice", "prediction", "comparison", "ranking"]
+    mode: Literal["edition", "retrieval_only", "local_extract", "statistics", "notice", "prediction", "comparison", "ranking"]
     message: str
     citations: list[Citation]
     choices: list[Choice]
@@ -41,6 +45,15 @@ class Answer(Contract):
 
 
 router = APIRouter()
+
+
+def archive_response(query):
+    from backend.retrieval import Search
+    rows = Search.verified().edition_hits(query)
+    refs = [Citation(**{key: r[key] for key in Citation.model_fields}) for r in rows]
+    # Do not let a generative selector remove exceptions or mix two editions.
+    return Answer(route="document", mode="edition", message=" ".join(c.text for c in refs),
+                  citations=refs, choices=[], stats=None)
 
 
 def evidence(topic):
@@ -105,6 +118,15 @@ async def assistant(body: Question, request: Request, data: Data):
     """Ask one question about selected PSL records. No conversation is saved."""
     if request.query_params:
         raise HTTPException(422, "Send only a JSON question and an optional player choice.")
+    query = intent(body.question)
+    if query:
+        if query.error or body.choice is not None:
+            return Answer(route="unsupported", mode="notice", citations=[], choices=[], stats=None,
+                          message=query.error or "Remove the player choice and ask again.")
+        try:
+            return await run_in_threadpool(archive_response, query)
+        except (ImportError, OSError, ValueError, KeyError, IndexError, AttributeError, TypeError, RuntimeError):
+            raise HTTPException(503, "Check the reviewed edition notes and rebuild the search index.") from None
     try:
         tool = await extra(request.app, data, body)
         if isinstance(tool,dict):
@@ -133,7 +155,7 @@ async def assistant(body: Question, request: Request, data: Data):
     try:
         state, hits = await run_in_threadpool(evidence, plan.topic)
         if state in ("conflict", "evidence") and hits:
-            cite = Citation(**{key: hits[0][key] for key in Citation.model_fields})
+            cite = Citation(**{key: hits[0][key] for key in Citation.model_fields if key in hits[0]})
             if cite.dataset != "v1" or cite.season is not None:
                 raise ValueError("Unexpected edition")
             reply.citations = [cite]

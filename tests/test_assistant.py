@@ -52,7 +52,7 @@ def test_ambiguous_player(client):
 
 
 @pytest.mark.parametrize("q", [
-    "PSL 8 standings on equal points", "Who won the PSL 11 final?", "Lahore weather",
+    "PSL 10 standings on equal points", "Who won the PSL 12 final?", "Lahore weather",
     "Babar Azam runs 2023", "T01 Multan Sultans run rate 2099", "T01 T02 Multan Sultans runs",
     "Bad Team run rate in Rawalpindi", "Multan Sultans run rate at Atlantis",
     "Multan Sultans vs Karachi Kings runs", "How many runs did he score?",

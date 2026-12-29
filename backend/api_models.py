@@ -71,3 +71,5 @@ class Overview(Contract):
     team_runs: Measure
     team_run_rate: Measure
     team_wickets_lost: Measure
+    reported_wickets_lost: int | None = Field(
+        ge=0, description="Wickets lost in innings with explicit counts. Null if none report wickets.")

@@ -37,6 +37,10 @@ def smoke(port):
     cite = request("/api/v1/assistant", {"question": "What is batting strike rate?"})
     require(cite["citations"] and cite["citations"][0]["path"] == "docs/METRICS.md"
             and cite["citations"][0]["section"] == "Definitions", "Missing local citation")
+    rule = request("/api/v1/assistant", {"question": "PSL 8 standings on equal points"})
+    require(rule["mode"] == "edition" and rule["citations"][0]["season"] == "PSL 8"
+            and "16.10.2" in rule["citations"][0]["section"], "Edition mismatch")
+    print("PASS: PSL 8 standings and source")
     pair = request("/api/v1/assistant", {"question":"Compare Babar Azam and Fakhar Zaman"})
     require(["Runs","3,504","2,525"] in pair["table"]["rows"], "Player comparison mismatch")
     top = request("/api/v1/assistant", {"question":"Top 5 wicket takers"})

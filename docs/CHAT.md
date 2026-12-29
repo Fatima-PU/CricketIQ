@@ -1,6 +1,6 @@
 # Ask CricketIQ
 
-The Assistant tab accepts typed questions. Buttons are examples. Use English or common Roman Urdu phrases for the tasks below. The app answers from the prepared PSL archives and reviewed notes. It cannot browse for new fixtures, cover every wording or verify official edition rules.
+The Assistant tab accepts typed questions. Buttons are examples. Use English or common Roman Urdu phrases for the tasks below. The app answers from the prepared PSL archives and reviewed notes. See [PSL archive](PSL.md) for the required index rebuild, finals, awards and selected edition rules. Live fixtures and unreviewed rules remain outside coverage.
 
 ## Launch from the installed project
 
@@ -14,6 +14,8 @@ Use PowerShell in the repository root. The prepared checkout needs frontend depe
 The first command requires three source-matched formulas and the W02 statistic. The second opens http://127.0.0.1:8765/ by default. Stop with Ctrl+C. If a slow first request times out, open Ollama, verify the model with ollama list and repeat the check. A retrieval fallback is useful for the demo but does not pass this strict check. If the index is absent, rebuild it with `.\.venv\Scripts\python.exe -B -m scripts.check_retrieval --build`. The older ZIP uses a different port and its own copy of the code.
 
 ## Preview before changing the checkout
+
+**Earlier PR 15 package.** The CricketIQ_Chat.zip instructions below reproduce Step 18 only. For Step 19 use the [current package or source instructions](PSL.md).
 
 From the prepared CricketIQ folder use the existing Windows Python environment. Keep the ZIP in Downloads. The launcher checks the bundled files, reads the existing v1 tables and forecast, builds a fresh search index in a temporary directory and serves the demo on loopback. No installation or Git change occurs in preview mode. The data, forest, Ollama program and weights are excluded from this ZIP.
 
@@ -33,7 +35,7 @@ Use http://127.0.0.1:8766/ and select Assistant. Stop with Ctrl+C. This is a loc
 2. Ask “Compare him with Fakhar Zaman”. Read the resolved name and compare 3,504 with 2,525. The difference of 979 runs spans different reporting periods. Copy the result. Start a new chat and verify “What about his strike rate?” no longer selects Babar.
 3. Ask “Top 5 wicket takers” and read the W02 qualification rule and row numbers. Ask “Mohammad Irfan wickets” and check that it offers a choice.
 4. Click **Head to head**. Lahore and Karachi have 13 provisional meetings in the selected score lists. Ask “Who will win?” The separate Cricsheet forecast uses 24 previous meetings. These counts cover different records. Try “swap”. The estimates follow the team names.
-5. Ask “What is batting strike rate?” and open its citation. Then ask “PSL 8 standings on equal points” to show the coverage limit.
+5. Ask “What is batting strike rate?” and open its citation. In the current source, ask “PSL 8 standings on equal points” followed by “And PSL 10?” to show a rule and a coverage limit.
 
 The estimate is hypothetical as of 4 May 2026. The forest scored 38/76 versus 44/76 for the majority baseline. Do not present an estimate as a guaranteed win. No model retraining happens during chat.
 

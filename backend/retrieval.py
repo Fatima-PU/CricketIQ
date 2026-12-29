@@ -1,4 +1,4 @@
-"""Retrieval over reviewed notes derived from the assigned PSL archive only."""
+"""Retrieval over reviewed notes with separate v1 and edition scopes."""
 from collections import Counter
 from hashlib import sha256
 from importlib.metadata import version
@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import re
+
+from backend import editions
 
 import faiss
 from langchain_core.document_loaders import BaseLoader
@@ -61,10 +63,32 @@ class Notes(BaseLoader):
             yield Document(page_content=row["text"], metadata=meta)
 
 
+class EditionNotes(BaseLoader):
+    """Load reviewed, original short notes. Never download a document during a question."""
+
+    def lazy_load(self):
+        body = read(ROOT / editions.SOURCE)
+        if digest(body.encode()) != editions.REVIEWED:
+            raise ValueError("Edition notes changed. Check source links and review before indexing.")
+        for line, row in enumerate(json.loads(body), 2):
+            n, topic, text = row["edition"], row["topic"], row["text"]
+            title = f"PSL {n} · {row['title']}"
+            if (row["title"] != editions.TITLES[topic] or not text.startswith(f"PSL {n} ({2015+n}) · ")
+                    or not 1 <= n <= 11 or len(text) > 320 or not re.fullmatch(
+                        r"https://(?:www\.pcb\.com\.pk|psl-t20\.com)/[^\s]+", row["url"])):
+                raise ValueError("Review edition metadata")
+            meta = dict(note=f"psl{n}-{topic}", topic=topic, title=title, season=f"PSL {n}",
+                        path=editions.SOURCE, line=line, section=row["section"],
+                        publisher=row["publisher"], dataset="PSL archive", url=row["url"],
+                        source_date=row["source_date"], review_date="2026-12-29",
+                        evidence_hash=digest(body.splitlines()[line-1].encode()), conflict=False)
+            yield Document(page_content=text, metadata=meta)
+
+
 def passages():
     splitter = RecursiveCharacterTextSplitter(chunk_size=320, chunk_overlap=0,
                                               separators=["\n\n", ". ", " ", ""], keep_separator="end")
-    docs = splitter.split_documents(Notes().load())
+    docs = splitter.split_documents(Notes().load() + EditionNotes().load())
     for doc in docs:
         doc.id = doc.metadata["note"] + "-" + digest(doc.page_content.encode())[:16]
     if not docs or len({doc.id for doc in docs}) != len(docs):
@@ -136,10 +160,33 @@ class Search:
                 raise ValueError("Local index missing or stale. Review the sources and rebuild.")
         return engine
 
+    def edition_hits(self, request):
+        if request.error:
+            return []
+        found = []
+        for topic in request.topics:
+            query = f"PSL {request.number} {editions.TITLES[topic]}"
+            vector = np.asarray([self.encoder.embed_query(query)], dtype="float32")
+            scores, ids = self.index.search(vector, len(self.docs))
+            for score, idx in zip(scores[0], ids[0]):
+                doc = self.docs[idx]
+                if (doc.metadata["season"] == f"PSL {request.number}"
+                        and doc.metadata.get("topic") == topic and score > 0):
+                    found.append(dict(id=doc.id, score=round(float(score), 4),
+                                      text=doc.page_content, **doc.metadata))
+                    break
+        if len(found) != len(request.topics):
+            raise ValueError("Missing verified edition evidence.")
+        return found
+
     def search(self, question, *, season=None, k=3):
         if (not isinstance(question, str) or not question.strip() or len(question) > 400
                 or type(k) is not int or not 1 <= k <= 5):
             raise ValueError("Supply a question of 1 to 400 characters and k from 1 to 5.")
+        request = editions.intent(question, season)
+        if request:
+            rows = self.edition_hits(request)
+            return ("evidence", rows[:k]) if rows else ("no_edition", [])
         q = question.lower()
         if season is not None or re.search(r"\b(?:season|edition)s?\b|\bpsl[\s-]*(?:\d+|[ivx]+)\b|\b(?:19|20)\d{2}\b", q):
             return "no_edition", []
@@ -161,6 +208,8 @@ class Search:
         scores, ids = self.index.search(vector, len(self.docs))
         hits = []
         for score, idx in zip(scores[0], ids[0]):
+            if self.docs[idx].metadata["season"] is not None:
+                continue
             overlap = keys.intersection(terms(self.texts[idx]))
             if score < 0.16 or len(overlap) / len(keys) < 0.55:
                 continue

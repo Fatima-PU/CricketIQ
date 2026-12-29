@@ -11,7 +11,7 @@ COPY backend/ ./backend/
 COPY scripts/ ./scripts/
 COPY docs/ ./docs/
 COPY reports/ ./reports/
-COPY knowledge/psl_v1.json ./knowledge/
+COPY knowledge/psl_v1.json knowledge/editions.json ./knowledge/
 RUN mkdir -p data/processed/v1 knowledge/index && chown 10001:10001 knowledge/index
 USER 10001:10001
 RUN python -m scripts.check_retrieval --build && python -m scripts.check_retrieval --check \
