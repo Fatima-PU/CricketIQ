@@ -14,6 +14,9 @@ export const labels = {
   retrieval_only: 'Retrieved passage · partial',
   local_extract: 'Local model · excerpt',
   statistics: 'Verified statistics',
+  comparison: 'Comparison',
+  ranking: 'Rankings',
+  prediction: 'Pre-toss forecast',
   notice: 'CricketIQ',
 }
 
@@ -37,8 +40,57 @@ export async function ask(body: AssistantBody, signal: AbortSignal): Promise<Ans
   const a: Answer = await result.json()
   if (!a?.message || !Object.hasOwn(labels,a.mode) || !Array.isArray(a.citations)
     || !Array.isArray(a.choices) || (a.stats && (a.stats.data_version!=='v1' || !a.stats.summary))
+    || (['comparison','ranking'].includes(a.mode) && (!a.table?.source || !a.table.headers.length ||
+        !a.table.rows.every(r=>r.length===a.table!.headers.length)))
+    || (a.mode==='prediction' && !validForecast(a.forecast))
+    || (a.mode!=='prediction' && a.forecast)
     || (a.mode==='statistics' && !a.stats)
     || (['retrieval_only','local_extract'].includes(a.mode) && !a.citations.length))
     throw Error('Incomplete assistant response.')
   return a
+}
+
+function validForecast(f:Answer['forecast']){
+  return f && f.first?.team && f.second?.team && f.first.team!==f.second.team &&
+    [f.first,f.second].every(t=>Number.isFinite(t.probability)&&t.probability>=0&&t.probability<=1) &&
+    Math.abs(f.first.probability+f.second.probability-1)<1e-8 &&
+    f.evaluation?.forest?.n>0 && f.evaluation.baseline?.n===f.evaluation.forest.n &&
+    f.trained_through<f.cutoff && f.cutoff<f.as_of
+}
+
+// Only send one resolved question. Never send transcripts or guessed row IDs.
+export function resolveTurn(raw:string,a?:Answer){
+  const q=raw.trim()
+  const name=a?.stats?.identity?.label.split(' (')[0]
+  if(name){
+    const follow=q.replace(/\b(he|his|him|uska|uski|uske|usko|usay|usne)\b/gi,name)
+      .replace(/^what about /i,'').replace(/^aur /i,'')
+    if(follow!==q && follow.includes(name))return follow
+    if(/^(?:and |aur |what about )?(?:strike rate|batting average|average|sixes|runs|economy|wickets)\s*\??$/i.test(q))
+      return name+' '+follow.replace(/^and /i,'')
+    if(/^(and |aur |what about )[\w -]+\??$/i.test(q)){
+      const metric=({bat_runs:'runs',bat_sr:'strike rate',bat_avg:'average',bat_sixes:'sixes',
+        bowl_wickets:'wickets',bowl_economy:'economy'} as Record<string,string>)[a!.stats!.summary.metric_id]
+      if(metric)return q.replace(/^(and |aur |what about )/i,'').replace(/\?$/,'')+' '+metric
+    }
+  }
+  const pair=a?.forecast?[a.forecast.first.team,a.forecast.second.team]:a?.teams
+  if(pair?.length===2){
+    if(/^(who will win|predict|predict this match|kon jeetay ga|kaun jeetega|prediction)\??$/i.test(q))return 'Predict '+pair.join(' vs ')
+    if(/^(compare them|head[ -]to[ -]head|h2h)\??$/i.test(q))return 'Compare '+pair.join(' and ')
+    if(/^swap( teams)?\??$/i.test(q))return (a?.forecast?'Predict ':'Compare ')+[...pair].reverse().join(' vs ')
+  }
+  return q
+}
+
+export function suggestions(a:Answer){
+  const name=a.stats?.identity?.label.split(' (')[0]
+  if(name && !a.stats?.identity?.review_identity){
+    if(a.stats?.source==='W02')return [name+' wickets',name+' economy','Top 5 wicket takers']
+    return [name+' runs',name+' strike rate','Compare '+name+' and '+(name==='Babar Azam'?'Fakhar Zaman':'Babar Azam')]
+  }
+  if(a.teams?.length===2)return ['Predict '+a.teams.join(' vs '),'Compare '+a.teams.join(' and ')+' win percentage']
+  if(a.forecast)return ['Predict '+a.forecast.second.team+' vs '+a.forecast.first.team]
+  if(a.mode==='ranking')return ['Top 5 wickets','Top 5 sixes','Best bowling economy']
+  return []
 }

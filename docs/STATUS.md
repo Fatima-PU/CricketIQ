@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**29 December 2026 · Prediction verified on Windows and Linux · Individual demo pending**
+**29 December 2026 · Windows and Linux chat evidence recorded · Source launcher rehearsal pending on Windows**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -63,6 +63,7 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. No hosted URL. |
 | 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | IN REVIEW | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
 | 17 | Prediction integration | feature/psl-prediction | VERIFIED locally | [Windows reproduction and Docker](../reports/testing.md#windows-prediction-verification). No public hosting verified. |
+| 18 | [Conversational assistant](CHAT.md) | feature/advanced-assistant | Local pass | Windows host, Docker probe and three local model excerpts verified. Edition rules unavailable. |
 
 ## Evidence log
 
@@ -333,6 +334,18 @@ Windows main matched origin/main at b679f98 before these changes. Instructor cla
 ### Step 17 · Windows verification
 
 The team applied the prediction extension on `feature/psl-prediction` from `b679f98`. The packaged browser demo showed the Multan–Quetta estimate and the Lahore–Karachi history. The integrated checkout reproduced all 354 predictions with scikit-learn 1.8.0. All 226 Python tests, nine subtests and 25 frontend tests passed. The contract, build, API and [Docker checks](../reports/testing.md#windows-prediction-verification) passed. The initial Git screen found no tracked data beyond the placeholders. The forecast and supplementary archive stay local.
+
+### Step 18 · Assistant follow-ups and tools
+
+PR 14 merged at 556afb7. The Windows post-merge log records 226 Python tests, nine subtests, 25 client tests, a clean build and 354 forecast parity checks. The team started feature/advanced-assistant from that merge.
+
+The separate Linux review passed 261 Python tests, nine subtests and 28 frontend tests. Type checking, build, the OpenAPI check, source audit, cleaning, metrics, EDA, retrieval, forecast parity and host HTTP checks passed. Chromium exercised all seven views and checked chat at five widths. Five live local selections matched their sources. See [results](../reports/assistant.md) and the [rehearsal](CHAT.md). The subsequent Windows checks are recorded below. No hosted result is claimed.
+
+### Step 18.4 · Windows evidence and source launcher
+
+The Windows host passed 261 Python tests, nine subtests and 28 frontend tests. The Docker probe checked rankings, comparisons, forecast parity and citations. In the separate Windows preview, Ollama 0.40.26 with qwen2.5:0.5b returned three verified local excerpts. The assistant displayed 6.14 for Rashid Khan from W02 row 18. See the [standalone comparison](../reports/assistant.md#windows-demonstration).
+
+The [source launcher](CHAT.md#launch-from-the-installed-project) passed a Linux check of the three formulas, source references and economy value. Chromium verified the three local model labels. Repeat the launcher check in the Windows checkout before submission.
 
 ## Handover
 

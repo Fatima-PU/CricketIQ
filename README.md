@@ -10,6 +10,10 @@ How quickly did Multan Sultans score at Rawalpindi? The answer depends on which 
 
 [Quick demo and rehearsal](docs/DEMO.md) · [Prediction setup](#prediction-setup)
 
+**Windows classroom demo with local Qwen.** From the prepared project root, run `.\.venv\Scripts\python.exe -B -m scripts.classroom --ollama`. This launches the current frontend and API together at http://127.0.0.1:8765/. See [setup and verification](docs/CHAT.md#launch-from-the-installed-project).
+
+**[Ask CricketIQ](docs/CHAT.md).** Type a question, follow up about the last player or team pair, compare results and see a separate forecast. [See the comparison](docs/screenshots/chat.png).
+
 **Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. Official edition rules are missing. Optional Ollama extraction was tested separately on Linux.
 
 ![The 2023 Multan Sultans high totals at Rawalpindi show 711 runs from 355 legal balls and a run rate of 12.02](docs/screenshots/overview.png)
@@ -182,6 +186,7 @@ With Docker Desktop running a Linux engine and the processed v1 folder ready, ru
 | Fresh Linux reproduction | Same test counts. The API, browser, data checks and ten EDA figures were verified separately from Windows Docker. |
 | [Retrieval review](docs/RAG.md) | 18/18 expected passages ranked first and 18/18 appeared in the top three. All 9 limit cases passed. Development prompts were used for tuning. |
 | [Prediction](docs/FEATURES.md) | 354 decisions. On 76 later matches, forest accuracy was 50.0% and majority accuracy was 57.9%. [Model card](docs/MODEL_CARD.md). |
+| [Chat extension](reports/assistant.md) on Linux | 261 Python tests, 9 subtests and 28 client tests passed. Five screen widths and five local Qwen selections checked. The Windows host passed the same test counts. Docker passed API probes. The Windows preview showed three local model extracts. |
 | New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed.
 | [Windows prediction checks](reports/testing.md#windows-prediction-verification) | 354 training and export comparisons, 226 Python tests, 9 subtests and 25 client tests passed. The local Docker API passed prediction reversal, holdout size, health, statistics and citation checks. | |
 | [Release](docs/DEPLOYMENT.md) | Local demo verified. Hosted origin handling, artifact delivery and public URL verification remain open. |

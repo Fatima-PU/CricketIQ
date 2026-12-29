@@ -1,5 +1,7 @@
 # CricketIQ | Classroom walkthrough
 
+For the newer assistant, start with the [chat preview and exercises](CHAT.md) on port 8766. The instructions below reproduce the earlier prediction demo.
+
 ## Quick start on the prepared laptop
 
 Save the classroom ZIP in Downloads and leave it compressed. Open PowerShell at the existing project root. The laptop must have the previously tested Python environment, including the retrieval packages, and its verified `data/processed/v1` folder. The launcher starts a separate temporary copy. It uses the included forecast, builds a fresh local FAISS index and serves only the compiled frontend and API on loopback. It needs neither Docker nor an external model. After the demo press Ctrl+C. Never upload the ZIP as public source.

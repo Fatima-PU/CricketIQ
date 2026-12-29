@@ -29,3 +29,29 @@ test('a service failure gives a retryable error',async t=>{
   t.mock.method(globalThis,'fetch',async()=>new Response('',{status:503}))
   await assert.rejects(ask({question:'strike rate'},new AbortController().signal),/try again/)
 })
+
+import {resolveTurn, suggestions} from '../src/ask.ts'
+
+const player={stats:{source:"B02",identity:{label:"Babar Azam (IU/KK/PZ)"},summary:{metric_id:"bat_runs"}}}
+test('single-player context is explicit and does not overwrite an independent question',()=>{
+  assert.equal(resolveTurn('What about his strike rate?',player),'Babar Azam strike rate?')
+  assert.equal(resolveTurn('Uski average kya hai?',player),'Babar Azam average kya hai?')
+  assert.equal(resolveTurn('Compare him with Fakhar Zaman',player),'Compare Babar Azam with Fakhar Zaman')
+  assert.equal(resolveTurn('Aur Fakhar?',player),'Fakhar runs')
+  assert.equal(resolveTurn('Top 5 wickets',player),'Top 5 wickets')
+  assert.equal(resolveTurn('his runs?'),'his runs?')
+  assert.equal(resolveTurn('his runs?',{mode:'notice'}),'his runs?')
+  assert.ok(suggestions(player).some(s=>s.includes('Fakhar Zaman')))
+})
+test('a pair can switch tools without sending a transcript',()=>{
+  const teams=['Lahore Qalandars','Karachi Kings']
+  assert.equal(resolveTurn('Who will win?',{teams}),'Predict Lahore Qalandars vs Karachi Kings')
+  assert.equal(resolveTurn('swap',{teams}),'Compare Karachi Kings vs Lahore Qalandars')
+  assert.equal(teams[0],'Lahore Qalandars')
+})
+test('incomplete comparison or forecast responses cannot be rendered',async t=>{
+  let mode='comparison'
+  t.mock.method(globalThis,'fetch',async()=>Response.json({mode,message:'Test',citations:[],choices:[],stats:null}))
+  for(mode of ['comparison','ranking','prediction'])
+    await assert.rejects(ask({question:'Test'}, new AbortController().signal),/Incomplete/)
+})

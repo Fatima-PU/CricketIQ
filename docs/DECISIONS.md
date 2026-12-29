@@ -199,3 +199,11 @@ Full coverage, labels, hosting limits and model costs remain open. Record future
 ## 29 December 2026 · Separate pre-toss study
 
 The instructor forwarded a TA clarification permitting other sports data. This supersedes the assigned-only restriction for R4 and R5. We retained the original archive for analytics, EDA and the assistant. We use a separate Cricsheet snapshot for modeling and explain its selection and limitations in the [model card](MODEL_CARD.md). The forest stays an educational comparison after trailing the baseline. We have not tuned against the test results or published a service.
+
+## 29 December 2026 · Follow-up questions and local model selection
+
+The browser expands supported follow-ups from one prior answer and shows the resolved wording. New chat clears that context. Keep the API stateless. Use fixed, typed application endpoints for numbers. Keep Kaggle statistics and Cricsheet forecasts separately identified. The optional local model selects a sentence range in the retrieved note. Validate bounds and display only verbatim evidence. Retain full retrieval on failure. This limits wording flexibility while keeping the evidence auditable.
+
+## 29 December 2026 · Local demonstration
+
+Use an explicit --ollama switch for a one-process classroom demo. Build current source in a temporary directory and restrict the app to loopback. A strict check requires the expected cited formulas and a separately validated numeric result. The normal app still permits retrieval fallback. Model settings remain local to the launched process.

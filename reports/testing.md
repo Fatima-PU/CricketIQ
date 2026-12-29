@@ -148,3 +148,7 @@ $py = '.\.venv\Scripts\python.exe'
 & $py -B -m scripts.check_container --docker
 & $py -B -m scripts.check_api
 ```
+
+## Windows chat extension
+
+The team’s Windows logs showed 261 Python tests and nine subtests passing with a Starlette deprecation warning. All 28 frontend tests passed. The API contract, build and local release screen passed before the source launcher update. Docker tested the team reversal, holdout size, chat forecast, wicket ranking, player comparison, overview and citation. The local Ollama check ran separately on the host through the ZIP. See [examples](assistant.md#windows-demonstration). The later source launcher was checked on Linux and still needs a Windows rehearsal.

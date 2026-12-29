@@ -37,13 +37,20 @@ def smoke(port):
     cite = request("/api/v1/assistant", {"question": "What is batting strike rate?"})
     require(cite["citations"] and cite["citations"][0]["path"] == "docs/METRICS.md"
             and cite["citations"][0]["section"] == "Definitions", "Missing local citation")
+    pair = request("/api/v1/assistant", {"question":"Compare Babar Azam and Fakhar Zaman"})
+    require(["Runs","3,504","2,525"] in pair["table"]["rows"], "Player comparison mismatch")
+    top = request("/api/v1/assistant", {"question":"Top 5 wicket takers"})
+    require(len(top["table"]["rows"]) == 5 and "W02" in top["table"]["source"], "Ranking mismatch")
+    print("PASS: assistant comparison and wicket ranking")
     if (ROOT / "data/processed/forecast/forest.json").exists():
         a, b = "Multan Sultans", "Quetta Gladiators"
         f = request("/api/v1/predict", {"first":a,"second":b})
         r = request("/api/v1/predict", {"first":b,"second":a})
         require(f["first"] == r["second"] and f["second"] == r["first"]
                 and f["evaluation"]["forest"]["n"] == 76, "Prediction mismatch")
-        print("PASS: prediction reversal and holdout size")
+        card = request("/api/v1/assistant", {"question":"Predict Multan vs Quetta"})
+        require(card["forecast"] == f, "Assistant prediction mismatch")
+        print("PASS: prediction reversal, holdout size and chat forecast")
     print("PASS: health v1 | T01 711 runs, 355 balls, 12.02 RPO | assistant and citation")
 
 

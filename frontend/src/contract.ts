@@ -102,10 +102,21 @@ export type PredictResponse = Forecast
 export type Answer = {
   choices: Array<Choice>
   citations: Array<Citation>
+  forecast?: Forecast | null
   message: string
-  mode: "retrieval_only" | "local_extract" | "statistics" | "notice"
-  route: "document" | "statistic" | "mixed" | "clarification" | "unsupported"
+  mode: "retrieval_only" | "local_extract" | "statistics" | "notice" | "prediction" | "comparison" | "ranking"
+  route: "document" | "statistic" | "mixed" | "clarification" | "unsupported" | "prediction" | "comparison" | "ranking"
   stats: Stats | null
+  table?: ChatTable | null
+  teams?: Array<string>
+}
+
+export type ChatTable = {
+  headers: Array<string>
+  note: string
+  rows: Array<Array<string>>
+  source: string
+  title: string
 }
 
 export type Choice = {
