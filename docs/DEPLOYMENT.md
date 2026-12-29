@@ -1,10 +1,12 @@
 # CricketIQ release review
 
+**30 December 2026.** Use the [combined service instructions](PUBLIC.md) for public deployment. A live link is pending. The earlier review below concerns separate hosts and the API-only image.
+
 **28 December 2026 · R7–R9 · Local demonstration ready. Public deployment blocked.**
 
 The React build can be served as static files. The browser still needs FastAPI, the assigned v1 tables and the local search index. No service, live URL, billing setup or hosted test is recorded. [PR 11](https://github.com/Fatima-PU/CricketIQ/pull/11) merged Docker support into GitHub. It did not deploy an application.
 
-## What would fail today
+## Earlier two-host limitations
 
 1. The [API origin validator](../backend/main.py) accepts loopback origins only. An exact hosted HTTPS origin raised a configuration error in a local test. Leaving loopback defaults would instead block cross-origin browser access. The [client](../frontend/src/api.ts) and [assistant](../frontend/src/ask.ts) also default to the viewer's own computer.
 2. Git excludes the processed tables. The [image](../Dockerfile) expects a read-only v1 folder at runtime. With that snapshot absent, both health and filters returned HTTP 503 locally. A Git build alone cannot bootstrap those records.
@@ -100,7 +102,7 @@ $env:LLM_MODEL = ''
 
 Open the [local dashboard](http://127.0.0.1:5173/). Confirm health v1. Choose Highest totals, 2023, Multan Sultans, all opponents, Rawalpindi. Expect 711 runs on 355 legal balls and 12.02 runs per over. Ask the assistant for the same T01 rate, then ask for batting strike rate and expand the Definitions citation. In 2018 expect no listed innings for those filters. Rehearse without internet before the presentation. Ctrl+C stops each foreground process.
 
-## Owner checklist for a later release
+## Earlier two-host checklist
 
 1. Check visibility in the chosen GitHub account. Use public visibility only when appropriate, or document instructor-approved access. Review PR changes, findings and attribution. Keep one repository and review the exact revision.
 2. Confirm account quotas, region, build resources and all charges. Keep automatic deploys off until approval. Do not proceed if the account would incur unapproved costs.

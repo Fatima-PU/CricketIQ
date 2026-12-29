@@ -87,3 +87,16 @@ test('cancelled results and errors cannot replace a later success', async () => 
   await new Promise(resolve=>setImmediate(resolve))
   assert.deepEqual(seen,['new'])
 })
+
+test('hosted client keeps data and chat on the page origin', () => {
+  const previous = globalThis.window
+  try {
+    globalThis.window = {location:{origin:'https://cricket.example'}}
+    for (const path of ['/api/v1/overview','/api/v1/assistant','/api/v1/predict']) {
+      assert.equal(address('same-origin', path, {}).href, 'https://cricket.example' + path)
+    }
+  } finally {
+    if (previous === undefined) delete globalThis.window
+    else globalThis.window = previous
+  }
+})

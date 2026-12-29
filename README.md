@@ -14,13 +14,13 @@ How quickly did Multan Sultans score at Rawalpindi? The answer depends on which 
 
 **[Ask CricketIQ](docs/CHAT.md).** Type a question, follow up about the last player or team pair, compare results and see a separate forecast. [See the comparison](docs/screenshots/chat.png).
 
-**Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. The [PSL archive](docs/PSL.md) covers finals and tournament awards for PSL 1–11 and selected playing conditions for PSL 8, 9 and 11. [View the recap](docs/screenshots/editions.png). Optional Ollama extraction was tested separately on Linux.
+**Public deployment pending.** See the [single-service setup](docs/PUBLIC.md). The combined Docker build uses same-origin requests. The local classroom demo is verified. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. The [PSL archive](docs/PSL.md) covers finals and tournament awards for PSL 1–11 and selected playing conditions for PSL 8, 9 and 11. [View the recap](docs/screenshots/editions.png). Optional Ollama extraction was tested separately on Linux.
 
 ![The 2023 Multan Sultans high totals at Rawalpindi show 711 runs from 355 legal balls and a run rate of 12.02](docs/screenshots/overview.png)
 
 ## Dataset and interpretation
 
-The original analytics and assistant use Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets), which credits ESPNcricinfo. The [source record](docs/DATA_SOURCE.md) records [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [manifest](docs/dataset_manifest.json) identifies the assigned ZIP. CricketIQ normalizes labels and cricket notation, derives metrics and creates charts. Keep the original ZIP, CSVs, processed tables and search index local.
+The original analytics and assistant use Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets), which credits ESPNcricinfo. The [source record](docs/DATA_SOURCE.md) records [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [manifest](docs/dataset_manifest.json) identifies the assigned ZIP. CricketIQ normalizes labels and cricket notation, derives metrics and creates charts. Keep the original ZIP, CSVs, processed tables and search index out of Git.
 
 - The [audit](reports/data_audit.md) covers 12 CSVs and 1,378 records of different kinds. The [cleaning pipeline](reports/cleaning.md) retained all rows and stored 866 dash cells as nulls.
 - T01 and T02 contain 300 selected team innings and omit scores from 165 through 189. Their 219 candidate fixtures have no official match IDs. Calendar years describe the dates present.
@@ -190,6 +190,6 @@ With Docker Desktop running a Linux engine and the processed v1 folder ready, ru
 | [Chat extension](reports/assistant.md) on Linux | 261 Python tests, 9 subtests and 28 client tests passed. Five screen widths and five local Qwen selections checked. The Windows host passed the same test counts. Docker passed API probes. The Windows preview showed three local model extracts. |
 | New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed.
 | [Windows prediction checks](reports/testing.md#windows-prediction-verification) | 354 training and export comparisons, 226 Python tests, 9 subtests and 25 client tests passed. The local Docker API passed prediction reversal, holdout size, health, statistics and citation checks. | |
-| [Release](docs/DEPLOYMENT.md) | Local demo verified. Hosted origin handling, artifact delivery and public URL verification remain open. |
+| [Release](docs/DEPLOYMENT.md) | Local demo verified. The combined service passed a local rehearsal. A public URL and hosted checks remain pending. |
 
 See the [integration report](reports/testing.md), [assistant evaluation](reports/assistant.md), [decisions](docs/DECISIONS.md) and [viva exercises](docs/VIVA.md). Historical test counts in earlier reports refer to their respective development stages.

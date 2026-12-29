@@ -17,3 +17,16 @@
 !reports/relationships.md
 !reports/eda.md
 !backend/forecast_manifest.json
+
+# Additional files for the combined web service. Never include runtime inputs.
+!Dockerfile.web
+!scripts/hosted.py
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/index.html
+!frontend/public/mark.svg
+!frontend/src/*.ts
+!frontend/src/*.tsx
+!frontend/src/*.css
+cricketiq.txt
