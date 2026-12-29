@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeftRight, ChartNoAxesColumn, CircleAlert, History, Swords, Trophy } from 'lucide-react'
+import { ArrowLeftRight, ChartNoAxesColumn, Info, History, Swords, Trophy } from 'lucide-react'
 import { Load, Pick } from './Controls.tsx'
 import { matchup, shares } from './forecast.ts'
 import type { Forecast } from './contract.ts'
@@ -32,24 +32,21 @@ function Result({data:d}:{data:Forecast}) {
       <p>Accuracy on {forest.n} held-out matches in 2025–2026</p>
       {([['Random Forest',forest],['Majority baseline',baseline]] as const).map(([name,s])=>
         <div className="fctally" key={name}><b>{name}</b><span>{s.tp+s.tn} / {s.n}</span><strong>{percent(s.accuracy)}</strong></div>)}
-      <div className="fcwarn"><CircleAlert size={17}/><div>The forest trailed the baseline. These estimates are uncalibrated and may be unreliable.</div></div>
+      <div className="fcwarn"><Info size={17}/><div>Predictions are estimates based on historical match data. Actual results may vary.</div></div>
     </section>
     <section className="box fcwhy">
       <h2><History/>Why this prediction?</h2>
-      <p>Prior results through {date(d.cutoff)}. The model compares the two teams before the toss.</p>
+      <p>Results through {date(d.cutoff)}</p>
       <table><thead><tr><th>Match history</th><th>{a.team}</th><th>{b.team}</th></tr></thead>
         <tbody>{rows.map(([label,x,y])=><tr key={label}><th scope="row">{label}</th><td>{x}</td><td>{y}</td></tr>)}</tbody>
       </table>
-      <p>Win fractions start with one win and one loss. A pair with no history starts even. Counts start at zero.</p>
     </section>
     <section className="box fcimp">
       <h2><ChartNoAxesColumn/>Global feature importance</h2>
-      <p>Average reduction in impurity across the forest. These weights describe the whole model.</p>
       {d.importance.map(i=><div className="fcfactor" key={i.label}><span>{i.label}</span>
         <div><i style={{width:percent(i.value/d.importance[0].value)}}/></div><b>{percent(i.value)}</b></div>)}
-      <p>Trained on {d.training_games} results through {date(d.trained_through)}. No lineup, toss or current score is used.</p>
+      <p>{d.training_games} training matches through {date(d.trained_through)}</p>
     </section>
-    <div className="fcfoot">Hypothetical matchup as of {date(d.as_of)} · Fixed snapshot {d.version} · No live fixture feed</div>
   </div>
 }
 

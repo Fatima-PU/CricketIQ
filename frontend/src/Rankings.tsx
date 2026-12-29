@@ -30,8 +30,7 @@ export default function Rankings({open}:{open:(p:DetailParams)=>void}) {
       const unit=r.minimum_unit==='outs'?'dismissals':r.minimum_unit.replaceAll('_',' ')
       const count=unit==='record'
       return <section className="box sheet">
-        <div className="headline"><div><h2><Trophy/>{group} · {metrics[metric][0]}</h2>
-          <p>{metrics[metric][1]} Search keeps the full list ranks.</p></div>
+        <div className="headline"><h2><Trophy/>{group} · {metrics[metric][0]}</h2>
           <span className="pill">{source} · Minimum {r.minimum} {unit}</span></div>
         <p className="band">{r.eligible} of {r.rows} spans qualify · {r.below_minimum} below minimum · {r.unavailable} unavailable</p>
         {r.items.length>0&&<div className="rankline caption"><span>Rank</span><span>Player &amp; span</span>

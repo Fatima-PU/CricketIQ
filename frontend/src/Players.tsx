@@ -28,7 +28,7 @@ function Performances({e}:{e:Examples}) {
     <h3>Selected performances · {e.source}</h3>
     {e.reason==='identity_review'?<p>Ambiguous label. Separate performances withheld.</p>:
       !e.points.length?<p>No matching performances in this list.</p>:<>
-        <p>Exact display name only. These {e.points.length} entries do not establish identity or cover a career.</p>
+        <p>{e.points.length} selected entries · Name match only</p>
         <div className="points">{e.points.map(x=><div key={x.source_row}>
           <b>{number(x.value)} {e.unit}</b><small>{x.day} · {x.venue}</small>
         </div>)}</div>
@@ -44,12 +44,12 @@ function Distribution({profile}:{profile:Profile}) {
   const max=Math.max(1,...d.bins.map(b=>b.frequency))
   return <section className="distribution">
     <h3><ChartColumn size={17}/>Distribution of {d.unit}</h3>
-    <p>{d.usable} of {d.total} spans in {profile.source} · Counts by range</p>
+    <p>{d.usable} of {d.total} spans in {profile.source}</p>
     {d.bins.map(b=><div key={b.low} className={'bin '+(b.selected?'chosen':'')}>
       <span>{number(b.low)}–{number(b.high)}{b.selected&&<span className="sr"> Selected span</span>}</span>
       <div><i style={{width:(100*b.frequency/max)+'%'}}/></div><b>{b.frequency}</b>
     </div>)}
-    <p>{d.bins.some(x=>x.selected)?'The highlighted range contains this span.':'No usable total for this span.'}</p>
+    {!d.bins.some(x=>x.selected)&&<p>No usable total for this span.</p>}
   </section>
 }
 
@@ -88,7 +88,6 @@ export default function Players({initial}:{initial?:DetailParams}) {
     <div className="directory">
       <section className="box sheet" ref={directory}>
         <h2><Users/>{comparing?'Choose a second player':'Player directory'}</h2>
-        <p>{source} · {comparing?'First player locked. Search the same list.':'Select a row to view its profile.'}</p>
         <Load query={q} request={client.players} delay={search?220:0}>{r=><>
           {r.items.map(i=><button className="entry" key={i.source_row}
             aria-pressed={i.source_row===left||i.source_row===right}
@@ -112,8 +111,6 @@ export default function Players({initial}:{initial?:DetailParams}) {
                 <Distribution profile={p}/>}</div>
             {!comparing&&p.examples&&<Performances e={p.examples}/>}
           </>}</Load>}
-        <p className="band">Each row covers its reported span. Dates and sample sizes can differ. Search only filters the directory. Team suffixes do not split a span. A dash means unavailable.</p>
-        <div className="unavailable"><button disabled>Batter vs bowler</button>No delivery records for direct encounters.</div>
       </section>
     </div>
   </div>

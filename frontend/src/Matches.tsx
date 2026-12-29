@@ -21,7 +21,7 @@ function Match({row}:{row:Fixture}) {
       <h3>{r.team} · {r.team_runs}/{number(r.wickets_lost)}</h3>
       <p>{r.legal_balls} legal balls · Batting side {r.result}</p>
     </section>)}</div>
-    <p>{!row.both_listed && 'The other innings is missing from these lists. '}A dash means wickets were unreported. The date, venue and team pair form a provisional key.</p>
+    {row.innings.some(r=>r.wickets_lost===null) && <p>Wickets unreported for scores marked with a dash.</p>}
   </details>
 }
 
@@ -40,7 +40,7 @@ export default function Matches({options:o,initial}:{options:Options,initial:Mat
       <Reset on={()=>set(defaults)}/>
     </section>
     <div className="box sheet">
-      <div className="headline"><div><h2>Selected fixtures</h2><p>Open a row for the recorded innings and result. Years follow match dates.</p></div>
+      <div className="headline"><div><h2>Selected fixtures</h2></div>
         <Pick title="Sort matches" options={{newest:'Newest first',oldest:'Oldest first'}} value={q.sort} on={x=>patch({sort:x==='oldest'?'oldest':'newest'})}/>
       </div>
       <Load query={q} request={client.matches} delay={q.search?220:0}>{m=><>
