@@ -1,6 +1,6 @@
 # CricketIQ integration review
 
-**Step 14 · Supported integration and Docker checks passed.** The browser review used a fresh Linux directory and local API. Windows Docker Desktop ran the packaged API with the assigned v1 snapshot. Prediction remains blocked and live model generation remains unverified.
+**Step 14 · Supported integration and Docker checks passed.** The browser review used a fresh Linux directory and local API. Windows Docker Desktop ran the packaged API with the assigned v1 snapshot. This historical run precedes the prediction extension and live extraction trial. See [current checks](coverage.md#29-december-extension).
 
 ## One selection through four layers
 
@@ -20,7 +20,7 @@ The [regressions](../tests/test_integration.py) compare the shared Python query,
 | --- | --- | --- |
 | R1–R2 · Data and EDA | Checked in part | The 12 assigned files matched. Cleaning reproduced 1,378 rows and 866 missing markers. The suite exercised analysis code. This review did not regenerate the ten EDA figures. |
 | R3 · Browser analytics | Pass for tested cases | Real API with production React build. Multan and Quetta showed 262 and 253, team swap and match navigation worked. Search covered 2023-03-11 and no match. Rankings led to Babar Azam and Fakhar Zaman comparison at 3,504 and 2,525 runs. |
-| R4–R5 · Prediction and order | Blocked | No independent match register or valid pre-toss histories. No model, prediction route, probability or order test. See [data gap](../docs/FEATURES.md). |
+| R4–R5 · Prediction and order | Blocked at Step 14 | No independent match register or valid pre-toss histories. No model, prediction route, probability or order test. See [data gap](../docs/FEATURES.md). |
 | R6 · Assistant | Partial | The browser expanded docs/METRICS.md, Definitions beside Rashid Khan's 6.14. W02 row 48 returned 22 wickets. Row 17 returned 45 in the API test. The assistant declined a PSL 8 rules question. No live model or official edition verification. |
 | R7 · Integration | Pass locally | Nine new tests cover values, missing records, invalid team and player IDs, mismatched choice, repeated checks across sources and unsupported season. The full run passed 213 tests and nine subtests with one Starlette deprecation warning. |
 | R7 · Docker | Pass on Windows | Docker Desktop built and started the API. Container health and real HTTP checks passed for v1, the overview, numeric assistant response and citation. |
@@ -122,4 +122,29 @@ The preparation helper is local. The [README](../README.md#test-the-api-with-doc
 | Overview | The T01 selection for Multan Sultans in Rawalpindi in 2023 returned three innings, 711 runs from 355 legal balls and 12.02 runs per over after rounding. |
 | Assistant | The statistics response matched the overview measure and filters. The batting strike rate answer cited the Definitions section of docs/METRICS.md. |
 
-The checker published a temporary loopback port and mounted only the processed v1 folder read-only. It stopped its temporary container after the HTTP checks. The image ID identifies this local build. There was no deployment. Browser results above come from the separate Linux run against a host API. Windows browser automation against this container was not run. Prediction and live generation remain outside the verified coverage.
+The checker published a temporary loopback port and mounted only the processed v1 folder read-only. It stopped its temporary container after the HTTP checks. The image ID identifies this local build. There was no deployment. Browser results above come from the separate Linux run against a host API. Windows browser automation against this container was not run. This earlier run excluded prediction and live generation.
+
+## Windows prediction verification
+
+On 29 December 2026 the team tested `feature/psl-prediction` from `b679f98` using Python 3.14.11 on Windows. The first run skipped the offline fit. After installation from `requirements-ml.txt`, scikit-learn 1.8.0 reproduced the saved model, manifest and evaluation. All 354 exported predictions agreed with the fitted pipeline. These comparisons check the implementation. The 76 held-out results measure accuracy, with 38 correct for the forest and 44 for the majority classifier.
+
+| Check | Observed result |
+| --- | --- |
+| Host | 226 Python tests and 9 subtests passed, no skips. One Starlette deprecation warning. |
+| Frontend | TypeScript, 25 client tests and production build passed. Two lucide-react directive warnings. |
+| Services | The OpenAPI contract, 18 retrieval prompts, 9 boundary cases and local API checks passed. The expected 404 and 422 responses covered invalid selections. |
+| Browser | The packaged demo showed Multan at 68.8% against Quetta and 24 prior meetings between Lahore and Karachi. The Windows screenshots were separate from the container test. |
+| Container | The Linux engine built image `sha256:ee42ba48302dee2669271ba7aa139754214835e610a92014c3d6a8ec7d5ccb1e`. Health, prediction reversal and the 76-game holdout size passed. |
+| HTTP evidence | The overview and assistant agreed on 711 runs, 355 legal balls and 12.02 runs per over. The strike rate answer cited the Definitions section. |
+
+Docker Desktop status reported stopped while the Linux engine responded and completed the checks. The [probe](../scripts/check_container.py) mounted both v1 and forecast folders read-only. No public deployment was tested. See the [setup](../README.md#prediction-setup) and [model card](../docs/MODEL_CARD.md).
+
+To repeat on the prepared checkout, run these commands in PowerShell. The training check preserves the reviewed files.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -B -m scripts.train_forecast
+& $py -B -m pytest -q -rs -p no:cacheprovider
+& $py -B -m scripts.check_container --docker
+& $py -B -m scripts.check_api
+```

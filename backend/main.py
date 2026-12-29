@@ -14,6 +14,8 @@ from backend.api_data import Snapshot, checked_filters, load_snapshot, overview
 from backend.api_models import Error, FilterOptions, Health, Overview, OverviewQuery
 from backend.api_routes import current, router
 from backend.assistant import router as assistant_router
+from backend.prediction import router as prediction_router
+from backend.forest import load as load_forecast
 from scripts.setup_dataset import ROOT
 
 DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
@@ -48,11 +50,16 @@ def create_app(*, loader=load_snapshot, data_dir: Path | None = None) -> FastAPI
             # Do not expose paths, manifest contents or exceptions in HTTP responses.
             api.state.snapshot = None
         try:
+            api.state.forecast = load_forecast(folder.parent / "forecast" / "forest.json")
+        except (OSError, KeyError, ValueError, TypeError):
+            api.state.forecast = None
+        try:
             yield
         finally:
+            api.state.forecast = None
             api.state.snapshot = None
 
-    api = FastAPI(title="CricketIQ Analytics", version="1.3.0", lifespan=lifespan,
+    api = FastAPI(title="CricketIQ Analytics", version="1.4.0", lifespan=lifespan,
                   description="Read-only statistics from selected PSL records. Years are calendar years.")
     api.add_middleware(CORSMiddleware, allow_origins=local_origins(), allow_methods=["GET", "POST"],
                        allow_credentials=False)
@@ -95,6 +102,7 @@ def create_app(*, loader=load_snapshot, data_dir: Path | None = None) -> FastAPI
 
     api.include_router(router)
     api.include_router(assistant_router)
+    api.include_router(prediction_router)
     return api
 
 

@@ -195,3 +195,7 @@ These proposals remain subject to evidence from later steps.
 | Assistant | Start with simple routing between retrieval and analytics. Consider LangGraph for more complex branching. | Tests show that routing or evidence checks require additional orchestration. |
 
 Full coverage, labels, hosting limits and model costs remain open. Record future decisions with the date, evidence, alternatives, consequences and affected tests. Retain superseded decisions in the history.
+
+## 29 December 2026 · Separate pre-toss study
+
+The instructor forwarded a TA clarification permitting other sports data. This supersedes the assigned-only restriction for R4 and R5. We retained the original archive for analytics, EDA and the assistant. We use a separate Cricsheet snapshot for modeling and explain its selection and limitations in the [model card](MODEL_CARD.md). The forest stays an educational comparison after trailing the baseline. We have not tuned against the test results or published a service.

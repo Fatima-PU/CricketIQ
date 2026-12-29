@@ -50,13 +50,14 @@ def render():
             mark = "" if p.get("required") else "?"
             lines.append(f'  {p["name"]}{mark}: {typescript(p["schema"])}')
         lines.extend(["}", f"export type {name.title()}Response = {typescript(result)}", ""])
-    path = "/api/v1/assistant"
-    post = api["paths"][path]["post"]
-    request = typescript(post["requestBody"]["content"]["application/json"]["schema"])
-    response = typescript(post["responses"]["200"]["content"]["application/json"]["schema"])
-    needed.update([request, response])
-    lines.extend([f'export const assistantPath = "{path}"', f'export type AssistantBody = {request}',
-                  f'export type AssistantResponse = {response}', ""])
+    for endpoint in ("assistant", "predict"):
+        path = f"/api/v1/{endpoint}"
+        post = api["paths"][path]["post"]
+        request = typescript(post["requestBody"]["content"]["application/json"]["schema"])
+        response = typescript(post["responses"]["200"]["content"]["application/json"]["schema"])
+        needed.update([request, response])
+        lines.extend([f'export const {endpoint}Path = "{path}"', f'export type {endpoint.title()}Body = {request}',
+                      f'export type {endpoint.title()}Response = {response}', ""])
     done = set()
     while needed - done:
         name = min(needed - done)
@@ -84,4 +85,4 @@ if __name__ == "__main__":
         OUTPUT.write_text(body, encoding="utf-8", newline="\n")
     if not OUTPUT.is_file() or OUTPUT.read_text(encoding="utf-8-sig") != body:
         parser.exit(1, "Contract changed. Review the API and regenerate with --write.\n")
-    print("PASS: TypeScript matches FastAPI OpenAPI for ten analytics routes and the assistant.")
+    print("PASS: TypeScript matches FastAPI OpenAPI for ten analytics routes, assistant and prediction.")

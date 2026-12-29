@@ -1,8 +1,8 @@
 # Can we predict a PSL winner before the toss?
 
-**Step 09 is blocked.** The assigned archive cannot establish one verified row per decided match. A fixture enters these lists because of its final scores. Before the toss, we cannot know which fixtures will qualify. Removing the scores from model inputs would leave this selection bias in place.
+**Kaggle-only audit.** The assigned archive cannot establish one verified row per decided match. A fixture enters these lists because of its final scores. Before the toss, we cannot know which fixtures will qualify. Removing the scores from model inputs would leave this selection bias in place.
 
-This blocks [R4 and R5](REQUIREMENTS.md). The dashboard can still describe selected records. No feature function, training table, split or model was built. Tests for leakage, cold starts, input order, same-day games and split integrity remain unrun.
+For [R4 and R5](REQUIREMENTS.md) the separate Cricsheet register below supplies match decisions. All other screens still use the original archive.
 
 ## What the audit established
 
@@ -15,32 +15,31 @@ This blocks [R4 and R5](REQUIREMENTS.md). The dashboard can still describe selec
 
 The [relationships report](../reports/relationships.md) shows 279 wins including tie-breaks in T03 and 278 final cumulative wins in L01. Quetta has 44 and 43 respectively. Neither aggregate identifies the winner of a particular tied game. Never reconstruct fixtures or assign winners from totals or timeline steps.
 
-The [feasibility report](../reports/feasibility.md) counts 167 provisional labels before 2023-01-01 and 48 from that date onward. This describes availability only. No training, validation or final test boundary has been set.
+The [feasibility report](../reports/feasibility.md) counts 167 provisional labels before 2023-01-01 and 48 from that date onward. This describes availability only. We excluded these candidates from training.
 
 ## Manual check
 
 Inspect T02 source rows 37 and 39 at Sharjah on 2018-03-02. Islamabad United scored 121/9 and Lahore Qalandars scored 121. Both rows say `tied`. They form one provisional key. Neither identifies a tie-break winner.
 
-## Minimum evidence to reopen Step 09
+## Approved supplement and feature availability
 
-Ask the instructor to approve a fixture register covering a defined period independently of scores. Retain the assigned data separately. Record the new source, version, coverage and reconciliation to the schedule, including rescheduled, abandoned and no-result matches.
+The instructor relayed permission to use another sports dataset. Only Prediction uses [Cricsheet PSL JSON](https://cricsheet.org/downloads/psl_json.zip), under [ODC-By 1.0](https://cricsheet.org/licensing/). The [model card](MODEL_CARD.md) lists source hash, decisions, exclusions, dates and limitations. Never merge provisional Kaggle keys into the training register.
 
-| Required evidence and source | Availability | Check |
+The teams come from `info.teams`. Exact normalized full names identify eight teams. Alphabetical order defines A and B before the toss. The filename identifies the match. The first and only date in `info.dates` sets the day. The label uses `info.outcome.winner` or the recorded `eliminator` for ties. A wins map to 1. B wins map to 0. Keep the source season field out of model inputs. Use calendar boundaries for splitting.
+
+[Shared vector](../backend/prematch.py) reads only decisions on strictly earlier dates. Each input is A minus B. For fractions, use (wins + 1) / (games + 2). Equal-date games share a history. No team plays twice on the same date in this snapshot.
+
+| Input | Source and eligibility | Cold start |
 | --- | --- | --- |
-| Match ID, season ID, two stable team IDs and alias map from the fixture register | Participants known before the toss | Confirm distinct participants. Reconcile duplicate and rescheduled entries to one final record per match. |
-| Verified play date and prediction cutoff, plus result availability from official dated records | Date known pre-toss. History must already be available at the cutoff. | Use timestamps with a time zone where available. With dates only, batch each day and use only results confirmed on previous days. |
-| Official status, winner ID and deciding method from the result record | After play, for the target only on that match | The winner must be a participant. Require an explicit official decision for a tied score. Count and exclude unresolved, abandoned and no-result cases. |
+| Overall win rate | Earlier decisions involving this team | 0.5 |
+| Last five form | Latest five eligible decisions or fewer | 0.5 |
+| Last ten form | Latest ten eligible decisions or fewer | 0.5 |
+| Head-to-head | Earlier decisions involving both sides | 0.5 |
+| Games played | Count of eligible decisions | 0 |
+| Current winning run | Consecutive prior wins, ending at first loss | 0 |
 
-Recheck coverage, uniqueness, winner membership and chronology before any feature work. If verified, order the two stable IDs independently of result, batting order and toss. Define `y = 1` for an A win and `y = 0` for a B win. Keep missing history unknown and record the count of previous completed games. Exclude current scores, toss, margin, awards and full-period summaries.
+No same-day score, toss, innings order, margin, award, career aggregate or future result enters these features. Test boundaries were fixed before fitting. Train through 2023, validate on 2024, refit through 2024 and evaluate once on 2025–2026 with strictly earlier history updates. Reproduction runs keep that recipe fixed.
 
-A separate classroom study of selected records would require explicit scope approval. It could not establish all-match performance. Analytics and retrieval may continue independently.
+## Manual feature check
 
-## Reproduce the audit
-
-```powershell
-.\.venv\Scripts\python.exe -B -m analysis.audit_relationships --check
-.\.venv\Scripts\python.exe -B -m analysis.audit_feasibility --check
-.\.venv\Scripts\python.exe -B -m analysis.compile_audit --check
-```
-
-See the [consolidated audit](../reports/data_audit.md) for the source checks.
+The 2016 opener 959175 starts with six zero differences. Changing its winner changes its label and can change later history. Its own vector remains unchanged. Run `python -B -m pytest tests/test_prematch.py tests/test_forecast.py -q` after the [prediction setup](../README.md#prediction-setup).

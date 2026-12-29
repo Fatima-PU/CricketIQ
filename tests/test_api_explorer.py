@@ -145,7 +145,8 @@ class TestIsolatedExplorer(Checks):
         self.assertTrue({"200", "404", "422", "503"} <= op["responses"].keys())
         self.assertNotIn("requestBody", op)
         self.assertIn("post", schema["paths"]["/api/v1/assistant"])
-        self.assertEqual(len(schema["paths"]), 12)
+        self.assertIn("post", schema["paths"]["/api/v1/predict"])
+        self.assertEqual(len(schema["paths"]), 13)
 
 
 @unittest.skipUnless((OUT / "manifest.json").is_file(), "Requires local processed data")

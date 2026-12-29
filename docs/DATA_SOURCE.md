@@ -2,7 +2,7 @@
 
 ## Assigned Kaggle dataset
 
-The sole dataset for CricketIQ is [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) by Muhammad Khalid. The student confirmed the instructor's URL and supplied `dataset.zip`. Keep the raw files local and unchanged.
+The source for the original analytics and assistant is [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) by Muhammad Khalid. The student confirmed the instructor's URL and supplied `dataset.zip`. Keep the raw files local and unchanged.
 
 | Property | Verification |
 | --- | --- |
@@ -11,7 +11,7 @@ The sole dataset for CricketIQ is [Pakistan Super League Datasets](https://www.k
 | Integrity | The exact archive hash, ZIP integrity checks and all 12 expected paths and sizes passed. |
 | Local layout | `data/raw/Pakistan Super League Datasets/` with five original subject folders, 82,007 uncompressed bytes |
 | Dataset license | The [Kaggle data card](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) listed Creative Commons Attribution 4.0 International ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) on 28 December 2026. |
-| Upstream credit | Muhammad Khalid credits [ESPNcricinfo](https://www.espncricinfo.com/) as the source. CricketIQ uses only the assigned Kaggle archive. |
+| Upstream credit | Muhammad Khalid credits [ESPNcricinfo](https://www.espncricinfo.com/) as the source. Only the assigned archive feeds the descriptive analysis. |
 | Provenance limits | The archive contains only CSVs. Its checksum identifies the local snapshot. The release version and original download date remain unconfirmed. |
 | Scope | The [final dataset audit](../reports/data_audit.md) covers setup, schema, data quality, record relationships and feature feasibility. Only the assigned archive is in scope. |
 
@@ -97,3 +97,8 @@ These are research leads, not an indexed corpus. Record exact sections and check
 - [PCB · PSL 11 playing conditions update](https://www.pcb.com.pk/press-release-detail/update-on-hbl-psl-11-playing-conditions.html) — example of a season-specific change.
 - [Official PSL · qualifier report, 14 March 2024](https://psl-t20.com/sultans-qualify-for-fourth-successive-hbl-psl-final-as-zalmi-fall-flat-in-qualifier/) — example match account, not a full tournament summary.
 - Add permitted season summaries, team and player profiles and the project's reviewed data dictionary. Give each document a stable ID, publisher, source URL or repository path, edition, date, locator and usage note.
+
+
+## Supplement for prediction only
+
+On 29 December the team supplied the instructor's clarification permitting other sports data. [Cricsheet PSL match JSON](https://cricsheet.org/downloads/psl_json.zip) is the only source of prediction histories and labels. It is separate from the 12 Kaggle tables. Cricsheet provides these records under the [Open Data Commons Attribution License 1.0](https://cricsheet.org/licensing/). See the [model card](MODEL_CARD.md) for the exact digest, tie handling and limitations.

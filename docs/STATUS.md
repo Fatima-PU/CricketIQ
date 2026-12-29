@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**Step 16 · Report and evidence prepared · Individual review and viva pending**
+**29 December 2026 · Prediction verified on Windows and Linux · Individual demo pending**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -46,15 +46,15 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 08.2 | [Explorer](../README.md#explore-teams-rankings-players-and-matches) | feature/explorer | VERIFIED | API, contract, backend tests, TypeScript, client tests and build passed. |
 | 08.3 | Browser and API evidence | feature/explorer | Reviewed | Windows Overview and isolated desktop and mobile checks recorded. |
 | 08.4 | Working tree and exclusions | feature/explorer | VERIFIED | 26 expected paths before staging. Only data placeholders tracked. |
-| 09 | [Pre-match features](../steps/09-features.md) | feature/prematch-features | BLOCKED | [Fixture evidence needed](FEATURES.md). Audit reproduced. |
-| 10 | [Baseline and Random Forest](../steps/10-model.md) | feature/model | BLOCKED | No independent match register. No training or evaluation. |
-| 11 | [Prediction page](../steps/11-prediction.md) | feature/prediction | BLOCKED | No valid trained model or prediction page. |
+| 09 | Pre-toss features | feature/psl-prediction | VERIFIED locally | [Prior-only feature and leakage checks](FEATURES.md) |
+| 10 | Baseline and Random Forest | feature/psl-prediction | VERIFIED locally | [Evaluation on 76 later decisions](MODEL_CARD.md) |
+| 11 | Prediction | feature/psl-prediction | VERIFIED locally | [Local browser snapshot](screenshots/prediction.png) |
 | 12 | [Document retrieval](../steps/12-retrieval.md) | feature/retrieval | PARTIAL | [Local search](RAG.md) tested. Rules and complete edition summaries unavailable. |
-| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Live generation and official editions unavailable. |
+| 13 | [Cited assistant](../steps/13-assistant.md) | feature/assistant | PARTIAL | [Assistant evaluation](../reports/assistant.md). Ollama trial recorded separately. Official editions unavailable. |
 | 13.1–13.2 | Branch and Windows checks | feature/assistant | VERIFIED | Base `7ec12c5`. API checks, retrieval, tests, TypeScript and build passed. |
 | 13.3–13.4 | Windows browser review | feature/assistant | Reviewed | Rashid Khan economy, two Mohammad Irfan entries and missing edition coverage. |
 | 13.5 | Pre-staging review | feature/assistant | VERIFIED | 11 modified and eight new paths. No tracked data or generated index files. |
-| 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | VERIFIED for supported workflows | [Host integration, browser and Docker evidence](../reports/testing.md). Prediction order remains blocked. |
+| 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | VERIFIED for supported workflows | [Host integration, browser and Docker evidence](../reports/testing.md). Forecast reversal verified separately after PR 13. |
 | 14.1–14.2 | Host integration | feature/testing-docker | VERIFIED | Windows and Linux tests passed. The browser review used Linux. |
 | 14.3–14.4 | Docker Desktop and API container | feature/testing-docker | VERIFIED | Linux engine, build, health, overview, assistant and citation passed on Windows. |
 | 15 | [Release and deployment](../steps/15-release.md) | feature/release | PARTIAL | [Readiness review](DEPLOYMENT.md). No hosted URL verified. |
@@ -62,6 +62,7 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 15.2 | Release checks | feature/release | Reviewed locally | History screen and focused Windows tests passed during preparation. Visibility and account limits remain unverified. |
 | 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. No hosted URL. |
 | 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | IN REVIEW | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
+| 17 | Prediction integration | feature/psl-prediction | VERIFIED locally | [Windows reproduction and Docker](../reports/testing.md#windows-prediction-verification). No public hosting verified. |
 
 ## Evidence log
 
@@ -323,7 +324,15 @@ In an isolated Linux copy the v1 check, contract, type check, build, API smoke t
 
 A fresh Linux project copy used Python 3.12.16, Node 24.24.0 and npm 11.21.3. A new environment, locked frontend install, extraction of the assigned ZIP, audit, v1 build, metrics, plotting, ten-figure verification, retrieval index, API smoke check and OpenAPI comparison passed. Python and client test counts matched Windows. The production build served the [six screen captures](../reports/coverage.md#screen-evidence) with the real local API. The browser verified the opponent filter and 13.10 for Quetta as opponent. The local copy lacked the student's Git history and Docker engine. Git and container evidence use the separate Windows logs.
 
-The [evidence matrix](../reports/coverage.md) distinguishes demonstrated results from gaps. Prediction remains blocked and edition coverage is incomplete. Live generation and a public site remain unverified. The project has two members. Both must verify the report and rehearse the individual viva exercises.
+The [evidence matrix](../reports/coverage.md) distinguishes demonstrated results from gaps. At that review prediction was blocked and edition coverage incomplete. The following update supersedes the prediction and live model status. The project has two members. Both must verify the report and rehearse the individual viva exercises.
+
+### Post-PR 13 · New model and screen
+
+Windows main matched origin/main at b679f98 before these changes. Instructor clarification allowed the supplementary match data. In an isolated Linux copy, 226 Python tests and nine subtests, 25 client tests, the production build and seven screen checks passed. The [model card](MODEL_CARD.md) records the baseline advantage. A real [local Ollama trial](../reports/assistant.md) accepted two extracts in five prompts. Earlier blocked entries describe the Kaggle-only stage. No deployment or push is implied.
+
+### Step 17 · Windows verification
+
+The team applied the prediction extension on `feature/psl-prediction` from `b679f98`. The packaged browser demo showed the Multan–Quetta estimate and the Lahore–Karachi history. The integrated checkout reproduced all 354 predictions with scikit-learn 1.8.0. All 226 Python tests, nine subtests and 25 frontend tests passed. The contract, build, API and [Docker checks](../reports/testing.md#windows-prediction-verification) passed. The initial Git screen found no tracked data beyond the placeholders. The forecast and supplementary archive stay local.
 
 ## Handover
 

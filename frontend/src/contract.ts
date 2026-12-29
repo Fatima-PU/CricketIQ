@@ -95,6 +95,10 @@ export const assistantPath = "/api/v1/assistant"
 export type AssistantBody = Question
 export type AssistantResponse = Answer
 
+export const predictPath = "/api/v1/predict"
+export type PredictBody = ForecastRequest
+export type PredictResponse = Forecast
+
 export type Answer = {
   choices: Array<Choice>
   citations: Array<Citation>
@@ -144,6 +148,30 @@ export type FilterOptions = {
   years: Array<number>
 }
 
+export type Forecast = {
+  as_of: string
+  cutoff: string
+  evaluation: Evaluation
+  first: Side
+  importance: Array<Importance>
+  sample: number
+  second: Side
+  teams: Array<string>
+  trained_through: string
+  training_games: number
+  version: string
+}
+
+export type Evaluation = {
+  baseline: Scores
+  forest: Scores
+}
+
+export type ForecastRequest = {
+  first: string
+  second: string
+}
+
 export type HeadToHead = {
   candidate_fixtures: number
   data_version: string
@@ -155,6 +183,11 @@ export type HeadToHead = {
   sides: Array<Overview>
   single_innings: number
   source: string
+}
+
+export type Importance = {
+  label: string
+  value: number
 }
 
 export type Matches = {
@@ -329,6 +362,31 @@ export type Ranked = {
   unit: string
   usable_rows: number
   value: number | null
+}
+
+export type Scores = {
+  accuracy: number
+  brier: number
+  f1: number | null
+  fn: number
+  fp: number
+  n: number
+  precision: number | null
+  recall: number | null
+  tn: number
+  tp: number
+}
+
+export type Side = {
+  games: number
+  h2h: number
+  last10: number
+  last5: number
+  meetings: number
+  probability: number
+  streak: number
+  team: string
+  wins: number
 }
 
 export type Statistic = {

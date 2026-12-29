@@ -8,7 +8,9 @@ Use the [setup](../README.md#set-up-a-fresh-checkout) and [two terminals](../REA
 2. **0:45–1:45 · Calculation.** Choose Highest totals, 2023, Multan Sultans, all opponents and Rawalpindi. Trace 711 runs and 355 legal balls to 12.02. Change just the year to 2024 and then 2018. Explain 10.70 and the empty state.
 3. **1:45–2:35 · Explorer.** In Teams select Multan Sultans, Quetta Gladiators, 2023 and Rawalpindi. Open View matches and expand the single candidate. Explain why the two scores share one key. In Rankings open Babar Azam and compare with Fakhar Zaman.
 4. **2:35–3:25 · Assistant.** Ask “Explain bowling economy and show Rashid Khan’s economy”. Expand the citation. Identify the W02 statistic and the definition separately. Ask “Mohammad Irfan wickets” and explain why a choice is required.
-5. **3:25–4:00 · Limits.** Ask “PSL 8 standings on equal points”. Explain the refusal. Show the [forecast decision](FEATURES.md), one [integration test](../tests/test_integration.py) and the [local deployment constraint](DEPLOYMENT.md).
+5. **3:25–4:00 · Limits.** Ask “PSL 8 standings on equal points”. Explain the refusal. Show the [two-source decision](FEATURES.md), one [integration test](../tests/test_integration.py) and the [local deployment constraint](DEPLOYMENT.md).
+
+**Prediction extension · 60 seconds.** Open Prediction. Explain 354 decisions from Cricsheet, compare Multan and Quetta and swap the selectors. Multan keeps 68.8%. The forest identified 38 winners and the baseline 44 in the same 76 games. Do not present a calibrated probability or a scheduled fixture.
 
 ## Ten viva questions
 
@@ -18,10 +20,10 @@ Use the [setup](../README.md#set-up-a-fresh-checkout) and [two terminals](../REA
 4. **Why pool the run rate?** Each ball receives equal weight. Averaging rates gives a short innings the same weight as a full one. The [reference](METRICS.md) uses 6 × 711 / 355.
 5. **How do 300 innings produce 219 candidates?** The date, venue and unordered team pair yield 138 single scores and 81 pairs. Thus 138 + 81 = 219 keys and 138 + 162 = 300 innings. [Linkage evidence](../reports/relationships.md) cannot prove official identity.
 6. **Why is a high correlation insufficient to explain scoring ability?** The [B02 analysis](../reports/eda.md) ranks 135 eligible spans. More balls create opportunities to score, and ranking by runs selects a particular sample. A correlation of 0.983 does not isolate ability.
-7. **Why did you stop before fitting a Random Forest?** The final score determines inclusion. A 180 versus 175 fixture could disappear entirely. Removing the score column leaves selection bias. Full-season summaries would also leak future outcomes. See [R4 and R5](FEATURES.md).
+7. **Why did the forest need another dataset?** The final score determines inclusion. A 180 versus 175 fixture could disappear entirely. Removing the score column leaves selection bias. Full-season summaries would also leak future outcomes. The separate Cricsheet register gives a dated outcome for each included decision. See [R4 and R5](FEATURES.md).
 8. **How can the app tell two players with the same name apart?** Version, source and source row identify a listed entry. The assistant asks for a choice between W02 rows 17 and 48. It cannot prove real-world identity from names. [Tests](../tests/test_integration.py) give 45 and 22 wickets respectively.
 9. **Does 18/18 mean the assistant is always correct?** No. The [search review](RAG.md) reused development questions. Local FAISS ranks TF-IDF vectors, the API supplies figures and missing edition evidence triggers a refusal. Live generation remains untested.
-10. **What if the instructor provides an updated edition of the assigned archive?** Verify permission and a new manifest. Preserve v1. Repeat schema, quality, identity, coverage, cleaning, metrics, figures and feasibility checks. Review explicit season identifiers before enabling season filters. Rebuild the versioned notes and index, update expected outputs and contracts, and retest the API, UI and container. [Prediction prerequisites](FEATURES.md) still apply.
+10. **What if the instructor provides an updated edition of the assigned archive?** Verify permission and a new manifest. Preserve v1. Repeat schema, quality, identity, coverage, cleaning, metrics, figures and feasibility checks. Review explicit season identifiers before enabling season filters. Rebuild the versioned notes and index, update expected outputs and contracts, and retest the API, UI and container. Reaudit the [separate prediction source](FEATURES.md) before retraining.
 
 ## Three live-change exercises
 
@@ -63,4 +65,4 @@ self.assertAlmostEqual(aggregate("team_run_rate", [(18, 6), (6, 12)])["value"], 
 
 The pooled rate is 6 × 24 / 18 = 8. The simple mean of the two individual rates is 10.5. In the practice copy, try 10.5 as the expected value, explain the failure and restore the correct expectation. Undo your extra practice line when finished.
 
-**Required personal practice.** Explain the denominator, reproduce the filter and test changes without reading the answers, and say which evidence is missing. A trained-model feature change cannot be demonstrated because no eligible training set exists. Do not present these practice instructions as a completed viva.
+**Required personal practice.** Explain the denominator, reproduce the filter and test changes without reading the answers, and say which evidence is missing. For a model exercise, use a disposable copy to change the five-match window to three in backend/prematch.py, adjusting both numerator and denominator and renaming the feature. Compare the vectors before fitting. Never deploy changed features with old weights or use the final holdout for tuning. Do not present these practice instructions as a completed viva.

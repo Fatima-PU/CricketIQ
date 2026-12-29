@@ -37,6 +37,13 @@ def smoke(port):
     cite = request("/api/v1/assistant", {"question": "What is batting strike rate?"})
     require(cite["citations"] and cite["citations"][0]["path"] == "docs/METRICS.md"
             and cite["citations"][0]["section"] == "Definitions", "Missing local citation")
+    if (ROOT / "data/processed/forecast/forest.json").exists():
+        a, b = "Multan Sultans", "Quetta Gladiators"
+        f = request("/api/v1/predict", {"first":a,"second":b})
+        r = request("/api/v1/predict", {"first":b,"second":a})
+        require(f["first"] == r["second"] and f["second"] == r["first"]
+                and f["evaluation"]["forest"]["n"] == 76, "Prediction mismatch")
+        print("PASS: prediction reversal and holdout size")
     print("PASS: health v1 | T01 711 runs, 355 balls, 12.02 RPO | assistant and citation")
 
 
@@ -58,9 +65,13 @@ def container():
     image = docker("build", "--quiet", "--platform", "linux/amd64", ".").splitlines()[-1]
     require(image.startswith("sha256:"), "Missing local image ID.")
     print("Built", image, flush=True)
+    extra = []
+    model = folder.parent / "forecast"
+    if (model / "forest.json").is_file():
+        extra = ["--mount", f"type=bind,src={model},dst=/app/data/processed/forecast,readonly"]
     cid = docker("run", "--rm", "-d", "--platform", "linux/amd64", "--read-only",
                  "--tmpfs", "/tmp:rw,nosuid,size=64m", "--cap-drop=ALL", "--security-opt=no-new-privileges",
-                 "--publish", "127.0.0.1::8000", "--mount", f"type=bind,src={folder},dst=/app/data/processed/v1,readonly", image)
+                 "--publish", "127.0.0.1::8000", "--mount", f"type=bind,src={folder},dst=/app/data/processed/v1,readonly", *extra, image)
     try:
         deadline = time.monotonic() + 90
         while True:
