@@ -9,13 +9,12 @@
 .welcome { margin:auto; max-width:390px; display:grid; justify-items:center; align-content:center; text-align:center; height:100%; gap:12px }
 .welcome img { width:54px; padding:10px; border-radius:18px; background:#063b38 }
 .welcome h2 { font-size:23px }
-.welcome p,.suggestions p { color:var(--muted); line-height:1.65 }
 .welcome button,.pick { background:#eef8f4; border:1px solid #c9e6dc; padding:10px 14px; border-radius:12px; color:var(--green); font-size:13px; margin-top:6px }
 .suggestions h2 { margin-bottom:9px }
 .suggestions button { text-align:left; width:100%; justify-content:space-between; font-size:13.5px; padding:15px 0; line-height:1.5; border-bottom:1px solid var(--edge) }
 .suggestions svg { flex-shrink:0; color:var(--green) }
 .suggestions button:hover { color:var(--green) }
-.suggestions p { padding-top:18px; font-size:12px }
+.suggestions > button:last-child { border-bottom:0; padding-bottom:0 }
 .conversation { min-width:0 }
 .question { margin:2px 0 18px auto; max-width:88%; width:fit-content; background:#074543; color:white; border-radius:15px 15px 3px 15px; padding:11px 16px }
 .response { line-height:1.65; margin:0 0 24px }
@@ -45,7 +44,6 @@
 }
 .history { position:relative; height:clamp(360px,46vh,570px); overflow-anchor:none }
 .welcome { max-width:500px; gap:9px }
-.welcome p { font-size:13px }
 .chatTitle button { border:1px solid var(--edge); padding:7px 11px; border-radius:10px }
 .chatIdeas { display:grid; width:100%; grid-template-columns:1fr 1fr; gap:10px; margin-top:9px }
 .chatIdeas button { display:flex; margin:0; gap:10px; background:#f4faf7; min-height:53px; text-align:left }
@@ -96,9 +94,8 @@
 .archiveSelect { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; border-bottom:1px solid var(--edge); padding-bottom:16px; margin-bottom:18px }
 .archiveSelect label { font-size:17px; color:var(--ink); font-weight:800; letter-spacing:-.5px }
 .archiveSelect select { font:inherit; font-size:13px; font-weight:700; color:#064b3b; background:#f2faf6; border:1px solid #badccf; border-radius:9px; padding:8px; min-height:37px }
-.archiveSelect div,.archiveSelect small { grid-column:1/-1 }
+.archiveSelect div { grid-column:1/-1 }
 .archiveSelect div { display:flex; flex-wrap:wrap; gap:6px }
-.archiveSelect small { margin:0; line-height:1.5 }
 .archiveSelect button { font-size:12px; width:auto; padding:6px 10px; background:#e9f6f0; border-radius:9px; color:#055443; border:1px solid transparent }
 .archiveSelect button:hover { background:#ddf7b7; border-color:#94c465 }
 .archiveAnswer { border:1px solid #c1e3d7; border-radius:12px; background:#f3fbf8; padding:13px 16px; margin:10px 0 }

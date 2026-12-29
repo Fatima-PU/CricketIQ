@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BookOpen, ChevronDown, CircleAlert, FilterX, RotateCcw, X, Info, Layers3, CalendarDays, MapPin, Shield, Swords } from 'lucide-react'
+import { BookOpen, ChevronDown, CircleAlert, FilterX, RotateCcw, X, Layers3, CalendarDays, MapPin, Shield, Swords } from 'lucide-react'
 import { dashboard, defaults, latest, options } from './api.ts'
 import type { Data, Options, Selection } from './api.ts'
 import { Results } from './Results.tsx'
@@ -30,16 +30,18 @@ function Guide({version}: {version?: string}) {
         <dt>Data source{version && ' · '+version}</dt>
         <dd><a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noopener noreferrer">Muhammad Khalid, Kaggle</a></dd>
         <dt>Coverage</dt><dd>The score lists cover selected innings. Calendar years are incomplete, and player records can span different periods.</dd>
-        <dt>Prediction</dt><dd>Forecasts on the Prediction page and in chat use a separate Cricsheet snapshot through 3 May 2026.</dd>
-        <dt>PSL archive</dt><dd>Season recaps and selected rules in the assistant link to their PCB and PSL sources.</dd>
+        <dt>Prediction</dt><dd>Forecasts on the Prediction page and in chat use PSL matches from 2016 through 3 May 2026. Data from <a href="https://cricsheet.org/downloads/">Cricsheet</a> (<a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>).</dd>
+        <dt>PSL archive</dt><dd>PCB and PSL sources cover finals and awards for PSL 1–11 and selected rules for PSL 8, 9 and 11.</dd>
+        <dt>Assistant</dt><dd>Follow-ups use the previous answer. Leaving this page clears the chat.</dd>
+        <dt>Forecast method</dt><dd>Estimates use past results for a hypothetical meeting on 4 May 2026. No live score, toss or lineup enters the model. Win rates start with one win and one loss. Feature importance measures average impurity reduction across the forest.</dd>
         <dt>Score lists</dt><dd>The highest and lowest totals lists omit the scores between them. Compare only the innings shown.</dd>
         <dt>Candidate fixtures</dt><dd>One date, ground and team pair counts once, even when both batting scores appear. The source has no official match ID.</dd>
         <dt>Teams and runs</dt><dd>Each team contributes its own listed batting innings, including extras. Team counts cover batting sides in your selection.</dd>
         <dt>Run rate (RPO)</dt><dd>Runs per over. Six times the total runs divided by total legal balls. Short innings contribute fewer balls.</dd>
         <dt>Wickets lost</dt><dd>The card adds only reported wicket counts. Partial shows how many selected innings provided a count. A dash means none did. A recorded zero stays zero.</dd>
         <dt>Calendar years</dt><dd>The chart keeps other calendar years for comparison. A gap means no listed score for that combination.</dd>
-        <dt>Team results</dt><dd>Each listed fixture counts once. Conflicting result markers leave it unresolved. T03 and L01 report separate win counts.</dd>
-        <dt>Player records</dt><dd>Rankings apply sample thresholds before search. Profiles show individual reported spans. Select Compare players to hold one row and choose another from the same list.</dd>
+        <dt>Team results</dt><dd>Each listed fixture counts once. Conflicting result markers leave it unresolved. Team records cover all T03 spans regardless of pair filters. Wins include tie-breaks. No-results are excluded. T03 and L01 report separate win counts.</dd>
+        <dt>Player records</dt><dd>Search preserves overall ranks. Lower economy ranks first. Each player row covers its own period, including all listed teams. Selected performances match display names only.</dd>
       </dl>
       <div className="unavailable"><button disabled>Season</button><button disabled>Toss</button> No verified season IDs or toss choices.</div>
     </dialog>
@@ -140,10 +142,6 @@ function App() {
         <button className="action" onClick={()=>change(defaults)}>Reset filters</button>
       </section> : <Results data={result} selection={selection} change={change}/>}
       </>}
-      {page==='Prediction' && <footer>
-        <span><Info size={15}/>Fixed match archive · 2016–2026</span>
-        <span>Source · <a href="https://cricsheet.org/downloads/">Cricsheet</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a></span>
-      </footer>}
     </main>
   </>
 }

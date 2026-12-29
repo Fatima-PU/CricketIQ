@@ -57,7 +57,6 @@ export default function Assistant(){
       <div className="history" role="log" aria-live="polite" ref={log} tabIndex={0}>
         {!turns.length && <div className="welcome">
           <img src="/mark.svg" alt=""/><h2>What would you like to explore?</h2>
-          <p>Ask in English or Roman Urdu. Try “Babar ne kitne runs banaye?”</p>
           <div className="chatIdeas">{ideas.map(([Icon,title,q])=>
             <button key={title} onClick={()=>send(q)}><Icon size={19}/>{title}<ArrowUpRight size={15}/></button>)}</div>
         </div>}
@@ -74,9 +73,8 @@ export default function Assistant(){
       </div>
       <form onSubmit={e=>{e.preventDefault();void send(draft)}}>
         <div><input ref={input} aria-label="Ask CricketIQ" value={draft} maxLength={320}
-          placeholder="Ask about PSL records…" onChange={e=>type(e.target.value)}/>
+          placeholder="Ask in English or Roman Urdu…" onChange={e=>type(e.target.value)}/>
           <button aria-label="Send question" disabled={pending||!draft.trim()}><ArrowUp size={20}/></button></div>
-        <small>Follow-ups use the last answer. Leaving this page clears the chat.</small>
       </form>
     </section>
     <aside className="box suggestions">
@@ -94,11 +92,9 @@ export default function Assistant(){
             <button disabled={pending} onClick={()=>send('PSL '+edition+' standings on equal points')}>Equal points</button>
           </>}
         </div>
-        <small>Finals and awards for PSL 1–11. Selected rules for 8, 9 and 11.</small>
       </div>
       <h2>Try a question</h2>
       {prompts.map(q=><button disabled={pending} key={q} onClick={()=>send(q,undefined,q)}>{q}<ArrowUpRight size={16}/></button>)}
-      <p>Statistics use Kaggle lists. Forecasts use Cricsheet. Season notes link to PCB and PSL sources.</p>
     </aside>
   </div>
 }

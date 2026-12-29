@@ -74,8 +74,7 @@ function Trend({points,year}: {points: Point[],year?: number|null}) {
 function TeamBars({data,selection,change}: Props) {
   const max = Math.max(1,...data.ranking.map(t=>t.runs??0))
   return <article className="box panel teams">
-    <div className="heading"><div><h2><ListOrdered/>Runs by team</h2>
-      <p>{selection.team?'Clear the team to compare':'Choose a team to filter'}</p></div>
+    <div className="heading"><h2><ListOrdered/>Runs by team</h2>
       {selection.team && <button className="clear" onClick={()=>change({...selection,team:undefined})}><X size={14}/>Clear</button>}
     </div>
     <div className="teamlist">
@@ -89,7 +88,6 @@ function TeamBars({data,selection,change}: Props) {
       <h3>Run rate calculation</h3>
       <p>{number(data.summary.team_runs.value)} runs × 6 ÷ {number(data.summary.team_run_rate.denominator)} legal balls</p>
       <strong>{rate(data.summary.team_run_rate.value)} runs per over</strong>
-      <p>Only listed innings count. The chart keeps other calendar years for comparison.</p>
     </div>}
   </article>
 }

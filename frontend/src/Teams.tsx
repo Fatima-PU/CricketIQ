@@ -13,7 +13,7 @@ function Trend({q,years,a,b}:{q:DuelParams,years:number[],a:Stats,b:Stats}) {
   const data=years.map(y=>({year:String(y),a:at(a,y),b:at(b,y)}))
   return <article className="box panel">
     <div className="heading"><div><h2><ChartNoAxesCombined/>Scoring by year</h2>
-      <p>Runs per over · Selected pair at {q.venue||'all venues'} · All calendar years</p></div>
+      <p>Runs per over · {q.venue||'All venues'} · All years</p></div>
       <button className="lite" onClick={()=>toggle(!table)}>{table?'Chart':'Table'}</button></div>
     <div className="key"><span>{q.team}</span><span>{q.opponent}</span></div>
     {table ? <div className="xscroll"><table><thead><tr><th>Year</th><th>{q.team}</th><th>{q.opponent}</th></tr></thead>
@@ -32,13 +32,12 @@ function Trend({q,years,a,b}:{q:DuelParams,years:number[],a:Stats,b:Stats}) {
           <Bar dataKey="a" name={q.team} fill="#007e65" radius={[4,4,0,0]} isAnimationActive={false}/>
           <Bar dataKey="b" name={q.opponent} fill="#415eac" radius={[4,4,0,0]} isAnimationActive={false}/>
         </BarChart></ResponsiveContainer></div>}
-    <p>Gaps indicate missing innings. The year filter narrows the cards above.</p>
   </article>
 }
 
 function Summaries({rows}:{rows:Summary[]}) {
   return <article className="box panel"><h2><Trophy/>Team records</h2>
-    <p>All T03 spans · Independent of the pair filters</p>
+    <p>All teams · All years</p>
     <div className="xscroll"><table><thead><tr><th>Team</th><th>Wins / decided</th><th>Win %</th></tr></thead>
       <tbody>{rows.map(r=>{
         const pct=r.metrics.find(m=>m.metric_id==='decided_win_pct')
@@ -46,7 +45,6 @@ function Summaries({rows}:{rows:Summary[]}) {
           <td>{number(measure(r.metrics,'decided_wins'))} / {number(pct?.denominator??null)}</td>
           <td><b>{rate(pct?.value??null)}</b></td></tr>
       })}</tbody></table></div>
-    <p>Wins include tie-breaks. No-results are excluded.</p>
     {rows.filter(r=>r.wins_disagree).map(r=><p className="caution" key={r.source_row}>{r.team} · T03 lists {measure(r.metrics,'decided_wins')} wins. L01 ends at {r.timeline_wins.value}.</p>)}
   </article>
 }
@@ -80,7 +78,7 @@ export default function Teams({options:o,open}:{options:Options,open:(q:DuelPara
               </div>
               <small>{number(s.team_run_rate.denominator)} legal balls · {s.team_wickets_lost.usable_rows} innings with wickets reported</small>
             </article>)}</div>
-          <p>{d.candidate_fixtures} provisional {d.candidate_fixtures===1?'fixture':'fixtures'} · {d.paired_innings} with both scores · {d.single_innings} with one score · {d.outcomes.tied} tied · {d.outcomes.unresolved} unresolved. Results use recorded markers only.</p>
+          <p>{d.candidate_fixtures} provisional {d.candidate_fixtures===1?'fixture':'fixtures'} · {d.paired_innings} with both scores · {d.single_innings} with one score · {d.outcomes.tied} tied · {d.outcomes.unresolved} unresolved</p>
         </> : <p role="status">No listed fixtures for these filters. Try another year or venue.</p>}
       </div>
       <div className="two"><Trend q={q} years={o.years} a={left} b={right}/><Summaries rows={summary.items}/></div>
