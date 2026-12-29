@@ -8,7 +8,7 @@ The React build can be served as static files. The browser still needs FastAPI, 
 
 1. The [API origin validator](../backend/main.py) accepts loopback origins only. An exact hosted HTTPS origin raised a configuration error in a local test. Leaving loopback defaults would instead block cross-origin browser access. The [client](../frontend/src/api.ts) and [assistant](../frontend/src/ask.ts) also default to the viewer's own computer.
 2. Git excludes the processed tables. The [image](../Dockerfile) expects a read-only v1 folder at runtime. With that snapshot absent, both health and filters returned HTTP 503 locally. A Git build alone cannot bootstrap those records.
-3. The assigned archive is the only approved input. Public redistribution, repository visibility, provider account limits and the public abuse controls have not been confirmed. Keep the local demo until the owner resolves them.
+3. The assigned archive remains the source for analytics. The separate Cricsheet archive is for prediction only. Public redistribution, repository visibility, provider account limits and the public abuse controls have not been confirmed. Keep the local demo until the owner resolves them.
 
 ## Hosting comparison
 
@@ -24,7 +24,7 @@ Official pages reviewed 28 December 2026. Render is a candidate for a coursework
 
 Measurements came from the isolated Linux copy with Python 3.12.16, the minimal runtime lock, a local snapshot and a production frontend served over loopback. The API process high-water mark was 125,024 KiB from Linux procfs after HTTP and Chromium checks. These figures exclude Docker layers, browser memory and load tests. [Windows container results](../reports/testing.md) are separate.
 
-**Inference.** Local TF-IDF, FAISS and the statistics endpoint need no paid embeddings, LLM API key or per-request model call. Leave generation disabled. The optional host-only Ollama path has no verified runtime, memory budget or live result here. A remote model would require separate privacy, latency, token pricing and spending review. Official edition evidence and [pre-match prediction](FEATURES.md) are unavailable.
+**Inference.** Local TF-IDF, FAISS and the statistics endpoint need no paid embeddings, LLM API key or per-request model call. Leave generation disabled. A subsequent [local trial](../reports/assistant.md) verified optional Ollama extraction on Linux. No hosted model or resource budget has been verified. A remote model would require separate privacy, latency, token pricing and spending review. Official edition rules remain unavailable. The [prediction update](MODEL_CARD.md) adds a second local artifact. Include a read-only forecast mount alongside v1. The earlier resource measurements predate this addition.
 
 ## GitHub and data review
 
@@ -40,7 +40,7 @@ git diff --cached --check
 
 The [local screen](../scripts/check_release.py) checks reachable commits, tags and blobs, historical names including deleted paths, the index and visible working files. It flags data, generated artifacts, model and credential paths, objects over 5 MiB and selected credential patterns. The size threshold is a project review choice. Oversized objects trigger review before content inspection. Findings print only counts. Ignored untracked files, reflogs, detached remote objects and external LFS payloads are outside this check. Pattern matching can miss secrets or flag harmless examples. Review any finding privately. Revoke or rotate an exposed credential immediately and follow [GitHub guidance](https://docs.github.com/en/code-security/concepts/secret-security/secret-scanning) before proceeding.
 
-**Data attribution.** See the [source record](DATA_SOURCE.md). Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) credits ESPNcricinfo. The project records CC BY 4.0. The card's license field could not be independently re-read during this review. Confirm terms and upstream rights before any public data service. Keep source credit, the [license link](https://creativecommons.org/licenses/by/4.0/) and a notice that CricketIQ cleans fields, calculates rates and links provisional fixtures. Check attribution on the UI and API. Keep complete tables, ZIPs, generated indexes and credentials outside Git. Do not substitute a second dataset.
+**Data attribution.** See the [source record](DATA_SOURCE.md). Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets) credits ESPNcricinfo. The project records CC BY 4.0. The card's license field could not be independently re-read during this review. Confirm terms and upstream rights before any public data service. Keep source credit, the [license link](https://creativecommons.org/licenses/by/4.0/) and a notice that CricketIQ cleans fields, calculates rates and links provisional fixtures. Check attribution on the UI and API. Keep complete tables, ZIPs, generated indexes and credentials outside Git. Keep the prediction dataset separate. Credit Cricsheet under [ODC-By 1.0](https://cricsheet.org/licensing/).
 
 ## Configuration
 
@@ -77,7 +77,8 @@ Stop on the first failure. Keep the known-good dist, matching snapshot, lock, im
 
 ```powershell
 $v1 = (Resolve-Path .\data\processed\v1).Path
-docker run --rm --pull=never --platform linux/amd64 --read-only --tmpfs /tmp:rw,nosuid,size=64m -p 127.0.0.1:8000:8000 --mount "type=bind,src=$v1,dst=/app/data/processed/v1,readonly" cricketiq-api:demo-d874acb
+$forecast = (Resolve-Path .\data\processed\forecast).Path
+docker run --rm --pull=never --platform linux/amd64 --read-only --tmpfs /tmp:rw,nosuid,size=64m -p 127.0.0.1:8000:8000 --mount "type=bind,src=$v1,dst=/app/data/processed/v1,readonly" --mount "type=bind,src=$forecast,dst=/app/data/processed/forecast,readonly" cricketiq-api:demo-d874acb
 ```
 
 **Fallback for Terminal 1 if Docker is unavailable**. Use the previously prepared host environment, tables and index.

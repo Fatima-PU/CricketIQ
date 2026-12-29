@@ -66,6 +66,12 @@ async function review(page) {
   await page.locator('.entry').filter({hasText:'Fakhar Zaman'}).first().click()
   await see('.player','2,525')
   console.log('PASS Teams, swap, match search, rankings and player comparison')
+  await click('Prediction')
+  await exact('.fcduo','68.8%')
+  await click('Swap teams')
+  await exact('.fcduo','31.2%')
+  assert.equal(await text('.fcduo strong'),'31.2%')
+  await fits()
   await click('Assistant')
   for (const [year,rate,runs,balls] of cases) {
     await ask('Multan Sultans run rate in Rawalpindi '+year+' T01')

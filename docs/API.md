@@ -1,6 +1,6 @@
 # CricketIQ Analytics API
 
-The local service exposes eleven GET routes and one read-only assistant POST for the assigned PSL records. The [generated OpenAPI document](http://127.0.0.1:8000/openapi.json) defines the interface. Use its query fields, response types and error codes when building clients. The [interactive documentation](http://127.0.0.1:8000/docs) uses the same schema.
+The local service exposes eleven GET routes and one read-only assistant POST for the assigned PSL records, plus a separate pre-toss prediction POST. The [generated OpenAPI document](http://127.0.0.1:8000/openapi.json) defines the interface. Use its query fields, response types and error codes when building clients. The [interactive documentation](http://127.0.0.1:8000/docs) uses the same schema.
 
 ## Run on Windows
 
@@ -162,3 +162,7 @@ Default document mode is `retrieval_only`. Optional extractive generation uses a
 Run `python -m pytest -q tests/test_api.py tests/test_api_explorer.py -p no:cacheprovider` with the project interpreter. [Tests](../tests/test_api.py) use isolated fixtures and the local v1 reference when present. The [HTTP check](../scripts/check_api.py) requires the assigned files.
 
 The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, pagination, nulls, read-only behavior and the statistics allowlist. The [overview](../README.md#run-the-react-overview) consumes filters, overview and grouped stats. The explorer also uses team summaries, team comparisons, rankings, player search, profiles, comparisons and matches. Run `python -m scripts.check_overview_contract --check` to compare the ten analytics GET routes and assistant POST with OpenAPI. The service has no general expression or SQL interface.
+
+## Predict a hypothetical next meeting
+
+`POST /api/v1/predict` accepts only `{"first":"Multan Sultans","second":"Quetta Gladiators"}`. Exact names come from the [reviewed list](../backend/prematch.py). The reply includes both teams and probabilities, history, dates, test results, importance and snapshot version. The scenario is fixed to 4 May 2026. Unsupported teams, duplicate names, query strings, custom dates and extra fields such as toss or scores return 422. An absent or mismatched model returns 503. The API reads `DATA_DIR/forecast/forest.json` once at startup. Restart after restoring it. See [the model card](MODEL_CARD.md).

@@ -8,6 +8,7 @@ import Stadium from './Stadium.tsx'
 import '@fontsource-variable/manrope'
 import './style.css'
 import './explorer.css'
+import Prediction from './Prediction.tsx'
 import Assistant from './Assistant.tsx'
 import type { DetailParams, MatchesParams } from './contract.ts'
 import Rankings from './Rankings.tsx'
@@ -15,7 +16,7 @@ import Players from './Players.tsx'
 import Matches from './Matches.tsx'
 
 const Teams=lazy(()=>import('./Teams.tsx'))
-const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer',Assistant:'Ask CricketIQ'}
+const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer',Prediction:'Match prediction',Assistant:'Ask CricketIQ'}
 type Page=keyof typeof pages
 
 function Guide() {
@@ -26,6 +27,7 @@ function Guide() {
       <button className="close" aria-label="Close guide" onClick={() => ref.current?.close()}><X size={20}/></button>
       <h2 id="guide-title">How to read these numbers</h2>
       <dl>
+        <dt>Prediction</dt><dd>Only this page uses a second source, Cricsheet. It estimates outcomes for a hypothetical match following 3 May 2026. The other pages use selected Kaggle records.</dd>
         <dt>Score lists</dt><dd>The highest and lowest totals lists cover selected innings. Scores between the two lists are missing. These records cannot describe a whole season.</dd>
         <dt>Candidate fixtures</dt><dd>One date, ground and team pair counts once, even when both batting scores appear. The source has no official match ID.</dd>
         <dt>Teams and runs</dt><dd>Each team contributes its own listed batting innings, including extras. Team counts cover batting sides in your selection.</dd>
@@ -110,12 +112,12 @@ function App() {
         </div>
       </div>
       <div className="hero"><Stadium/><div className="wrap">
-        <div className="league">Pakistan Super League{page!=='Rankings'&&page!=='Players'&&page!=='Assistant'&&filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
+        <div className="league">Pakistan Super League{page!=='Rankings'&&page!=='Players'&&page!=='Assistant'&&page!=='Prediction'&&filters && <span>{filters.years[0]}–{filters.years.at(-1)}</span>}</div>
         <h1>{pages[page]}</h1>
       </div></div>
     </header>
     <main id="dashboard" className="wrap" tabIndex={-1}>
-      {page==='Assistant' ? <Assistant/> : filters && page!=='Overview' ?
+      {page==='Prediction' ? <Prediction/> : page==='Assistant' ? <Assistant/> : filters && page!=='Overview' ?
         <Suspense fallback={<div className="box notice" role="status">Loading explorer…</div>}>
           {page==='Teams'?<Teams options={filters} open={q=>visit('Matches',q)}/>:
             page==='Rankings'?<Rankings open={p=>visit('Players',{},p)}/>:
@@ -134,11 +136,14 @@ function App() {
         <button className="action" onClick={()=>change(defaults)}>Reset filters</button>
       </section> : <Results data={result} selection={selection} change={change}/>}
       </>}
-      <footer>
+      {page==='Prediction'?<footer>
+        <span><Info size={15}/>Fixed match archive · 2016–2026</span>
+        <span>Source · <a href="https://cricsheet.org/downloads/">Cricsheet</a> · <a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a></span>
+      </footer>:<footer>
         <span><Info size={15}/>{page==='Players'||page==='Rankings'?'Selected spans only. Coverage varies by list.':'Selected scores only. Calendar years have incomplete coverage.'}</span>
         <span>Source · <a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noreferrer">Muhammad Khalid, Kaggle</a>
         {filters&&' · '+filters.data_version}</span>
-      </footer>
+      </footer>}
     </main>
   </>
 }

@@ -1,0 +1,437 @@
+{
+  "eliminators": [
+    "1128829",
+    "1128841",
+    "1211672",
+    "1293029"
+  ],
+  "errors": [
+    {
+      "a": "Peshawar Zalmi",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-12",
+      "id": "1475239",
+      "p_a": 0.62158,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Multan Sultans",
+      "day": "2025-04-12",
+      "id": "1475240",
+      "p_a": 0.44545,
+      "winner": "Karachi Kings"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-13",
+      "id": "1475241",
+      "p_a": 0.4415,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Lahore Qalandars",
+      "day": "2025-04-15",
+      "id": "1475243",
+      "p_a": 0.58649,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-18",
+      "id": "1475245",
+      "p_a": 0.47703,
+      "winner": "Karachi Kings"
+    },
+    {
+      "a": "Multan Sultans",
+      "b": "Peshawar Zalmi",
+      "day": "2025-04-19",
+      "id": "1475246",
+      "p_a": 0.72451,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Multan Sultans",
+      "day": "2025-04-22",
+      "id": "1475249",
+      "p_a": 0.54551,
+      "winner": "Multan Sultans"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Peshawar Zalmi",
+      "day": "2025-04-24",
+      "id": "1475251",
+      "p_a": 0.56121,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-25",
+      "id": "1475252",
+      "p_a": 0.57358,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Peshawar Zalmi",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-27",
+      "id": "1475254",
+      "p_a": 0.56193,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Multan Sultans",
+      "b": "Quetta Gladiators",
+      "day": "2025-04-29",
+      "id": "1475255",
+      "p_a": 0.66311,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Lahore Qalandars",
+      "day": "2025-04-30",
+      "id": "1475256",
+      "p_a": 0.51576,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Peshawar Zalmi",
+      "day": "2025-05-02",
+      "id": "1475259",
+      "p_a": 0.58533,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Quetta Gladiators",
+      "day": "2025-05-03",
+      "id": "1475260",
+      "p_a": 0.60171,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Multan Sultans",
+      "b": "Peshawar Zalmi",
+      "day": "2025-05-05",
+      "id": "1475262",
+      "p_a": 0.56073,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Quetta Gladiators",
+      "day": "2025-05-07",
+      "id": "1475263",
+      "p_a": 0.57145,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Multan Sultans",
+      "b": "Quetta Gladiators",
+      "day": "2025-05-18",
+      "id": "1475265",
+      "p_a": 0.63863,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Quetta Gladiators",
+      "day": "2025-05-21",
+      "id": "1475268",
+      "p_a": 0.56357,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Lahore Qalandars",
+      "day": "2025-05-22",
+      "id": "1475269",
+      "p_a": 0.56925,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Lahore Qalandars",
+      "day": "2025-05-23",
+      "id": "1475270",
+      "p_a": 0.53292,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Quetta Gladiators",
+      "day": "2025-05-25",
+      "id": "1475271",
+      "p_a": 0.49429,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Lahore Qalandars",
+      "day": "2026-03-26",
+      "id": "1527552",
+      "p_a": 0.642,
+      "winner": "Lahore Qalandars"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Quetta Gladiators",
+      "day": "2026-03-27",
+      "id": "1527553",
+      "p_a": 0.34129,
+      "winner": "Karachi Kings"
+    },
+    {
+      "a": "Peshawar Zalmi",
+      "b": "Rawalpindiz",
+      "day": "2026-03-28",
+      "id": "1527554",
+      "p_a": 0.43838,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Multan Sultans",
+      "day": "2026-03-28",
+      "id": "1527555",
+      "p_a": 0.56864,
+      "winner": "Multan Sultans"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Multan Sultans",
+      "day": "2026-04-01",
+      "id": "1527559",
+      "p_a": 0.56284,
+      "winner": "Multan Sultans"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Lahore Qalandars",
+      "day": "2026-04-09",
+      "id": "1527567",
+      "p_a": 0.49195,
+      "winner": "Islamabad United"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Peshawar Zalmi",
+      "day": "2026-04-09",
+      "id": "1527568",
+      "p_a": 0.56241,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Peshawar Zalmi",
+      "day": "2026-04-11",
+      "id": "1527570",
+      "p_a": 0.53685,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Karachi Kings",
+      "day": "2026-04-11",
+      "id": "1527571",
+      "p_a": 0.47657,
+      "winner": "Hyderabad Kingsmen"
+    },
+    {
+      "a": "Multan Sultans",
+      "b": "Peshawar Zalmi",
+      "day": "2026-04-13",
+      "id": "1527573",
+      "p_a": 0.62469,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Lahore Qalandars",
+      "b": "Quetta Gladiators",
+      "day": "2026-04-17",
+      "id": "1527577",
+      "p_a": 0.51001,
+      "winner": "Quetta Gladiators"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Peshawar Zalmi",
+      "day": "2026-04-22",
+      "id": "1527583",
+      "p_a": 0.55825,
+      "winner": "Peshawar Zalmi"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Multan Sultans",
+      "day": "2026-04-22",
+      "id": "1527584",
+      "p_a": 0.47371,
+      "winner": "Hyderabad Kingsmen"
+    },
+    {
+      "a": "Islamabad United",
+      "b": "Rawalpindiz",
+      "day": "2026-04-23",
+      "id": "1527585",
+      "p_a": 0.53115,
+      "winner": "Rawalpindiz"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Islamabad United",
+      "day": "2026-04-24",
+      "id": "1527587",
+      "p_a": 0.68167,
+      "winner": "Islamabad United"
+    },
+    {
+      "a": "Karachi Kings",
+      "b": "Quetta Gladiators",
+      "day": "2026-04-25",
+      "id": "1527588",
+      "p_a": 0.44295,
+      "winner": "Karachi Kings"
+    },
+    {
+      "a": "Hyderabad Kingsmen",
+      "b": "Peshawar Zalmi",
+      "day": "2026-05-03",
+      "id": "1527595",
+      "p_a": 0.56404,
+      "winner": "Peshawar Zalmi"
+    }
+  ],
+  "excluded": [
+    "1075994",
+    "1211660",
+    "1475258"
+  ],
+  "importance": [
+    {
+      "label": "Overall win rate",
+      "value": 0.250659
+    },
+    {
+      "label": "Games played",
+      "value": 0.185756
+    },
+    {
+      "label": "Last five form",
+      "value": 0.163299
+    },
+    {
+      "label": "Head-to-head",
+      "value": 0.148276
+    },
+    {
+      "label": "Last ten form",
+      "value": 0.140312
+    },
+    {
+      "label": "Current winning run",
+      "value": 0.111698
+    }
+  ],
+  "parameters": {
+    "max_depth": 4,
+    "min_samples_leaf": 12,
+    "n_estimators": 300,
+    "n_jobs": 1,
+    "random_state": 42
+  },
+  "scores": {
+    "test": {
+      "baseline": {
+        "accuracy": 0.578947,
+        "brier": 0.421053,
+        "f1": 0.733333,
+        "fn": 0,
+        "fp": 32,
+        "n": 76,
+        "precision": 0.578947,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 44
+      },
+      "forest": {
+        "accuracy": 0.5,
+        "brier": 0.260401,
+        "f1": 0.641509,
+        "fn": 10,
+        "fp": 28,
+        "n": 76,
+        "precision": 0.548387,
+        "recall": 0.772727,
+        "tn": 4,
+        "tp": 34
+      }
+    },
+    "validation": {
+      "baseline": {
+        "accuracy": 0.5,
+        "brier": 0.5,
+        "f1": 0.666667,
+        "fn": 0,
+        "fp": 16,
+        "n": 32,
+        "precision": 0.5,
+        "recall": 1.0,
+        "tn": 0,
+        "tp": 16
+      },
+      "forest": {
+        "accuracy": 0.5,
+        "brier": 0.249492,
+        "f1": 0.555556,
+        "fn": 6,
+        "fp": 10,
+        "n": 32,
+        "precision": 0.5,
+        "recall": 0.625,
+        "tn": 6,
+        "tp": 10
+      }
+    }
+  },
+  "sklearn": "1.8.0",
+  "source": "59222dd5bec34d7a1d4510f49bbfad3a98bed21582865afe061c91defeeabef0",
+  "splits": {
+    "test": {
+      "classes": {
+        "0": 32,
+        "1": 44
+      },
+      "end": "2026-05-03",
+      "n": 76,
+      "start": "2025-04-11"
+    },
+    "train": {
+      "classes": {
+        "0": 116,
+        "1": 130
+      },
+      "end": "2023-03-18",
+      "n": 246,
+      "start": "2016-02-04"
+    },
+    "validation": {
+      "classes": {
+        "0": 16,
+        "1": 16
+      },
+      "end": "2024-03-18",
+      "n": 32,
+      "start": "2024-02-17"
+    }
+  }
+}

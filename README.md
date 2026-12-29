@@ -8,13 +8,15 @@ How quickly did Multan Sultans score at Rawalpindi? The answer depends on which 
 
 [Project report](reports/project_report.md) · [Evidence by requirement](reports/coverage.md) · [Viva guide](docs/VIVA.md) · [Task board](docs/STATUS.md) · [Release review](docs/DEPLOYMENT.md)
 
-**Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. Forecasting is [blocked](docs/FEATURES.md). The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. Official edition rules and live language-model generation remain unverified.
+[Quick demo and rehearsal](docs/DEMO.md) · [Prediction setup](#prediction-setup)
+
+**Runs locally.** No public application URL has been verified. The current API accepts loopback origins and needs a separately prepared v1 snapshot. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. Official edition rules are missing. Optional Ollama extraction was tested separately on Linux.
 
 ![The 2023 Multan Sultans high totals at Rawalpindi show 711 runs from 355 legal balls and a run rate of 12.02](docs/screenshots/overview.png)
 
 ## Dataset and interpretation
 
-The only input is Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets), which credits ESPNcricinfo. The [source record](docs/DATA_SOURCE.md) records [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [manifest](docs/dataset_manifest.json) identifies the assigned ZIP. CricketIQ normalizes labels and cricket notation, derives metrics and creates charts. Keep the original ZIP, CSVs, processed tables and search index local.
+The original analytics and assistant use Muhammad Khalid's [Pakistan Super League Datasets](https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets), which credits ESPNcricinfo. The [source record](docs/DATA_SOURCE.md) records [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the [manifest](docs/dataset_manifest.json) identifies the assigned ZIP. CricketIQ normalizes labels and cricket notation, derives metrics and creates charts. Keep the original ZIP, CSVs, processed tables and search index local.
 
 - The [audit](reports/data_audit.md) covers 12 CSVs and 1,378 records of different kinds. The [cleaning pipeline](reports/cleaning.md) retained all rows and stored 866 dash cells as nulls.
 - T01 and T02 contain 300 selected team innings and omit scores from 165 through 189. Their 219 candidate fixtures have no official match IDs. Calendar years describe the dates present.
@@ -29,6 +31,7 @@ The only input is Muhammad Khalid's [Pakistan Super League Datasets](https://www
 | Rankings | Switch between batting runs and bowling economy. Check the qualification rule. | [Batting leaderboard](docs/screenshots/rankings.png) |
 | Players | Compare Babar Azam and Fakhar Zaman in B02. Each card retains the reported span. | [Player comparison](docs/screenshots/players.png) |
 | Matches | Open 11 March 2023. Both listed innings belong to one provisional fixture. | [Expanded fixture](docs/screenshots/matches.png) |
+| Prediction | Swap Multan and Quetta. The same team retains the same estimate. | [Prediction and evaluation](docs/screenshots/prediction.png) |
 | Assistant | Ask for Rashid Khan's economy and expand its definition. Try “Mohammad Irfan wickets” for clarification. | [Answer and source](docs/screenshots/assistant.png) |
 
 Screenshots come from Chromium running the production frontend with the local v1 API. The date, venue and team pair link the two listed scores in the [match example](docs/screenshots/matches.png).
@@ -38,6 +41,8 @@ Screenshots come from Chromium running the production frontend with the local v1
 1. [Setup](scripts/setup_dataset.py) checks the assigned archive. [Cleaning](analysis/clean_dataset.py) creates versioned tables under `data/processed/v1`. [EDA](analysis/eda.py) and the API reuse [Python filters](backend/filters.py), [metrics](backend/metrics.py) and [queries](backend/analytics.py).
 2. [FastAPI](backend/main.py) loads a snapshot at startup. A [contract check](scripts/check_overview_contract.py) compares OpenAPI with the [TypeScript client types](frontend/src/contract.ts). React and Recharts display the selected data and round rates for presentation.
 3. The [assistant router](backend/assistant_route.py) sends numerical questions through the validated statistics endpoint. [Local retrieval](backend/retrieval.py) searches 19 reviewed notes with LangChain, TF-IDF and FAISS. Ambiguity prompts a choice and unsupported requests receive a coverage message.
+
+4. [Prediction](backend/prediction.py) loads a reviewed JSON forest at startup. [Offline training](scripts/train_forecast.py) and API inference share pre-toss history logic. The separate [Cricsheet PSL archive](https://cricsheet.org/downloads/psl_json.zip) is available under [ODC-By 1.0](https://cricsheet.org/licensing/).
 
 ## Set up a fresh checkout
 
@@ -95,7 +100,7 @@ This compares the reproduced analysis with the [ten figures and findings](report
 
 ## Build the local search index and check the app
 
-Build the index on a fresh setup. On a prepared machine start with the retrieval check. Run the full suite only after the v1 snapshot and index exist. Check the summary for skipped tests.
+Build the index on a fresh setup. On a prepared machine start with the retrieval check. Follow [prediction setup](#prediction-setup) as well before the full suite. Run the full suite after the v1 snapshot and index exist. Check the summary for skipped tests.
 
 ```powershell
 & $py -B -m scripts.check_retrieval --build
@@ -110,6 +115,20 @@ npm.cmd --prefix frontend run build
 ```
 
 In a complete Git checkout also run `& $py -B -m scripts.check_release` and review `git status -sb`. The Git check needs local history and cannot guarantee that every credential has been detected.
+
+## Prediction setup
+
+The supplied demo includes the trained snapshot under `data/processed/forecast`. It requires no scikit-learn installation to serve. The source repository excludes both archives and the model. For a new training environment place the reviewed Cricsheet ZIP in `data/supplement/psl_json.zip` and follow the [model card](docs/MODEL_CARD.md). Run these from the root in PowerShell before running the full suite. Keep the previous successful environment for your live demonstration.
+
+```powershell
+$py = '.\.venv\Scripts\python.exe'
+& $py -m pip install --only-binary=:all: -c requirements.txt -r requirements-ml.txt
+& $py -B -m scripts.train_forecast --write
+& $py -B -m scripts.train_forecast
+& $py -B -m pytest tests/test_prematch.py tests/test_forecast.py -q -p no:cacheprovider
+```
+
+Check regenerated files before adopting them. Numeric libraries can differ between platforms. The raw archive stays unchanged. The API can still serve analytics without a valid model, and Prediction will return 503.
 
 ## Run the React overview
 
@@ -141,6 +160,8 @@ While the API runs, use a separate PowerShell terminal. [API reference](docs/API
 ```powershell
 $api = 'http://127.0.0.1:8000'
 Invoke-RestMethod "$api/health"
+$pair = @{first='Multan Sultans'; second='Quetta Gladiators'} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri "$api/api/v1/predict" -ContentType 'application/json' -Body $pair
 $r = Invoke-RestMethod "$api/api/v1/overview?source=T01&year=2023&team=Multan%20Sultans&venue=Rawalpindi"
 $r.team_run_rate | Format-List
 $body = @{ question = 'What is batting strike rate?' } | ConvertTo-Json
@@ -160,7 +181,9 @@ With Docker Desktop running a Linux engine and the processed v1 folder ready, ru
 | Windows after [PR 12](https://github.com/Fatima-PU/CricketIQ/pull/12) | 218 Python tests and 9 subtests passed. 21 frontend tests, type checking, contract and build passed. One Starlette warning and two lucide-react build warnings remained. |
 | Fresh Linux reproduction | Same test counts. The API, browser, data checks and ten EDA figures were verified separately from Windows Docker. |
 | [Retrieval review](docs/RAG.md) | 18/18 expected passages ranked first and 18/18 appeared in the top three. All 9 limit cases passed. Development prompts were used for tuning. |
-| [Prediction](docs/FEATURES.md) | No independent match register, fitted classifier, performance scores, feature importance or prediction screen. |
+| [Prediction](docs/FEATURES.md) | 354 decisions. On 76 later matches, forest accuracy was 50.0% and majority accuracy was 57.9%. [Model card](docs/MODEL_CARD.md). |
+| New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed.
+| [Windows prediction checks](reports/testing.md#windows-prediction-verification) | 354 training and export comparisons, 226 Python tests, 9 subtests and 25 client tests passed. The local Docker API passed prediction reversal, holdout size, health, statistics and citation checks. | |
 | [Release](docs/DEPLOYMENT.md) | Local demo verified. Hosted origin handling, artifact delivery and public URL verification remain open. |
 
 See the [integration report](reports/testing.md), [assistant evaluation](reports/assistant.md), [decisions](docs/DECISIONS.md) and [viva exercises](docs/VIVA.md). Historical test counts in earlier reports refer to their respective development stages.

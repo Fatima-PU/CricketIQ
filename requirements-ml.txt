@@ -1,0 +1,2 @@
+# Offline training only. The web API evaluates numeric tree nodes.
+scikit-learn==1.8.0

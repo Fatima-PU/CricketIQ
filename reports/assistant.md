@@ -1,6 +1,6 @@
 # CricketIQ assistant evaluation
 
-**Step 13 · Partial.** The local API and React view can present citations and verified statistics for the assigned v1 archive. The default document response is an excerpt. No live language model was available for this evaluation. The archive has no official edition rules or complete season histories. Prediction remains blocked.
+**Step 13 · Partial.** The local API and React view can present citations and verified statistics for the assigned v1 archive. The default document response is an excerpt. No live language model was available for this evaluation. The archive has no official edition rules or complete season histories. The later live extraction results appear at the end of this report.
 
 ## How one question is handled
 
@@ -35,3 +35,9 @@ Chromium used a production build and local v1 API at 1340, 390 and 320 CSS pixel
 Follow the [assistant exercise](../START_HERE.md#check-the-assistant) and [API examples](../docs/API.md#ask-cricketiq). Run the [Python cases](../tests/test_assistant.py) with the processed snapshot and the Step 12 index. Run `npm.cmd --prefix frontend test` for client checks. Missing optional dependencies or data may skip integration tests. The independent retrieval check must pass before treating citation support as available.
 
 The router supports a bounded question vocabulary and one metric per turn. Use the exact name shown in Players. The UI keeps at most 20 turns in memory. No server conversation history is written. The app uses no paid API and no hosted model. Optional local inference uses the operator's installed model, memory and compute. Keep the server on loopback, review any local provider logging and avoid sensitive prompts. No additional cricket dataset is used.
+
+## Follow-up with a local language model · 29 December 2026
+
+The earlier checks above used mocks or retrieval. A separate live test ran Ollama 0.40.26 with qwen2.5:0.5b on loopback in Linux, temperature zero and a context setting of 2048. The API accepted exact sentences for batting strike rate and the dash symbol. It returned the original retrieved evidence for the mixed Rashid Khan economy question, batting average and team run rate. All five responses passed the verbatim evidence check. Two used a live extract and three used fallback. This measures behavior on five development examples only. Player ambiguity and unsupported PSL 8 rules returned notices.
+
+For an optional repeat on a prepared computer with Ollama already running and the model available, set `$env:LLM_PROVIDER = 'ollama'` and `$env:LLM_MODEL = 'qwen2.5:0.5b'` in the API terminal before launching Uvicorn. The model weights and service are not bundled. Keep the default for offline retrieval without Ollama. Only reviewed text is displayed. Statistics remain separate.
