@@ -155,6 +155,8 @@ $body = @{question='Mohammad Irfan wickets'; choice=17} | ConvertTo-Json
 Invoke-RestMethod -Uri $url -Method Post -ContentType 'application/json' -Body $body
 ```
 
+For [chat](CHAT.md) the optional fields include table (title, headers, rows, source, note), teams (resolved pair) and forecast (the typed prediction response). Comparison and ranking replies use the comparison, teams, teams/compare and leaderboards endpoints. Prediction replies use the same pre-toss endpoint as the dashboard. The browser resolves short follow-ups locally and shows the expanded wording. The API receives one question per request. Clients should use the response mode, preserve row identities and avoid treating an empty result as zero.
+
 Default document mode is `retrieval_only`. Optional extractive generation uses a locally running Ollama service at `127.0.0.1:11434`. Set backend process variables `LLM_PROVIDER=ollama` and `LLM_MODEL` to the name of an already installed local model. Leave both unset for evidence only. No model is installed or downloaded by CricketIQ. When a provider is offline or returns an unverified excerpt the full passage remains visible. No credentials or provider settings belong in the React bundle.
 
 ## Verification and remaining scope

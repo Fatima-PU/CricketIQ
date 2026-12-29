@@ -66,7 +66,10 @@ METRICS = {
 FILL = set("""what is are was were how many much did does do by give me show tell calculate calculated
 explain definition define of the for and his her their its it a an in at from scored score get
 please recorded listed batting bowling player total team psl career span highest lowest totals
-both lists all opponents year calendar v1 kya hai hain ka ki ke kitne kitni kitna tha thi batao btao aur formula""".split())
+both lists all opponents year calendar v1 kya hai hain ka ki ke kitne kitni kitna tha thi batao btao aur formula
+ne banaye banay banayi banai banaya banayein li liye liyein liy lagaye maare mare
+mein mai mujhe mjhe bta do btaen btayein dikhao kitny kitnay h hn ha hy uska uski uske
+can you could would my tell about got take took taken made make have has hit get tell want know you can please kia skte sakte mujhay btaein about bata dein den""".split())
 
 
 def route(data, body):
@@ -160,6 +163,9 @@ def route(data, body):
         rows = data.tables[source]
         matches = [Choice(row=int(r.source_row), label=r.player_label, span=r.span, source=source)
                    for r in rows.itertuples() if name == re.sub(r"[^a-z0-9]+", " ", r.player_display.lower()).strip()]
+        if not matches and len(name)>=4 and " " not in name:
+            matches = [Choice(row=int(r.source_row), label=r.player_label, span=r.span, source=source)
+                       for r in rows.itertuples() if r.player_display.lower().split()[0]==name]
         if not matches:
             return ask("Use the exact player name from Players, for example Babar Azam or Rashid Khan.")
         if body.choice is not None:

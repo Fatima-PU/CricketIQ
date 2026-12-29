@@ -1,102 +1,87 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, ArrowUpRight, BookOpen, MessageCircle, RotateCcw } from 'lucide-react'
-import { ask, labels, prompts, scope, value } from './ask.ts'
-import type { Answer, Stats } from './contract.ts'
+import {useEffect, useRef, useState} from 'react'
+import {ArrowUp, ArrowUpRight, MessageCircle, Plus, Trophy, Users, ChartNoAxesCombined, Sparkles} from 'lucide-react'
+import {ask, prompts, resolveTurn, suggestions} from './ask.ts'
+import {Reply} from './ChatCards.tsx'
+import type {Answer} from './contract.ts'
 import './assistant.css'
 
-function NumberCard({stats}: {stats: Stats}) {
-  const s = stats.summary
-  return <section className="answerStat">
-    <small>{scope(stats)}</small>
-    <div><strong>{value(s)}</strong> {s.value !== null && s.unit}</div>
-    <span>{s.usable_rows} of {s.rows} rows usable
-      {s.metric_id==='team_run_rate' && s.value!==null && <> · {s.numerator} runs from {s.denominator} legal balls</>}
-    </span>
-    <details><summary>Calculation and scope</summary>
-      <p>{stats.scope}</p>
-      <p>GET /api/v1/stats · {s.metric_id}</p>
-      <p>API value {s.value ?? s.reason} {s.value!==null && s.unit}</p>
-    </details>
-  </section>
-}
+type Turn={id:number;question:string;resolved:string;choice?:number;answer?:Answer;error?:boolean}
+const ideas=[
+  [Users,'Compare players','Compare Babar Azam and Fakhar Zaman'],
+  [ChartNoAxesCombined,'Head to head','Lahore Qalandars vs Karachi Kings'],
+  [Trophy,'See rankings','Top 5 wicket takers'],
+  [Sparkles,'Predict a match','Predict Multan Sultans vs Quetta Gladiators'],
+] as const
 
-type Turn = {question:string; choice?:number; answer?:Answer; error?:boolean}
-export default function Assistant() {
-  const [turns, set] = useState<Turn[]>([])
-  const [draft, type] = useState('')
-  const [pending,busy] = useState(false)
-  const log = useRef<HTMLDivElement>(null)
-  const active = useRef<AbortController | null>(null)
-  const input = useRef<HTMLInputElement>(null)
+export default function Assistant(){
+  const [turns,set]=useState<Turn[]>([])
+  const [draft,type]=useState('')
+  const [pending,busy]=useState(false)
+  const log=useRef<HTMLDivElement>(null)
+  const active=useRef<AbortController|null>(null)
+  const input=useRef<HTMLInputElement>(null)
+  const next=useRef(0)
+  const last=turns.at(-1)?.answer
   useEffect(()=>()=>active.current?.abort(),[])
   useEffect(()=>{
-    const p=log.current
-    if(p) p.scrollTop=p.scrollHeight
+    const p=log.current, item=p?.querySelector<HTMLElement>('article:last-of-type')
+    if(p && item)p.scrollTop=Math.min(p.scrollHeight-p.clientHeight,item.offsetTop-14)
   },[turns])
-  function clear() {
+  function clear(){
     active.current?.abort()
     active.current=null
     set([]); busy(false); type(''); input.current?.focus()
   }
-  async function send(question:string, choice?:number) {
+  async function send(question:string,choice?:number,resolved=resolveTurn(question,last)){
     question=question.trim()
-    if (!question || active.current) return
+    if(!question || active.current)return
     const controller=new AbortController()
     active.current=controller
-    const turn={question,choice}
+    const turn={id:++next.current,question,choice,resolved}
     const prior=turns.slice(-19)
-    set([...prior,turn]); busy(true); type('')
-    try {
-      const answer=await ask(turn,controller.signal)
-      if(!controller.signal.aborted) set([...prior,{...turn,answer}])
-    } catch {
-      if (!controller.signal.aborted) set([...prior,{...turn,error:true}])
-    } finally {
-      if (active.current===controller) { active.current=null; busy(false) }
+    set([...prior,turn]);busy(true);type('')
+    try{
+      const answer=await ask({question:resolved,choice},controller.signal)
+      if(!controller.signal.aborted)set([...prior,{...turn,answer}])
+    }catch{
+      if(!controller.signal.aborted)set([...prior,{...turn,error:true}])
+    }finally{
+      if(active.current===controller){active.current=null;busy(false)}
     }
   }
   return <div className="askGrid">
     <section className="box conversation" aria-label="CricketIQ conversation">
-      <div className="chatTitle"><MessageCircle size={20}/> <h2>Assistant</h2>
-        <button onClick={clear} disabled={!turns.length && !draft}><RotateCcw size={15}/>Clear</button></div>
+      <div className="chatTitle"><MessageCircle size={20}/><h2>Assistant</h2>
+        <button aria-label="Clear" onClick={clear}><Plus size={16}/>New chat</button></div>
       <div className="history" role="log" aria-live="polite" ref={log} tabIndex={0}>
         {!turns.length && <div className="welcome">
-          <img src="/mark.svg" alt=""/>
-          <h2>What would you like to know?</h2>
-          <p>Ask about one player or team at a time. Check the source behind each result.</p>
-          <button disabled={pending} onClick={()=>send(prompts[0])}>{prompts[0]} <ArrowUpRight size={16}/></button>
+          <img src="/mark.svg" alt=""/><h2>What would you like to explore?</h2>
+          <p>Ask in English or Roman Urdu. Try “Babar ne kitne runs banaye?”</p>
+          <div className="chatIdeas">{ideas.map(([Icon,title,q])=>
+            <button key={title} onClick={()=>send(q)}><Icon size={19}/>{title}<ArrowUpRight size={15}/></button>)}</div>
         </div>}
-        {turns.map(({question,choice,answer:a,error},i)=><article key={i}>
-          <div className="question">{question}{choice && ' · row '+choice}</div>
-          {a ? <div className="response">
-            <b><img src="/mark.svg" alt=""/>{labels[a.mode]}</b>
-            <p>{a.message}</p>
-            {a.stats && <NumberCard stats={a.stats}/>}
-            {a.citations.map(c=><details key={c.id} onToggle={e=>{
-              const p=log.current
-              if(p && e.currentTarget.open) p.scrollTop=p.scrollHeight
-            }}><summary><BookOpen size={14}/> {c.title}</summary>
-              <p>{c.text}</p>
-              <small>{c.publisher} · {c.dataset} · {c.season || 'No verified edition'} · reviewed {c.review_date}</small>
-              <small>{c.path} · {c.section} · line {c.line}</small>
-            </details>)}
-            {a.choices.map(x=><button className="pick" key={x.row} disabled={pending}
-              onClick={()=>send(question,x.row)}>{x.label} · {x.span} · {x.source} row {x.row}</button>)}
-          </div> : error ? <div role="alert">No reply. Check the API or rephrase your question. <button className="pick" disabled={pending} onClick={()=>send(question,choice)}>Retry</button></div>
-              : <p role="status">Checking the records…</p>}
+        {turns.map(({id,question,resolved,choice,answer,error})=><article key={id}>
+          <div className="question">{question}{choice && ' · row '+choice}
+            {resolved!==question && <small>Using · {resolved}</small>}</div>
+          {answer?<Reply a={answer} onPick={row=>send(question,row,resolved)} busy={pending}/>:
+            error?<div role="alert">Couldn’t verify that answer. Check the API and data files. <button className="pick" disabled={pending}
+              onClick={()=>send(question,choice,resolved)}>Retry</button></div>:
+            <p role="status" className="chatThinking"><i/><i/><i/>Checking the records…</p>}
         </article>)}
+        {last && <div className="chatChips">{suggestions(last).filter(q=>q!==turns.at(-1)?.resolved).map(q=>
+          <button key={q} onClick={()=>send(q)}>{q}</button>)}</div>}
       </div>
       <form onSubmit={e=>{e.preventDefault();void send(draft)}}>
         <div><input ref={input} aria-label="Ask CricketIQ" value={draft} maxLength={320}
-          placeholder="Ask about selected PSL records…" onChange={e=>type(e.target.value)}/>
+          placeholder="Ask about PSL records…" onChange={e=>type(e.target.value)}/>
           <button aria-label="Send question" disabled={pending||!draft.trim()}><ArrowUp size={20}/></button></div>
-        <small>Each question stands alone. Leaving this page clears the chat.</small>
+        <small>Follow-ups use the last answer. Leaving this page clears the chat.</small>
       </form>
     </section>
     <aside className="box suggestions">
       <h2>Try a question</h2>
-      {prompts.map(q=><button disabled={pending} key={q} onClick={()=>send(q)}>{q}<ArrowUpRight size={16}/></button>)}
-      <p>Player data covers reported spans. Use a calendar year with team totals. Official season rules are unavailable.</p>
+      {prompts.map(q=><button disabled={pending} key={q} onClick={()=>send(q,undefined,q)}>{q}<ArrowUpRight size={16}/></button>)}
+      <p>Statistics use selected Kaggle records. Forecasts use a separate Cricsheet snapshot. Official season rules are unavailable.</p>
     </aside>
   </div>
 }

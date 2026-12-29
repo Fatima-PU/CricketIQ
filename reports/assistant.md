@@ -41,3 +41,23 @@ The router supports a bounded question vocabulary and one metric per turn. Use t
 The earlier checks above used mocks or retrieval. A separate live test ran Ollama 0.40.26 with qwen2.5:0.5b on loopback in Linux, temperature zero and a context setting of 2048. The API accepted exact sentences for batting strike rate and the dash symbol. It returned the original retrieved evidence for the mixed Rashid Khan economy question, batting average and team run rate. All five responses passed the verbatim evidence check. Two used a live extract and three used fallback. This measures behavior on five development examples only. Player ambiguity and unsupported PSL 8 rules returned notices.
 
 For an optional repeat on a prepared computer with Ollama already running and the model available, set `$env:LLM_PROVIDER = 'ollama'` and `$env:LLM_MODEL = 'qwen2.5:0.5b'` in the API terminal before launching Uvicorn. The model weights and service are not bundled. Keep the default for offline retrieval without Ollama. Only reviewed text is displayed. Statistics remain separate.
+
+## Conversational extension · 29 December 2026
+
+The revised selector asks the same local Qwen model for numbered sentence bounds. Batting strike rate, Rashid Khan’s economy with definition, batting average, team run rate and the dash marker each returned local_extract. Each message appeared verbatim in its citation. Ambiguous Mohammad Irfan and missing PSL 8 rules returned notices. The previous text-copy trial above is retained for comparison. Five familiar prompts provide no general accuracy or Windows latency estimate.
+
+[Tool tests](../tests/test_conversation.py) compare seven ranking examples with the API, exercise comparison rows, check both orientations for all 28 team pairs and reject unsupported time filters and ambiguous inputs. [Browser checks](../scripts/browser_review.cjs) cover follow-ups and source changes. A separate Linux Chromium run at widths 320, 390, 768, 1120 and 1440 verified the player sequence, a reset, team history, forecasts, swap and rankings. Clipboard text was checked at 1440. [Screenshot](../docs/screenshots/chat.png).
+
+Short follow-ups use the last response in this tab. A mistaken reference can be corrected with a full name or New chat. English and common Roman Urdu patterns have limited coverage. The local language model cannot add missing tournament rules. The app handles unsupported requests with guidance where possible. See [demo steps](../docs/CHAT.md).
+
+## Windows demonstration
+
+On 29 December 2026 the team ran Ollama 0.40.26 with qwen2.5:0.5b. A standalone prompt produced a false claim that batting strike rate measures the percentage of deliveries hit on the ground. In the CricketIQ preview, retrieval supplied the reviewed definition and the local model selected evidence. The UI displayed “Local model · excerpt” for each question.
+
+| Question | Cited result | Reference |
+| --- | --- | --- |
+| What is batting strike rate? | Batter runs × 100 divided by balls faced | [Definitions](../docs/METRICS.md), line 45 |
+| Explain bowling economy and show Rashid Khan's economy. | Runs conceded × 6 divided by legal balls. The API returned 6.135135… for W02 row 18, displayed as 6.14 for 2021–2023. | [Definitions](../docs/METRICS.md), line 49 and /api/v1/stats |
+| How is batting average calculated? | Runs divided by dismissals | [Definitions](../docs/METRICS.md), line 46 |
+
+The ZIP check reported local_extract, 18 first-place hits and nine boundary checks. These are familiar prompts. A verbatim check prevents invented text from being displayed as evidence. It cannot establish that every retrieved passage is relevant or that the source is complete.
