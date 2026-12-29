@@ -93,3 +93,16 @@
   .chatMatrix tr:has(:nth-child(4)) :nth-child(2) {width:34%}
 }
 @media(min-width:900px) and (min-height:940px){.history{height:clamp(510px,54vh,570px)}}
+.archiveSelect { display:grid; grid-template-columns:1fr auto; gap:10px; align-items:center; border-bottom:1px solid var(--edge); padding-bottom:16px; margin-bottom:18px }
+.archiveSelect label { font-size:17px; color:var(--ink); font-weight:800; letter-spacing:-.5px }
+.archiveSelect select { font:inherit; font-size:13px; font-weight:700; color:#064b3b; background:#f2faf6; border:1px solid #badccf; border-radius:9px; padding:8px; min-height:37px }
+.archiveSelect div,.archiveSelect small { grid-column:1/-1 }
+.archiveSelect div { display:flex; flex-wrap:wrap; gap:6px }
+.archiveSelect small { margin:0; line-height:1.5 }
+.archiveSelect button { font-size:12px; width:auto; padding:6px 10px; background:#e9f6f0; border-radius:9px; color:#055443; border:1px solid transparent }
+.archiveSelect button:hover { background:#ddf7b7; border-color:#94c465 }
+.archiveAnswer { border:1px solid #c1e3d7; border-radius:12px; background:#f3fbf8; padding:13px 16px; margin:10px 0 }
+.archiveAnswer h3 { color:#084337; font-size:14px; font-weight:800; margin:0 0 5px }
+.archiveAnswer a { display:inline-block; color:#006451; font-weight:700; margin-top:9px; font-size:13px; text-decoration:underline; text-underline-offset:3px }
+.archiveAnswer small { margin-top:2px }
+@media(max-width:450px){.archiveSelect label{font-size:15px}.archiveSelect select{font-size:12px}.archiveAnswer{padding:11px}}

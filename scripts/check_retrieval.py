@@ -5,6 +5,16 @@ import json
 from backend.retrieval import Search
 
 EXPECTED = {
+    "PSL 8 standings on equal points": "psl8-equal",
+    "Who won the PSL 11 final?": "psl11-final",
+    "PSL 2024 player of the tournament": "psl9-award",
+    "PSL 8 ka final kis ne jeeta?": "psl8-final",
+    "PSL XI team sheets before the toss": "psl11-lineup",
+    "PSL IX playoff format": "psl9-playoffs",
+    "PSL 8 net run rate": "psl8-nrr",
+    "PSL 9 reserve day": "psl9-reserve",
+    "PSL 8 super overs": "psl8-super",
+    "PSL 11 league points": "psl11-points",
     "What is batting strike rate?": "strike",
     "Team run rate formula": "rate",
     "How is batting average calculated?": "average",
@@ -25,7 +35,9 @@ EXPECTED = {
     "Tied matches and missing winners": "ties",
 }
 LIMITS = {
-    "PSL 8 standings on equal points": "no_edition",
+    "PSL 10 standings on equal points": "no_edition",
+    "PSL 8 final in 2024": "no_edition",
+    "PSL 12 winner": "no_edition",
     "PSL 11 strike rate": "no_edition",
     "Bowling economy in 2023": "no_edition",
     "Who won the final?": "unsupported",
@@ -52,7 +64,7 @@ def evaluate(engine):
         limits += ok
         print("OK" if ok else "FAIL", query, "->", status)
     print(f"Top 1 {top1}/{len(EXPECTED)} | Top 3 {hits}/{len(EXPECTED)} | Limits {limits}/{len(LIMITS)}")
-    return hits == len(EXPECTED) and limits == len(LIMITS)
+    return top1 == hits == len(EXPECTED) and limits == len(LIMITS)
 
 
 def main():

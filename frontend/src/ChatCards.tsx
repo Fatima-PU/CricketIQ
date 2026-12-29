@@ -49,7 +49,7 @@ export function Reply({a,onPick,busy}:{a:Answer;onPick:(row:number)=>void;busy:b
   const [copied,set]=useState('')
   async function copy(){
     const answer=ref.current?.innerText??''
-    const refs=a.citations.map(c=>c.path+' · '+c.section+' · line '+c.line)
+    const refs=a.citations.map(c=>c.url?c.title+' · '+c.section+' · '+c.url:c.path+' · '+c.section+' · line '+c.line)
     try{
       await navigator.clipboard.writeText([answer,...refs].join('\n'))
       set('Copied')
@@ -63,12 +63,17 @@ export function Reply({a,onPick,busy}:{a:Answer;onPick:(row:number)=>void;busy:b
       </button>
     </b>
     <div ref={ref}>
-      <p>{a.message}</p>
+      {a.mode==='edition'?a.citations.map(c=><section key={c.id} className="archiveAnswer">
+        <h3>{c.title} · {Number(c.season?.slice(4))+2015}</h3>
+        <p>{c.text.split(' · ').slice(1).join(' · ')}</p>
+        <a href={c.url!} target="_blank" rel="noopener noreferrer">{c.publisher} ↗</a>
+        <small>{c.section} · {c.source_date}</small>
+      </section>):<p>{a.message}</p>}
       {a.stats && <NumberCard stats={a.stats}/>}
       {a.table && <Matrix t={a.table}/>}
       {a.forecast && <Odds f={a.forecast}/>}
     </div>
-    {a.citations.map(c=><details key={c.id} onToggle={e=>{
+    {a.mode!=='edition' && a.citations.map(c=><details key={c.id} onToggle={e=>{
       if(e.currentTarget.open)e.currentTarget.scrollIntoView({block:'nearest'})
     }}><summary><BookOpen size={14}/> {c.title}</summary>
       <p>{c.text}</p>

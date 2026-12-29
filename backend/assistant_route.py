@@ -75,9 +75,9 @@ can you could would my tell about got take took taken made make have has hit get
 def route(data, body):
     q = " ".join(body.question.lower().replace("’", "'").split())
     if re.search(r"\b(?:seasons?|editions?)\b|\bpsl[\s-]*(?:\d+|[ivx]+)\b", q):
-        return decline("The archive has no verified PSL editions. Try a calendar year for selected team innings.")
+        return decline("Try a final by PSL edition, or a calendar year for selected team innings.")
     if re.search(r"\b(?:ipl|world cup|international|rules?|standings|net run rate|toss|live|predict\w*|champions?|finals?|weather|salary|captain|age|born|birth\w*|points table|super over|odds|auction|playoffs?|forecast)\b", q):
-        return decline("That question is outside the selected PSL records. Official rules and forecasts are unavailable.")
+        return decline("That question is outside the selected PSL records. For rules, specify a supported edition. Predictions need two teams.")
     years = re.findall(r"\b\d{4}\b", q)
     if len(years) > 1:
         return ask("Choose one calendar year.")

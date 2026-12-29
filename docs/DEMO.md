@@ -1,6 +1,6 @@
 # CricketIQ | Classroom walkthrough
 
-For the newer assistant, start with the [chat preview and exercises](CHAT.md) on port 8766. The instructions below reproduce the earlier prediction demo.
+For the current assistant use the [PSL archive walkthrough](PSL.md) and the installed launcher on port 8765. The instructions below reproduce the earlier prediction demo.
 
 ## Quick start on the prepared laptop
 
@@ -21,7 +21,7 @@ Both presenters should be able to explain every step. This is a rehearsal plan, 
 2. **Fatima · 0:50–1:45.** On Overview choose Highest totals, 2023, Multan Sultans and Rawalpindi. “Teen innings ke runs 262 + 244 + 205 hain. Balls 120 + 115 + 120 hain. 711 ko 6 se multiply karke 355 par divide karein to 12.02 aata hai.” Add Quetta as opponent and verify 13.10. Show the match and a player comparison.
 3. **Sana · 1:45–2:45.** “Prediction ke liye sir ki clarification ke baad humne Cricsheet ka alag match record liya. 357 mein teen no-results thay. Chaar ties ka recorded winner mila, is liye 354 matches use huay. Toss aur current score input mein nahi hain.” Open Prediction. Swap the teams and show Multan retaining 68.8%.
 4. **Sana · 2:45–3:45.** “Pehle 246 games training aur 32 validation ke liye thay. Model ko 278 par dobara fit kar ke last 76 pe evaluate kiya. Forest 38 sahi kar saka aur simple baseline ne 44. Is liye hum isay educational estimate kehte hain.” Explain how previous games feed history.
-5. **Both · 3:45–5:00.** Ask the assistant to explain Rashid Khan’s bowling economy, expand the source and show the 6.14 statistic. Ask about Mohammad Irfan and explain the two rows. Explain how edition questions trigger a coverage notice. Show the model card and tests. Each member should practise a filter change and a metric test independently.
+5. **Both · 3:45–5:00.** Ask the assistant to explain Rashid Khan’s bowling economy, expand the source and show the 6.14 statistic. Ask about Mohammad Irfan and explain the two rows. Ask for PSL 8 equal points and then try the same question for PSL 10. Explain the coverage boundary. Show the model card and tests. Each member should practise a filter change and a metric test independently.
 
 ## Optional source update after rehearsal
 

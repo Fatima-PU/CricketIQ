@@ -1,6 +1,6 @@
 # CricketIQ student guide
 
-For the final demonstration, start with the [current setup](README.md#set-up-a-fresh-checkout), [project report](reports/project_report.md), [coverage matrix](reports/coverage.md) and [viva guide](docs/VIVA.md). Use the [local demo](README.md#run-the-react-overview). Try [Prediction](docs/MODEL_CARD.md) and swap the team selections. Public deployment is unverified.
+For the final demonstration, start with the [current setup](README.md#set-up-a-fresh-checkout), [project report](reports/project_report.md), [coverage matrix](reports/coverage.md) and [viva guide](docs/VIVA.md). Use the [local demo](README.md#run-the-react-overview). For the current assistant, follow the [index rebuild and archive rehearsal](docs/PSL.md). Try [Prediction](docs/MODEL_CARD.md) and swap the team selections. Public deployment is unverified.
 
 The earlier exercises below document the development sequence. Branch names and file counts in those exercises refer to earlier reviews. Stay on the current checkout for the final demonstration. Use [the board](docs/STATUS.md) for current status.
 

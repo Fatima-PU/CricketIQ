@@ -20,6 +20,28 @@ async function review(page) {
   }
   await page.goto('http://127.0.0.1:5173/')
   await see('.cards','47,997')
+  const wickets = page.locator('.card').filter({hasText:'Wickets lost'})
+  await wickets.getByText('1,428',{exact:true}).waitFor()
+  await wickets.getByText('Partial · 228/300 innings',{exact:true}).waitFor()
+  const gap = await page.locator('.panels').evaluate(el => {
+    const end = el.getBoundingClientRect().bottom
+    // A tall viewport can extend past the end of the dashboard.
+    return {
+      padding: el.closest('main').getBoundingClientRect().bottom - end,
+      overflow: document.documentElement.scrollHeight - Math.max(innerHeight, scrollY + end + 48),
+    }
+  })
+  assert(Math.abs(gap.padding-48) < 1 && Math.abs(gap.overflow) < 1, 'Check overview end spacing')
+  console.log('PASS reported wicket subtotal and 48px bottom spacing')
+  assert.equal(await page.locator('main footer').count(),0)
+  await click('Data guide')
+  await see('dialog[open]','Data source · v1')
+  await see('dialog[open]','Calendar years are incomplete')
+  const source = role('link','Muhammad Khalid, Kaggle')
+  assert.equal(await source.getAttribute('href'),'https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets')
+  await click('Close guide')
+  assert.equal(await page.locator('dialog[open]').count(),0)
+  console.log('PASS Data guide source, version and coverage')
   await select('Score list','Highest totals')
   await select('Batting team','Multan Sultans')
   await select('Venue','Rawalpindi')
@@ -30,7 +52,10 @@ async function review(page) {
       await exact('.cards',rate)
       await exact('.cards',String(runs))
       await see('.cards',balls+' legal balls')
-      await see('footer','v1')
+      if(year===2023) {
+        await wickets.getByText('14',{exact:true}).waitFor()
+        await wickets.getByText('All 3 innings',{exact:true}).waitFor()
+      }
     } else {
       await role('heading','No listed innings').waitFor()
       assert.equal(await page.locator('.cards').count(),0)
@@ -73,6 +98,7 @@ async function review(page) {
   assert.equal(await text('.fcduo strong'),'31.2%')
   await fits()
   await click('Assistant')
+  assert.equal(await page.locator('main footer').count(),0)
   for (const [year,rate,runs,balls] of cases) {
     await ask('Multan Sultans run rate in Rawalpindi '+year+' T01')
     await exact('.answerStat',rate || 'No listed records')
@@ -95,7 +121,17 @@ async function review(page) {
   await page.locator('button.pick').filter({hasText:'row 48'}).click()
   await exact('.answerStat','22')
   await click('PSL 8 standings on equal points')
-  await see('.response','no verified PSL editions')
+  await see('.archiveAnswer','compare wins first')
+  await see('.archiveAnswer','16.10.2')
+  await ask('And PSL 10?')
+  await see('.response','No reviewed rule')
+  await click('Season recap')
+  await see('.archiveAnswer','Ihsanullah')
+  await see('.archiveAnswer','Shaheen Shah Afridi')
+  await ask('What about 2026?')
+  await see('.archiveAnswer','Hyderabad Kingsmen')
+  await see('.archiveAnswer','Sufyan Moqim')
+  console.log('PASS Season recap, award, year follow-up and rule isolation')
   await fits()
   await click('Clear')
   await ask('Babar ne kitne runs banaye?')

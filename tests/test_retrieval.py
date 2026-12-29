@@ -25,10 +25,14 @@ def test_repeatable_rebuild_and_metadata(tmp_path, engine):
     rebuilt.build(tmp_path)
     assert rebuilt.artifacts() == engine.artifacts()
     manifest = json.loads((tmp_path / "manifest.json").read_bytes())
-    assert manifest["count"] == len({d["id"] for d in manifest["passages"]}) == 19
+    assert manifest["count"] == len({d["id"] for d in manifest["passages"]}) == 59
     assert manifest["dimensions"] == rebuilt.index.d
     for doc, meta in zip(rebuilt.docs, manifest["passages"], strict=True):
         assert meta == dict(id=doc.id, **doc.metadata)
+        if meta["season"]:
+            assert meta["dataset"] == "PSL archive" and meta["path"] == "knowledge/editions.json"
+            assert meta["url"].startswith("https://") and meta["source_date"] and meta["section"]
+            continue
         assert meta["season"] is None and meta["dataset"] == "v1"
         assert meta["section"] and meta["line"] and meta["path"] in rag.SOURCES
 

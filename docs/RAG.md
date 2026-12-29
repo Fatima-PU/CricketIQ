@@ -1,5 +1,7 @@
 # Local evidence search
 
+**Current index.** See [Step 19](PSL.md) for the 59 passages, 447 dimensions, edition-aware search and 28 questions plus 11 boundaries. Rebuild before use. The rest of this page records the original Step 12 development run, including its former refusals.
+
 **Step 12 · Partial coverage.** This is a retrieval check for R6. No chat endpoint, model answer, or statistical calculation is produced. The only permitted dataset is Muhammad Khalid's Pakistan Super League Datasets, as recorded in [the project source record](DATA_SOURCE.md). The approved source is identified by the SHA-256 in [the archive manifest](dataset_manifest.json). The source record documents CC BY 4.0 and credits ESPNcricinfo. CricketIQ wrote the summaries and adapted the field descriptions. Original CSVs, third-party documents and links listed as future leads are excluded from the index.
 
 ## Evidence inventory

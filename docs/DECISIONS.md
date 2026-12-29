@@ -207,3 +207,11 @@ The browser expands supported follow-ups from one prior answer and shows the res
 ## 29 December 2026 · Local demonstration
 
 Use an explicit --ollama switch for a one-process classroom demo. Build current source in a temporary directory and restrict the app to loopback. A strict check requires the expected cited formulas and a separately validated numeric result. The normal app still permits retrieval fallback. Model settings remain local to the launched process.
+
+## 29 December 2026 · Edition-specific evidence
+
+Use project-authored factual summaries linked to PCB and HBL PSL for the R6 document requirement. Kaggle remains the analytics source and Cricsheet remains the forecast input. No new records enter either pipeline. Require exact edition and topic metadata after search. Show the complete note for rules and separate citations for the final and tournament award. Withhold missing or conflicting details. Review external publication separately. See [scope and tests](PSL.md).
+
+## Overview · Wickets and coverage
+
+The strict team metric remains unavailable when any selected count is missing. The overview also returns a subtotal for explicitly reported wickets. Display that number with a partial label and the reporting sample size. A zero requires a reported count. All-missing selections show a dash. Keep the attribution, version and interpretation in Data guide.

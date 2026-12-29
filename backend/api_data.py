@@ -81,9 +81,12 @@ def overview(snapshot: Snapshot, source: str, filters: Filters) -> Overview:
     """Select once and apply the same three calculations as backend.analytics.query."""
     rows = select_rows(snapshot.tables, source, filters)
     records = rows.to_dict("records")
+    # Use the same filtered scores and metric rules for the separately labelled subtotal.
+    reported = rows.loc[rows.wickets_lost.notna(), ["wickets_lost"]].to_dict("records")
     return Overview(data_version=VERSION, source=source, scope=f"{SOURCES[source]}. {SCOPE}",
                     filters=filters.active(), selected_innings=len(records),
                     candidate_fixtures=rows.fixture_key.nunique(),
                     team_runs=calculate("team_runs", records),
                     team_run_rate=calculate("team_run_rate", records),
-                    team_wickets_lost=calculate("team_wickets_lost", records))
+                    team_wickets_lost=calculate("team_wickets_lost", records),
+                    reported_wickets_lost=calculate("team_wickets_lost", reported)["value"])

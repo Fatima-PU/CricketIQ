@@ -65,6 +65,13 @@ class TestAPI(unittest.TestCase):
         self.assertEqual((wickets["value"], wickets["reason"], wickets["usable_rows"]),
                          (None, "missing_input", 2))
 
+    def test_reported_wickets_follow_filters_and_keep_unknowns_separate(self):
+        for query, subtotal in [("", 3), ("?source=T01", 3), ("?source=T02", None),
+                                ("?year=2023", 0), ("?source=T02&year=2023", None)]:
+            reply = self.client.get(OVERVIEW + query).raise_for_status().json()
+            self.assertEqual(reply["reported_wickets_lost"], subtotal, query)
+        self.assertIsNone(self.client.get(OVERVIEW).json()["team_wickets_lost"]["value"])
+
     def test_direction_and_aliases(self):
         data = self.client.get(OVERVIEW, params=dict(team="Islamabad", opponent="v Kings",
                                                      year=2022, venue="Lahore")).json()
@@ -178,8 +185,16 @@ class TestAssignedAPI(unittest.TestCase):
         data = self.client.get(OVERVIEW).json()
         self.assertEqual((data["selected_innings"], data["candidate_fixtures"]), (300, 219))
         missing = data["team_wickets_lost"]
+        self.assertEqual(data["reported_wickets_lost"], 1428)
+        self.assertIsNone(missing["value"])
         self.assertEqual(missing["usable_rows"], 228)
         self.assertEqual(missing["reason"], "missing_input")
+
+    def test_wicket_subtotals_for_each_list(self):
+        for source, total in [("T01", 494), ("T02", 934)]:
+            reply = self.client.get(OVERVIEW, params={"source": source}).raise_for_status().json()
+            self.assertEqual(reply["reported_wickets_lost"], total)
+            self.assertIsNone(reply["team_wickets_lost"]["value"])
 
     def test_corrupt_processed_csv_is_unavailable(self):
         with TemporaryDirectory() as tmp:

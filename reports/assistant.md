@@ -1,5 +1,7 @@
 # CricketIQ assistant evaluation
 
+**Step 19.** [Season-aware retrieval](../docs/PSL.md) adds 40 original notes about finals, awards and selected rules. The first result matched 28/28 development prompts and 11/11 coverage checks passed. The earlier evaluations below describe previous versions. The assistant displays full season notes without asking Qwen to shorten them. See the [two-source recap](../docs/screenshots/editions.png).
+
 **Step 13 · Partial.** The local API and React view can present citations and verified statistics for the assigned v1 archive. The default document response is an excerpt. No live language model was available for this evaluation. The archive has no official edition rules or complete season histories. The later live extraction results appear at the end of this report.
 
 ## How one question is handled

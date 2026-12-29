@@ -62,7 +62,7 @@ See the [independent calculation](METRICS.md#reproduce-one-result). A pooled rat
 - Health and filter options take no parameters. The rules below describe the overview. Each name may appear once. Combine filters with AND. `source` defaults to `team_innings`, the two lists combined. Choose `T01` for highest totals or `T02` for lowest totals.
 - `team` selects the batting side and `opponent` selects the other side. Use the full names from the filters route. The [shared filters](../backend/filters.py) resolve known aliases to canonical names and reject identical sides. `venue` must match the ground label. `year` is a four-digit calendar year present in either team list.
 - The response echoes `source` and the applied `filters`. Candidate fixtures are distinct date, ground and team-pair keys among selected innings. A key can have one or two batting records. Full match counts, season totals and toss decisions remain unavailable.
-- With both lists and no filters, 300 rows represent 219 candidate keys. Only 228 scores include a wicket count. The aggregate `team_wickets_lost.value` stays null with `missing_input` and `usable_rows` of 228. A recorded zero is valid. A rate with a zero denominator has reason `zero_denominator` under the shared metric rules.
+- With both lists and no filters, 300 rows represent 219 candidate keys. Only 228 scores include a wicket count. The aggregate `team_wickets_lost.value` stays null with `missing_input` and `usable_rows` of 228. The separate overview field `reported_wickets_lost` sums only explicit counts in the current filters. It returns 1,428 for both lists, 494 for T01 and 934 for T02 with no other filters. If no counts are reported it returns null. A recorded zero is valid. A rate with a zero denominator has reason `zero_denominator` under the shared metric rules.
 
 ## Explore the lists
 
@@ -168,3 +168,7 @@ The [extended tests](../tests/test_api_explorer.py) cover comparisons, search, p
 ## Predict a hypothetical next meeting
 
 `POST /api/v1/predict` accepts only `{"first":"Multan Sultans","second":"Quetta Gladiators"}`. Exact names come from the [reviewed list](../backend/prematch.py). The reply includes both teams and probabilities, history, dates, test results, importance and snapshot version. The scenario is fixed to 4 May 2026. Unsupported teams, duplicate names, query strings, custom dates and extra fields such as toss or scores return 422. An absent or mismatched model returns 503. The API reads `DATA_DIR/forecast/forest.json` once at startup. Restart after restoring it. See [the model card](MODEL_CARD.md).
+
+## Edition answers
+
+Send `{"question":"PSL 8 standings on equal points"}` to `POST /api/v1/assistant`. A supported reply sets `route=document` and `mode=edition`. Each citation includes season, topic, publisher, source_date, section, url and the line in [the catalogue](../knowledge/editions.json). A recap has two citations. Unsupported rules or conflicting dates return a notice without citations. A damaged catalogue or stale index returns HTTP 503 for a supported request. A browser follow-up such as “And PSL 10?” is resolved before sending. See [coverage](PSL.md).

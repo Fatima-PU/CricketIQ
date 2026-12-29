@@ -11,10 +11,14 @@ function Stumps() {
 function Cards({data}: {data: Data}) {
   const {summary:s,ranking} = data
   const wickets = s.team_wickets_lost
+  const partial = wickets.usable_rows > 0 && wickets.usable_rows < wickets.rows
+  const wicketNote = wickets.usable_rows === 0 ? 'No counts reported'
+    : partial ? `Partial · ${number(wickets.usable_rows)}/${number(wickets.rows)} innings`
+    : wickets.rows === 1 ? '1 innings reported' : `All ${number(wickets.rows)} innings`
   const cards = [
     ['Total runs',number(s.team_runs.value),number(s.selected_innings)+' listed innings',ChartNoAxesCombined],
     ['Run rate (RPO)',rate(s.team_run_rate.value),number(s.team_run_rate.denominator)+' legal balls',Gauge],
-    ['Wickets lost',number(wickets.value),number(wickets.usable_rows)+' of '+number(wickets.rows)+' reported',Stumps],
+    ['Wickets lost',number(partial ? s.reported_wickets_lost : wickets.value),wicketNote,Stumps],
     ['Fixtures',number(s.candidate_fixtures),'Provisional matches',Flag],
     ['Teams',number(ranking.length),'Batting sides',Shield],
   ] as const
