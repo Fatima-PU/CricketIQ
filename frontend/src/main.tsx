@@ -28,7 +28,7 @@ function Guide({version}: {version?: string}) {
       <h2 id="guide-title">How to read these numbers</h2>
       <dl>
         <dt>Data source{version && ' · '+version}</dt>
-        <dd><a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noopener noreferrer">Muhammad Khalid, Kaggle</a></dd>
+        <dd><a href="https://www.kaggle.com/datasets/muhammadkhalid/pakistan-super-league-datasets" target="_blank" rel="noopener noreferrer">Muhammad Khalid, Kaggle</a> · ESPNcricinfo · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. CricketIQ cleans the fields, links provisional fixtures and calculates rates.</dd>
         <dt>Coverage</dt><dd>The score lists cover selected innings. Calendar years are incomplete, and player records can span different periods.</dd>
         <dt>Prediction</dt><dd>Forecasts on the Prediction page and in chat use PSL matches from 2016 through 3 May 2026. Data from <a href="https://cricsheet.org/downloads/">Cricsheet</a> (<a href="https://opendatacommons.org/licenses/by/1-0/">ODC-By 1.0</a>).</dd>
         <dt>PSL archive</dt><dd>PCB and PSL sources cover finals and awards for PSL 1–11 and selected rules for PSL 8, 9 and 11.</dd>

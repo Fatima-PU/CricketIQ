@@ -215,3 +215,7 @@ Use project-authored factual summaries linked to PCB and HBL PSL for the R6 docu
 ## Overview · Wickets and coverage
 
 The strict team metric remains unavailable when any selected count is missing. The overview also returns a subtotal for explicitly reported wickets. Display that number with a partial label and the reporting sample size. A zero requires a reported count. All-missing selections show a dash. Keep the attribution, version and interpretation in Data guide.
+
+## 30 December 2026 · Public delivery for R7
+
+Use one optional web image for React and FastAPI. A single origin avoids an additional CORS allowlist and a second service. The owner supplies a checked runtime file and its digest outside Git. Keep the existing local API and Ollama demonstration. The hosted assistant uses retrieval and the same structured tools. The [deployment instructions](PUBLIC.md) explain limits, licensing checks and rollback. A local pass does not establish public availability.

@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**29 December 2026 · Step 19 · Edition retrieval verified on Linux and Windows · Docker Desktop passed**
+**30 December 2026 · Combined web service tested locally · Public URL pending**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -360,8 +360,10 @@ The team rebuilt the local index from 59 passages in 447 dimensions. Retrieval m
 
 The Kaggle credit and coverage notes now appear in Data guide. The overview distinguishes partial wicket counts from complete totals. Its default card shows 1,428 wickets from 228 reporting innings. Missing scores do not contribute a zero. Using a negative top margin for the header overlap leaves 48 CSS pixels of bottom padding. The updated Linux build passed 279 Python tests, nine subtests, 30 frontend tests and the contract check. Chromium verified both lists, each list alone and the end spacing at five widths. Recheck this follow-up on Windows before committing.
 
+### Step 20 · Public deployment preparation
+
+Windows main and origin/main matched PR 17 at 17b59ee. The classroom build passed the local Qwen, archive and forecast checks. The separate combined service on Linux passed 283 Python tests, nine subtests, 31 frontend tests, type checking, the API contract, 28 retrieval hits and 11 boundary checks. The isolated runtime served React and real API calls on one loopback port with only the selected runtime inputs. Chromium checked all seven views. No Docker daemon was available in that Linux environment.
+
 ## Handover
 
-Review the 43 changed paths and staged diff before committing. Confirm that official source links open on the presentation machine. After review and merge, verify the updated main branch.
-
-Review the report and attribution against personal work. Verify instructor access, review the changed paths and rehearse the [individual demo](VIVA.md). Retain the source, tests, evidence and Git history. Keep credentials, complete tables, generated indexes and builds local. No submission, release or assessment is recorded by this step.
+Run the [combined Docker rehearsal](PUBLIC.md) on Windows. Confirm permissions, billing limits and instructor access. Verify the public dashboard from a separate device and record the actual URL and revision. The public deployment requirement remains open until that succeeds.

@@ -48,3 +48,6 @@ test-results/
 Thumbs.db
 .vscode/
 .idea/
+
+# Runtime upload for the combined web service
+cricketiq.txt

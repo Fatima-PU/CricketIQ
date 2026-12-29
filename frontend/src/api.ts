@@ -7,6 +7,7 @@ export type Data = Awaited<ReturnType<typeof dashboard>>
 export type Options = FiltersResponse
 
 export function address(base: string, path: string, params: Record<string, string | number | null | undefined>) {
+  if (base === 'same-origin') base = window.location.origin
   const url = new URL(base.replace(/\/+$/, '') + path)
   if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password || url.hash || url.search) {
     throw new Error('Check the public API address.')
