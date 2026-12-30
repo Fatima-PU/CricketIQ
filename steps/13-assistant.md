@@ -4,7 +4,7 @@ Rules ka jawab documents se, exact runs API se aur mixed sawal dono se aayega. A
 
 **Aap ka kaam** — Teen sawal try karein. PSL 8 mein points barabar hon to kya hota tha? Selected season mein verified player ke kitne runs thay? Strike rate kya hai aur isi player ka kitna tha?
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 13 | Citations wala chatbot

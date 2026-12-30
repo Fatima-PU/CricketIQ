@@ -4,7 +4,7 @@ Error aaye to poora project dobara banwane se pehle asal wajah dhoondein.
 
 **Aap ka kaam** — Fail hone wali command aur redacted error saath paste karein. Token ya private key kabhi share na karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | FIX | Error ko isolate karein

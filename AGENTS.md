@@ -1,10 +1,10 @@
-# CricketIQ | Codex project instructions
+# CricketIQ | Project instructions
 
 Individual Introduction to Data Science coursework in the Data Science-Fama project. The student is building a PSL dashboard, a pre-match forecast and a grounded cricket assistant in small steps.
 
 ## How to start a task
 
-Read this file and the current task board before editing. The student may paste a full prompt or name one step. If given a number such as Step 02, read the matching steps/02-*.md file and execute its “Codex prompt” section only. The surrounding text describes what the student will do and verify. Do not proceed automatically to other steps.
+Read this file and the current task board before editing. The student may paste a full prompt or name one step. If given a number such as Step 02, read the matching steps/02-*.md file and execute its “Task instructions” section only. The surrounding text describes what the student will do and verify. Do not proceed automatically to other steps.
 
 - For Step 00, REVIEW and RESUME, use read-only checks. Do not run setup, write files, change Git state or update the board. For VIVA ask one question at a time and wait for the student's answer.
 - Distinguish the current execution environment from the student's laptop. Report tools, files and results for the environment actually inspected. If a local Kaggle download is absent in a remote task, explain what is missing there.

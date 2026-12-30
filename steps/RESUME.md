@@ -1,10 +1,10 @@
 # RESUME · Nayi chat se continue
 
-Jab Codex ki nayi chat kholein to saved files se context wapas lein.
+Kaam dobara shuru karte waqt saved files se pichli progress check karein.
 
 **Aap ka kaam** — Current step ya last completed check yaad ho to prompt ke saath likhein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | RESUME | Nayi chat se continue

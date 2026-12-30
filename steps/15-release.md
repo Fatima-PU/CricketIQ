@@ -4,7 +4,7 @@ GitHub ki history shuru se banti rahegi. Is step mein release ki tayari aur host
 
 **Aap ka kaam** — Repo ki visibility instructor ki requirement se match karein. Publish karne se pehle staged files, dataset permissions, provider costs aur environment variables review karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 15 | GitHub aur deployment

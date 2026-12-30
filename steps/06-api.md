@@ -4,7 +4,7 @@ React jab season select karega to backend sirf us scope ke numbers return karega
 
 **Aap ka kaam** — API ki interactive docs se reference query run karein. Usi query ko season change karke phir run karein. Dono responses mein filters dekhein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 06 | FastAPI se live numbers

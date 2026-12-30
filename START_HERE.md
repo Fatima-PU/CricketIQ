@@ -6,7 +6,7 @@ The earlier exercises below document the development sequence. Branch names and 
 
 ## Open the right workspace
 
-Select the local CricketIQ folder containing `AGENTS.md`, `requirements.txt` and `docs/` in Codex. For a new chat, ask Codex to read [the project instructions](AGENTS.md) and follow [RESUME](steps/RESUME.md) in read-only mode. Local files and tools can differ from those in a cloud workspace.
+Select the local CricketIQ folder containing `AGENTS.md`, `requirements.txt` and `docs/` in your editor. When resuming work, read [the project instructions](AGENTS.md) and follow [RESUME](steps/RESUME.md) in read-only mode. Local files and tools can differ from those in a cloud workspace.
 
 ## Inspect the local dataset
 

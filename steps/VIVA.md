@@ -1,10 +1,10 @@
 # VIVA · Meri viva practice
 
-Code samajhne ke liye Codex se sawal ek ek karke karwayen.
+Code samajhne ke liye ek waqt mein ek sawaal ki practice karein.
 
 **Aap ka kaam** — Jawab pehle khud den. Phir relevant function dekh kar gap samjhein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | VIVA | Meri viva practice

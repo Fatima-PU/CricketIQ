@@ -4,7 +4,7 @@ Pehle sirf ek screen ko end to end chalayenge. Season change karein to KPI aur c
 
 **Aap ka kaam** — Backend aur frontend alag terminals mein chalayen. Browser Network tab mein season badalne par request aur response dekhein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 07 | React overview aur filters

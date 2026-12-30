@@ -4,7 +4,7 @@ Ab poori app ko clean environment mein chalana hai. Is se pata chalega ke projec
 
 **Aap ka kaam** — Kisi fresh directory mein README se setup repeat karein. Docker available ho to container ka health aur aik actual data route bhi check karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 14 | Integration tests aur Docker

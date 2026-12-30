@@ -4,7 +4,7 @@ Final report mein apne results explain karne hain. Aap aik number ko raw data se
 
 **Aap ka kaam** — Apna naam aur roll number khud enter karein. Report ke har number ko actual output se match karein. Aik filter aur aik test khud change karne ki practice karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 16 | Report aur individual viva

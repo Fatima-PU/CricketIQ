@@ -4,7 +4,7 @@ Prediction ka waqt toss se pehle rakha hai. Match ke baad ki koi information fea
 
 **Aap ka kaam** — Aik match chunein aur us se pehle ke results khud gin lein. Phir us match ka result test copy mein change karwa kar usi match ke inputs compare karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 09 | Prediction se pehle ka data
