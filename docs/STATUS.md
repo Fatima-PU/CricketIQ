@@ -1,6 +1,6 @@
 # CricketIQ task board
 
-**30 December 2026 · Combined web service tested locally · Public URL pending**
+**30 December 2026 · Railway deployment verified · Submission materials prepared**
 
 The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../reports/data_audit.md) is verified. The [dictionary](DATA_DICTIONARY.md) and [cleaning report](../reports/cleaning.md) cover all 12 tables. The [metric definitions](METRICS.md) describe the supported selections and remaining limits.
 
@@ -57,14 +57,17 @@ The [assigned archive](DATA_SOURCE.md) is set up. The [consolidated audit](../re
 | 14 | [Integration tests and Docker](../steps/14-qa-docker.md) | feature/testing-docker | VERIFIED for supported workflows | [Host integration, browser and Docker evidence](../reports/testing.md). Forecast reversal verified separately after PR 13. |
 | 14.1–14.2 | Host integration | feature/testing-docker | VERIFIED | Windows and Linux tests passed. The browser review used Linux. |
 | 14.3–14.4 | Docker Desktop and API container | feature/testing-docker | VERIFIED | Linux engine, build, health, overview, assistant and citation passed on Windows. |
-| 15 | [Release and deployment](../steps/15-release.md) | feature/release | PARTIAL | [Readiness review](DEPLOYMENT.md). No hosted URL verified. |
+| 15 | [Release and deployment](../steps/15-release.md) | feature/release | VERIFIED | [Combined Railway service](PUBLIC.md) checked on 30 December. |
 | 15.1 | Merge and branch | feature/release | VERIFIED | PR 11 merged at `d874acb`. Clean branch and Windows type check confirmed. |
 | 15.2 | Release checks | feature/release | Reviewed locally | History screen and focused Windows tests passed during preparation. Visibility and account limits remain unverified. |
-| 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. No hosted URL. |
-| 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | IN REVIEW | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
-| 17 | Prediction integration | feature/psl-prediction | VERIFIED locally | [Windows reproduction and Docker](../reports/testing.md#windows-prediction-verification). No public hosting verified. |
+| 15.3–15.8 | Release review merge | feature/release | VERIFIED locally | PR 12 merged at `88fd581`. The earlier review covered local execution. |
+| 16 | [Report and individual evaluation](../steps/16-report.md) | feature/report | DOCUMENTED | [Report](../reports/project_report.md), [coverage](../reports/coverage.md) and [viva](VIVA.md). Individual assessment pending. |
+| 17 | Prediction integration | feature/psl-prediction | VERIFIED locally | [Windows reproduction and Docker](../reports/testing.md#windows-prediction-verification). See Step 20 for the public API check. |
 | 18 | [Conversational assistant](CHAT.md) | feature/advanced-assistant | Local pass | Windows host, Docker probe and three local model excerpts verified. PR 15 merged at b9ca78a. |
 | 19 | [PSL archive](PSL.md) | feature/psl-knowledge | Local pass | 11 final recaps and awards, selected rules for 8, 9 and 11. [Windows verification](../reports/testing.md#step-19--windows-verification). |
+| 20 | Public deployment | feature/public-deployment | VERIFIED | [Hosted checks](PUBLIC.md) and real API responses. |
+| 21 | University welcome page | feature/welcome-page | VERIFIED | [PR #19](https://github.com/Fatima-PU/CricketIQ/pull/19), [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50), desktop and phone entry. |
+| 22 | Final evidence | Documentation | PREPARED | [Results](../reports/testing.md#final-review), [report](../reports/project_report.md) and [individual rehearsal](VIVA.md). |
 
 ## Evidence log
 
@@ -364,10 +367,8 @@ The Kaggle credit and coverage notes now appear in Data guide. The overview dist
 
 Windows main and origin/main matched PR 17 at 17b59ee. The classroom build passed the local Qwen, archive and forecast checks. The separate combined service on Linux passed 283 Python tests, nine subtests, 31 frontend tests, type checking, the API contract, 28 retrieval hits and 11 boundary checks. The isolated runtime served React and real API calls on one loopback port with only the selected runtime inputs. Chromium checked all seven views. No Docker daemon was available in that Linux environment.
 
-## Handover
+## Final review on 30 December 2026
 
-Run the [combined Docker rehearsal](PUBLIC.md) on Windows. Confirm permissions, billing limits and instructor access. Verify the public dashboard from a separate device and record the actual URL and revision. The public deployment requirement remains open until that succeeds.
+[Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome). GitHub main showed [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50) after [PR #19](https://github.com/Fatima-PU/CricketIQ/pull/19). The public application served the new cover and public API checks passed. The [evidence matrix](../reports/coverage.md) distinguishes source limitations from implementation results. The [latest screenshots](../reports/coverage.md#screen-evidence) use the locally reproduced production build with actual project data.
 
-## R3 and R7 · Project welcome page
-
-The welcome page, Explore Dashboard and logo return are implemented for local review. TypeScript, 31 frontend tests and the production build passed in the review workspace. Chromium navigation checks used captured responses from the hosted Overview API. See `scripts/browser_review.cjs` for the prepared local environment. Next, review the cover on the presentation laptop before merging. This change has not been deployed.
+The earlier dated notes describe the state at each review. Fatima and Sana still need to rehearse their own changes and confirm their individual contributions. Course submission and assessment are separate from this technical review.

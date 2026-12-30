@@ -1,9 +1,12 @@
 # CricketIQ | What selected PSL records can tell us
 
-Introduction to Data Science · Team project · 29 December 2026
+University of the Punjab · MS Data Science · Fall 2026<br>
+DS-522 · Tools and Techniques in Data Science · 30 December 2026
 <br>Instructor · Dr. Muhammad Nadeem Majeed
 
-**Project team** · Fatima Ali · Sana Ahmed
+**Project team** · Fatima Ali (MSDSF26A002) · Sana Ahmed (MSDSF26M023)
+
+[Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome) · [GitHub](https://github.com/Fatima-PU/CricketIQ) · [Testing](testing.md#final-review) · [Coverage](coverage.md)
 
 ## 1. Question and data
 
@@ -44,7 +47,7 @@ Row 5 represents 19 complete overs plus one ball. Pooling counts gives **6 × (2
 
 **Two datasets answer different questions.** Kaggle's 300 selected team innings form 219 candidate fixtures. We can identify 215 provisional winners, with four unresolved ties. Only 81 candidates have two scores and both scores can be missing from the lists. Even dropping score columns would leave selection bias. We excluded these candidates from model training.
 
-With the instructor's permission to use another sports source, we used [Cricsheet PSL match JSON](https://cricsheet.org/downloads/psl_json.zip) exclusively for prediction. Among 357 distinct matches from 2016 to 2026, 350 have a direct winner and four have a recorded tie-break winner. We excluded three no-results. Each eligible match contributes one observation.
+After the instructor shared permission to use other sports data, we used [Cricsheet PSL match JSON](https://cricsheet.org/downloads/psl_json.zip) exclusively for prediction. Among 357 distinct matches from 2016 to 2026, 350 have a direct winner and four have a recorded tie-break winner. We excluded three no-results. Each eligible match contributes one observation.
 
 **Design.** Alphabetical team A winning is the positive class. We took differences in smoothed win rates overall, over five and ten games and against each other, plus game count and current win streak. The [shared feature function](../backend/prematch.py) uses earlier dates only. Toss, final scores and season aggregates are excluded.
 
@@ -71,7 +74,13 @@ An early search missed the plural “fixture keys”. Singular normalization cor
 
 **Conversational extension.** [A follow-up](../docs/screenshots/chat.png) resolves a player from the previous response. Babar Azam has 3,504 runs against Fakhar Zaman’s 2,525 in B02. Their listed periods differ. Team history uses selected Kaggle records while forecasts use the separate Cricsheet archive. The revised local model selected sentence ranges for five of five development prompts on Linux. The server displayed only verified source text. These examples measure evidence selection on familiar questions.
 
-**Testing and release.** The edition update passed 277 Python tests, nine subtests and 30 client tests on each of the Linux and Windows hosts. On Windows, [Docker](testing.md#step-19--windows-verification) verified the PSL 8 citation over HTTP. The host launcher checked three local Qwen excerpts and withheld an unsupported PSL 10 rule. The chat extension passed 261 Python tests, nine subtests and 28 client tests on Linux. Windows matched those counts. The updated API container passed its HTTP checks. In a separate Windows preview, local Qwen selected three cited definitions. A standalone Qwen reply had incorrectly described batting strike rate as ground contact. The [grounded response](assistant.md#windows-demonstration) instead gave runs per 100 balls faced. The prior prediction release’s Windows and Linux runs each passed 226 Python tests, nine subtests and 25 client tests. Type checking, the API contract and production build passed. One Starlette deprecation warning and two lucide-react build warnings remained. [Chromium checks](coverage.md#screen-evidence) exercised all seven views. Windows reproduced all 354 exported predictions. The [Docker probe](testing.md#windows-prediction-verification) verified health, statistics, a citation, prediction reversal and a test set of 76 games. The [local demo](../README.md#run-the-react-overview) needs an API process. The [combined web service](../docs/PUBLIC.md) passed a local rehearsal with same-origin requests and a separate runtime file. Public hosting remains unverified.
+## 5. Verification and conclusion
+
+The team deployed React and FastAPI together on Railway. The [public checks](../docs/PUBLIC.md) reproduced the Multan result in both the Overview and the assistant. Reversing the selected teams preserved the model estimates. The public assistant provided the PSL 8 rule with its source. The GitHub application revision was [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50).
+
+The [local review](testing.md#final-review) passed 283 Python tests, 9 subtests and 31 client tests. It verified the API contract, the 354 exported model decisions and all seven views. [Desktop](../docs/screenshots/welcome.png) and [mobile](../docs/screenshots/welcome-mobile.png) captures document the entry screen.
+
+The records support specific questions with visible denominators. Official season breakdowns and complete match histories would require additional verified coverage. The forecast experiment found no predictive advantage over the baseline. A future study should evaluate new features against a later, untouched set of matches.
 
 **Team work and AI assistance.** The team used the assigned archive, ran Windows checks, reviewed browser results and managed Git branches and pull requests. ChatGPT/Codex assisted with code, tests, analysis, documentation, isolated Linux checks and screenshots. Each member is responsible for reviewing the results, explaining their own contribution and demonstrating live changes. Individual assessments are pending.
 

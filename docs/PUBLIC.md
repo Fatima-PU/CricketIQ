@@ -1,52 +1,38 @@
-# CricketIQ on Render
+# CricketIQ on Railway
 
-**30 December 2026 • R7 and R9 • Public deployment required, live check pending**
+[Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome) · [Direct dashboard](https://cricketiq-production-435498a7.up.railway.app/#dashboard) · [Readiness](https://cricketiq-production-435498a7.up.railway.app/ready) · [API health](https://cricketiq-production-435498a7.up.railway.app/health)
 
-Use a single [Docker web service](https://render.com/docs/docker) from the existing GitHub repository. [Dockerfile.web](../Dockerfile.web) builds React, copies its production files into the FastAPI runtime and builds the 59-passage index. All three client request paths use the browser origin. The development defaults and the local API-only Dockerfile still work independently.
+On 30 December 2026, the public GitHub main branch showed [PR #19](https://github.com/Fatima-PU/CricketIQ/pull/19) at [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50). Its source tree matched the tested working copy before the documentation update. The public JavaScript and CSS matched the production build. These checks do not identify a private Railway build ID or guarantee future availability.
 
-## Before publishing
+## Reproduce the public checks
 
-Confirm instructor access, the right to serve the derived data and attribution, and the service terms for your account. See [sources](DATA_SOURCE.md) and Data guide. The Kaggle license is recorded by the project. The data card could not be independently reread during this preparation. Keep raw files, the model, the runtime file and all credentials outside Git. A private runtime file keeps those files out of the repository. Anyone with the public URL can still query statistics and predictions.
+| Action | Observed result |
+| --- | --- |
+| Open the welcome link on the presentation laptop and phone | Both displayed the university cover. The phone user confirmed the versioned link. |
+| Click Explore Dashboard and then the CricketIQ logo | Overview opens at `#dashboard`. The logo returns to `#welcome`. |
+| Request `/ready` and `/health` | The service returned `ready` and health status `ok` for v1. |
+| Filter Highest totals to 2023, Multan Sultans, Rawalpindi, all opponents | Three innings, 711 runs and 355 legal balls, or 12.02 runs per over. The live assistant returned the same counts. |
+| Reverse Multan Sultans and Quetta Gladiators in Prediction | The live API kept Multan at 68.8% and Quetta at 31.2% in either order. This example uses the model snapshot dated 4 May 2026. |
+| Ask “PSL 8 standings on equal points” | The response cites the PCB playing conditions, section 16.10.2. |
 
-Run from the prepared Windows checkout with Docker Desktop in Linux mode.
+The root loads the cover. A saved URL ending in `#dashboard` opens Overview directly. If a phone reopens an old tab, open the welcome link above in a new tab. The query string gives the browser a separate URL. The precise cause of the earlier mobile behavior was not established.
+
+## Runtime and reproducibility
+
+[Dockerfile.web](../Dockerfile.web) builds the React application with `VITE_API_BASE_URL=same-origin` and packages FastAPI with the reviewed notes. [The launcher](../scripts/hosted.py) validates the runtime inputs before serving. Public chat uses the statistics API and local document retrieval. Qwen extraction belongs to the optional classroom setup.
+
+The source checkout requires both reviewed archives for full reproduction. Follow the [setup](../README.md#set-up-a-fresh-checkout), [model card](MODEL_CARD.md) and [demo](DEMO.md). To check a prepared Windows checkout with the same routing as production, use PowerShell in the project root.
 
 ```powershell
+$env:VITE_API_BASE_URL = 'same-origin'
+npm.cmd --prefix frontend run build
+Remove-Item Env:VITE_API_BASE_URL
 .\.venv\Scripts\python.exe -B -m scripts.hosted --prepare
-.\.venv\Scripts\python.exe -B -m scripts.hosted --docker
-git check-ignore -- artifacts/cricketiq.txt
-git status -sb -uall
+.\.venv\Scripts\python.exe -B -m scripts.hosted --local
 ```
 
-The first command verifies the processed tables and model. It writes a private encoded file containing 12 processed CSVs, the manifest and the forecast JSON. Encoding provides no encryption. The second command builds the combined image, runs with a 512 MiB memory cap and probes the React entry, health, analytics, forecast and chat over loopback. It then stops the temporary container. Keep the matching file and SHA-256 together for restart and rollback. Do not paste the file in a chat, issue or pull request.
+Open http://127.0.0.1:10000/ unless the shell sets another PORT. The local mode reads the private runtime file under artifacts. The container entry point expects the same file at `/etc/secrets/cricketiq.txt` and its matching `CRICKETIQ_SHA256`. Never publish the file or credentials. Keep raw tables, trained artifacts and indexes outside the repository. Check [data attribution](DATA_SOURCE.md) and [model terms](MODEL_CARD.md) before redistribution.
 
-## Service settings
+## Operational limits
 
-Review the changes and merge them into the existing main branch before using main as the deploy target. Sign in to the [Render dashboard](https://dashboard.render.com/), choose New, then Web Service. Connect only the intended repository and review the selected revision.
-
-| Render setting | Value |
-| --- | --- |
-| Source | Fatima-PU/CricketIQ, main after the deployment change |
-| Runtime | Docker |
-| Root directory | Leave blank for the repository root |
-| Dockerfile path | ./Dockerfile.web |
-| Build context | Repository root |
-| Docker command | Leave blank to use the image command |
-| Instance | Free only if available and acceptable. Stop at any unapproved charge. |
-| Auto-Deploy | Off for manual control |
-| Health check path | /ready |
-| Environment | CRICKETIQ_SHA256 set to just the 64 hexadecimal characters printed by --prepare |
-| Secret Files | cricketiq.txt with the exact contents of artifacts/cricketiq.txt |
-
-Under Advanced, set the health path, variable and secret file before deployment if available. If the creation form does not expose Secret Files, set it in the service Environment tab and redeploy. The service cannot start without both settings. In Notepad open the local file, select all, copy, paste into the secret file contents and clear the clipboard afterwards. Never put it into a VITE_ variable. No API key or database is required. Leave PORT at the Render default and do not configure FRONTEND_ORIGIN, DATA_DIR, LLM_PROVIDER or VITE_API_BASE_URL. The image sets the frontend to same-origin. Public chat uses local FAISS retrieval, citations and API tools. Ollama remains on the presentation laptop.
-
-[Render's runtime files](https://render.com/docs/configure-environment-variables) share a 1 MB limit. [Docker secret files](https://render.com/docs/docker-secrets) are mounted under /etc/secrets. The image uses group 1000, excludes the file from the build context and restores the checked files into a temporary directory on every start. It serves only the React build as static files. The service listens on [0.0.0.0 and PORT](https://render.com/docs/web-services). A missing index stops startup. The [readiness check](https://render.com/docs/health-checks) requires both analytics and model availability.
-
-[Free limits](https://render.com/docs/free) reviewed 30 December 2026 include sleep after 15 idle minutes, roughly one minute to wake and 750 instance hours shared by a workspace each month. Verify current [pricing](https://render.com/pricing), payment settings, build minutes and bandwidth before creating the service. An account may run out of allowance or incur charges. This is a classroom demonstration. The API shares a 360-request budget per minute per worker. Each JSON POST is limited to 16 KiB. These controls do not ensure availability under abuse.
-
-## Verify the actual public URL
-
-1. Stop the local classroom server. Open the assigned HTTPS address on a phone using mobile data. Wait for a cold start. Check /ready for ready and /health for ok with v1.
-2. In Overview choose Highest totals, 2023, Multan Sultans, all opponents and Rawalpindi. Confirm 711 runs, 355 balls and 12.02 runs per over. In the browser Network tab verify that the overview request uses the public HTTPS hostname.
-3. Swap Multan and Quetta in Prediction. The estimates must follow the teams. Ask the assistant for PSL 8 standings on equal points and open the PCB citation. Check the Data guide credits.
-4. Record the URL only after the hosted browser retrieves real data. Capture the date, deployed commit, checks and any limits. Update README, coverage, status and the submission report. Never attach secret values to evidence.
-5. For a bad release suspend access. Use [rollback](https://render.com/docs/rollbacks) to restore the last tested image, restore its matching runtime file and digest separately and repeat the checks. If no version worked, suspend the service and use the [local demo](DEMO.md) while investigating.
+This classroom demonstration depends on the Railway service remaining available. Check the active deployment and current plan in Railway before the viva. If the network fails, use the [prepared local demo](DEMO.md). No billing, infrastructure, account settings or private Railway configuration were changed during this review.
