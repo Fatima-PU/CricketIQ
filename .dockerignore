@@ -26,6 +26,8 @@
 !frontend/tsconfig.json
 !frontend/index.html
 !frontend/public/mark.svg
+!frontend/public/pu-crest.png
+!frontend/public/iq-night.webp
 !frontend/src/*.ts
 !frontend/src/*.tsx
 !frontend/src/*.css

@@ -1,0 +1,161 @@
+.bar a.brand { color:inherit; text-decoration:none; border-radius:5px }
+.iqIntro {
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:clamp(22px,4vh,54px) 20px max(6vh,30px);
+  text-align:center;
+  color:#fff;
+  background:
+    radial-gradient(ellipse 39% 65% at 50% 56%, #002c2b77, transparent),
+    linear-gradient(180deg,#001b1e15 45%,#001a20a6 100%),
+    url('/iq-night.webp') center bottom / 100% 100% no-repeat #002827;
+}
+.iqCover { width:min(100%,850px); min-width:0 }
+.iqUniversity {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  text-align:left;
+}
+.iqUniversity img { height:clamp(58px,8.8vh,84px); width:auto; filter:drop-shadow(0 2px 9px #0004) }
+.iqUniversity p {
+  font:normal clamp(19px,2.4vw,31px)/1.24 Georgia,'Times New Roman',serif;
+  letter-spacing:-.02em;
+}
+.iqUniversity span { display:block; color:#d5e8e6; margin-top:3px; font-size:clamp(13px,1.3vw,16px); font-weight:550 }
+.iqUniversity b { font-weight:400; color:#8bada9; margin:0 .44em }
+.iqProject { margin-top:clamp(30px,6vh,70px) }
+.iqCourse, .iqCredits h2 {
+  font-size:clamp(11px,1vw,13px);
+  text-transform:uppercase;
+  letter-spacing:.162em;
+  color:var(--lime);
+  font-weight:780;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:14px;
+}
+.iqCourse::before,.iqCourse::after { content:""; width:42px; height:1px; background:#c3f678b0 }
+.iqCourse b { padding:0 .16em }
+.iqIntro h1 {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.12em;
+  margin:clamp(10px,2vh,22px) 0;
+  font-size:clamp(66px,min(10vw,14.5vh),144px);
+  letter-spacing:-.065em;
+  line-height:1.1;
+  font-weight:800;
+  outline:none;
+}
+.iqIntro h1 span span { color:var(--lime) }
+.iqIntro h1 img { width:.87em; height:.87em; flex:none }
+.iqSubtitle { font-size:clamp(19px,2vw,27px); font-weight:730; line-height:1.28; letter-spacing:-.028em; text-wrap:balance }
+.iqDescription {
+  max-width:580px;
+  margin:clamp(8px,1.25vh,14px) auto 0;
+  color:#c7dddb;
+  font-size:clamp(15px,1.27vw,17px);
+  line-height:1.6;
+  text-wrap:balance;
+}
+.iqCredits {
+  margin:clamp(24px,4.5vh,52px) auto 0;
+  width:min(100%,748px);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:clamp(15px,2.55vh,28px) 0;
+  border:1px solid #caf7e338;
+  border-radius:18px;
+  background:linear-gradient(105deg,#114a46bc,#023632df);
+  box-shadow:0 16px 36px #001b1d32;
+  backdrop-filter:blur(14px);
+}
+.iqCredits section { display:grid; align-content:center; gap:10px; padding:0 14px }
+.iqCredits section+section { border-left:1px solid #a9dacc45 }
+.iqCredits h2 { font-size:11px; letter-spacing:.18em }
+.iqCredits p { font-size:clamp(15px,1.5vw,19px); font-weight:730; letter-spacing:-.022em; line-height:1.32; text-wrap:balance }
+.iqMembers { display:flex; justify-content:space-evenly; gap:10px }
+.iqMembers small { display:block; font-size:12px; font-weight:600; margin-top:4px; color:#bcdad6; letter-spacing:.055em }
+.iqExplore {
+  margin-top:clamp(24px,4vh,45px);
+  padding:0 28px;
+  min-height:clamp(50px,6.8vh,63px);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:20px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:800;
+  color:#042f2b;
+  border-radius:100px;
+  background:var(--lime);
+  box-shadow:0 6px 32px #011c1ed9,0 0 0 5px #c3f67824;
+}
+.iqExplore:hover { background:#d8ff99 }
+.iqExplore:focus-visible { outline:3px solid white; outline-offset:6px }
+@media (prefers-reduced-motion:no-preference) {
+  .iqCover { animation:iqAppear .48s ease-out }
+  .iqIntro h1 img { animation:iqRoll .85s cubic-bezier(.2,.8,.2,1) }
+  .iqExplore svg { transition:transform .2s ease }
+  .iqExplore:hover svg { transform:translateX(5px) }
+  #root:has(> header) { animation:iqAppear .24s ease-out }
+  @keyframes iqAppear { from { opacity:0; transform:translateY(7px) } }
+  @keyframes iqRoll { from { transform:translateX(-.55em) rotate(-85deg) } }
+}
+@media(max-width:800px) {
+  .iqIntro { padding-inline:18px }
+  .iqCourse { font-size:11px; letter-spacing:.105em }
+  .iqCourse::before,.iqCourse::after { width:22px }
+  .iqCredits section { padding:0 9px }
+}
+@media(max-width:640px) {
+  .iqIntro {
+    padding:25px 16px max(36px,7svh);
+    background-image:linear-gradient(#002827 26%,#00272765 37%,#002727bb 63%,#001d21a1 90%,#001f2233),
+      url('/iq-night.webp');
+    background-size:100% 100%,100% 74%;
+    background-position:bottom;
+    background-repeat:no-repeat;
+  }
+  .iqProject { margin-top:clamp(23px,4.5svh,45px) }
+  .iqUniversity { gap:11px }
+  .iqUniversity img { height:56px }
+  .iqUniversity p { font-size:clamp(17px,5.6vw,23px) }
+  .iqUniversity span { font-size:12px }
+  .iqCourse { font-size:10.5px; text-wrap:balance; line-height:1.7; margin:auto; max-width:305px }
+  .iqCourse::before,.iqCourse::after { display:none }
+  .iqIntro h1 { font-size:clamp(48px,16vw,84px); margin:16px 0 }
+  .iqSubtitle { font-size:clamp(17px,4.8vw,22px) }
+  .iqDescription { font-size:14px; max-width:410px }
+  .iqCredits { grid-template-columns:1fr; max-width:405px; padding:16px 12px; gap:14px; margin-top:24px }
+  .iqCredits section { padding:0; gap:7px }
+  .iqCredits section+section { border-left:0; border-top:1px solid #a9dacc45; padding-top:13px }
+  .iqCredits h2 { font-size:10px }
+  .iqMembers small { font-size:11px }
+  .iqExplore { margin-top:24px; font-size:15px; min-height:50px }
+}
+@media(min-width:641px) and (max-height:680px) {
+  .iqIntro { padding-block:16px 24px }
+  .iqUniversity img { height:50px }
+  .iqProject,.iqCredits,.iqExplore { margin-top:18px }
+  .iqIntro h1 { font-size:74px; margin:8px 0 }
+  .iqSubtitle { font-size:21px }
+  .iqDescription { font-size:14px }
+}
+
+@media(max-width:640px) and (max-height:680px) {
+  .iqIntro { padding-block:12px 18px }
+  .iqUniversity img { height:45px }
+  .iqProject,.iqCredits,.iqExplore { margin-top:15px }
+  .iqIntro h1 { margin-block:9px }
+  .iqCredits { padding:12px; gap:10px }
+  .iqCredits section+section { padding-top:9px }
+  .iqExplore { min-height:46px }
+}

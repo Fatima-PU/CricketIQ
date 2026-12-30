@@ -1,8 +1,10 @@
 # CricketIQ | Pakistan Super League analytics
 
-**Introduction to Data Science · Team project · Instructor Dr. Muhammad Nadeem Majeed**
+**DS-522 · Tools and Techniques in Data Science · Supervisor Dr. Muhammad Nadeem Majeed**
 
 **Project team** · Fatima Ali · Sana Ahmed
+
+Open the site root to see the University of the Punjab project cover. Select **Explore Dashboard** to open Overview. The CricketIQ logo returns to the cover. A link ending in `#dashboard` opens Overview directly.
 
 How quickly did Multan Sultans score at Rawalpindi? The answer depends on which innings the archive includes. CricketIQ lets a reader choose a score list, inspect the underlying counts and check the result against a cited explanation.
 

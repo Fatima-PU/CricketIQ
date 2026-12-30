@@ -367,3 +367,7 @@ Windows main and origin/main matched PR 17 at 17b59ee. The classroom build passe
 ## Handover
 
 Run the [combined Docker rehearsal](PUBLIC.md) on Windows. Confirm permissions, billing limits and instructor access. Verify the public dashboard from a separate device and record the actual URL and revision. The public deployment requirement remains open until that succeeds.
+
+## R3 and R7 · Project welcome page
+
+The welcome page, Explore Dashboard and logo return are implemented for local review. TypeScript, 31 frontend tests and the production build passed in the review workspace. Chromium navigation checks used captured responses from the hosted Overview API. See `scripts/browser_review.cjs` for the prepared local environment. Next, review the cover on the presentation laptop before merging. This change has not been deployed.

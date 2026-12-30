@@ -14,6 +14,7 @@ import type { DetailParams, MatchesParams } from './contract.ts'
 import Rankings from './Rankings.tsx'
 import Players from './Players.tsx'
 import Matches from './Matches.tsx'
+import Welcome from './Welcome.tsx'
 
 const Teams=lazy(()=>import('./Teams.tsx'))
 const pages={Overview:'Performance overview',Teams:'Team comparison',Rankings:'Player rankings',Players:'Player profiles',Matches:'Match explorer',Prediction:'Match prediction',Assistant:'Ask CricketIQ'}
@@ -108,7 +109,7 @@ function App() {
     <a href="#dashboard" className="skip">Skip to content</a>
     <header>
       <div className="bar wrap">
-        <div className="brand"><img alt="" src="/mark.svg"/>Cricket<span>IQ</span></div>
+        <a className="brand" href="#welcome" aria-label="CricketIQ welcome page"><img alt="" src="/mark.svg"/>Cricket<span>IQ</span></a>
         <nav aria-label="CricketIQ">{(Object.keys(pages) as Page[]).map(k=>
           <button key={k} aria-current={page===k?'page':undefined} onClick={()=>visit(k)}>{k}</button>)}</nav>
         <div className="tools">
@@ -146,4 +147,25 @@ function App() {
   </>
 }
 
-createRoot(document.getElementById('root')!).render(<App/>)
+function Entry() {
+  const [dashboardOpen, setDashboardOpen] = useState(() => location.hash === '#dashboard')
+  const previous = useRef(dashboardOpen)
+
+  useEffect(() => {
+    const sync = () => setDashboardOpen(location.hash === '#dashboard')
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  useEffect(() => {
+    document.title = dashboardOpen ? 'PSL overview | CricketIQ' : 'CricketIQ | University of the Punjab'
+    if (previous.current === dashboardOpen) return
+    previous.current = dashboardOpen
+    window.scrollTo(0, 0)
+    document.getElementById(dashboardOpen ? 'dashboard' : 'project-name')?.focus({preventScroll:true})
+  }, [dashboardOpen])
+
+  return dashboardOpen ? <App/> : <Welcome/>
+}
+
+createRoot(document.getElementById('root')!).render(<Entry/>)
