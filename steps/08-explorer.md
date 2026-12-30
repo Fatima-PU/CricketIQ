@@ -4,7 +4,7 @@ Ab users same season mein teams compare karenge aur player ki performance ko sam
 
 **Aap ka kaam** — Do teams compare karein, do players select karein, phir season aur venue laga kar match search karein. Filters reset bhi karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 08 | Teams, players aur matches

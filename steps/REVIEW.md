@@ -4,7 +4,7 @@ Har commit se pehle check karein ke change aur documentation match karte hain.
 
 **Aap ka kaam** — Current step ID likhein aur git diff ke saath untracked files bhi check karwayen.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | REVIEW | Step review

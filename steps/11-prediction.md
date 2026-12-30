@@ -4,7 +4,7 @@ User ko dono teams ka estimate, model ki history aur reliability ki limitation n
 
 **Aap ka kaam** — Teams ka order reverse karein. Wohi probability ab bhi usi team ke saath honi chahiye. Kisi unseen team ya missing history ka case bhi try karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 11 | Match prediction screen

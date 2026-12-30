@@ -4,7 +4,7 @@ Baseline aik simple comparison hai. Agar Random Forest is se behtar perform na k
 
 **Aap ka kaam** — Chronological split ki dates, class counts aur confusion matrix ke chaar cells check karein. Test set par baar baar tuning na karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 10 | Baseline aur Random Forest

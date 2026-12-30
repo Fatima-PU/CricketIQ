@@ -4,7 +4,7 @@ Python ka aik hi function rate calculate karega. Chart, API aur chatbot ko usi c
 
 **Aap ka kaam** — Practice data se khud calculate karein. 30 runs off 20 out aur 10 off 10 not out. Combined strike rate 133.33 hai aur batting average 40 hai.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 04 | Aik formula, har jagah

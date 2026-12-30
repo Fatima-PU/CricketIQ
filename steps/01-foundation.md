@@ -4,7 +4,7 @@ Git history aur Python environment banayenge. Is waqt dashboard, AI key aur Dock
 
 **Aap ka kaam** — Step 00 ka result dekhein. Git aur Python available hon. Agar Git root kisi doosray project ka hai to pehle intended folder confirm karein. Local setup ka plan samajh kar prompt run karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 01 | Project ki bunyaad

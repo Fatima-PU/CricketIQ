@@ -4,7 +4,7 @@ RAG ka pehla kaam relevant paragraph dhoondna hai. Embeddings text ko numbers me
 
 **Aap ka kaam** — Official rules ka season aur clause khud dekh kar verify karein. Tournament summaries, player aur team profiles aur project dictionary ka source record rakhein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 12 | Documents aur FAISS search

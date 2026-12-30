@@ -20,7 +20,7 @@ The first command requires three source-matched formulas and the W02 statistic. 
 From the prepared CricketIQ folder use the existing Windows Python environment. Keep the ZIP in Downloads. The launcher checks the bundled files, reads the existing v1 tables and forecast, builds a fresh search index in a temporary directory and serves the demo on loopback. No installation or Git change occurs in preview mode. The data, forest, Ollama program and weights are excluded from this ZIP.
 
 ```powershell
-Set-Location 'D:\CricketIQ_Codex_Starter\CricketIQ'
+# Start PowerShell in the CricketIQ repository root.
 $py = '.\.venv\Scripts\python.exe'
 $zip = "$HOME\Downloads\CricketIQ_Chat.zip"
 & $py -B $zip --check

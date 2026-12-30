@@ -4,7 +4,7 @@ Is step mein pata chalega ke aik row aik match hai, aik innings hai, aik ball ha
 
 **Aap ka kaam** — Course document ka actual Kaggle link kholein. Download ki ZIP ko data/raw/ mein extract karein aur subfolders rehne dein. Source link aur version saath dein. Agar title wala link sirf candidate hai to yeh bata dein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 02 | Kaggle files ki jaanch

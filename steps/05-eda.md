@@ -4,7 +4,7 @@ EDA mein har chart aik sawal ka jawab dega. Pehle distribution aur sample size d
 
 **Aap ka kaam** — Har figure ke neeche apne alfaaz mein aik observation aur aik limitation likhein. Correlation ko cause kehne se bachein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 05 | 10 cricket sawal aur charts

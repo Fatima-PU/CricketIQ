@@ -1,10 +1,10 @@
 # 00 · Setup check
 
-Pehle dekhte hain Codex sahi folder mein hai aur kaun se tools pehle se maujood hain. Is step mein code change nahi hoga.
+Pehle project ka folder aur installed tools check karein. Is step mein code change nahi hoga.
 
-**Aap ka kaam** — ZIP extract karein. Apne laptop par Codex mein woh CricketIQ folder kholein jahan AGENTS.md, README.md, docs aur steps aik saath hon. Codex chat mein neeche wala prompt paste karein.
+**Aap ka kaam** — ZIP extract karein. Apne editor mein woh CricketIQ folder kholein jahan AGENTS.md, README.md, docs aur steps aik saath hon. Neeche di gayi instructions se setup check karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 00 | Setup check

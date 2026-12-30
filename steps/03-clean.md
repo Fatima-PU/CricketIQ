@@ -4,7 +4,7 @@ Raw files asli record hain. Cleaning ke baad har tabdeeli ka reason aur affected
 
 **Aap ka kaam** — Audit ki uncertain mappings dekhein. Misal ke taur par sirf initials match hon to do players ko aik naam ke neeche merge na karein. Missing data ka plan confirm karein.
 
-## Codex prompt
+## Task instructions
 
 ```text
 CricketIQ | 03 | Safai aur data dictionary
