@@ -1,6 +1,10 @@
 # CricketIQ release review
 
-**30 December 2026.** Use the [combined service instructions](PUBLIC.md) for public deployment. A live link is pending. The earlier review below concerns separate hosts and the API-only image.
+**Current release, 30 December 2026.** [Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome). The combined service passed the [Railway checks](PUBLIC.md). See [test evidence](../reports/testing.md#final-review) for the exact dataset and checks.
+
+## Historical review of the separate API deployment
+
+The notes below record the earlier design and its constraints. The current combined build uses a single origin and its own launch procedure. Follow [the current guide](PUBLIC.md) for the deployed version.
 
 **28 December 2026 · R7–R9 · Local demonstration ready. Public deployment blocked.**
 

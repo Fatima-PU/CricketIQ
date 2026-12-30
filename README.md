@@ -4,6 +4,10 @@
 
 **Project team** · Fatima Ali · Sana Ahmed
 
+[Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome) · [Dashboard](https://cricketiq-production-435498a7.up.railway.app/#dashboard) · [Deployment evidence](docs/PUBLIC.md)
+
+![University of the Punjab project cover](docs/screenshots/welcome.png)
+
 Open the site root to see the University of the Punjab project cover. Select **Explore Dashboard** to open Overview. The CricketIQ logo returns to the cover. A link ending in `#dashboard` opens Overview directly.
 
 How quickly did Multan Sultans score at Rawalpindi? The answer depends on which innings the archive includes. CricketIQ lets a reader choose a score list, inspect the underlying counts and check the result against a cited explanation.
@@ -16,7 +20,7 @@ How quickly did Multan Sultans score at Rawalpindi? The answer depends on which 
 
 **[Ask CricketIQ](docs/CHAT.md).** Type a question, follow up about the last player or team pair, compare results and see a separate forecast. [See the comparison](docs/screenshots/chat.png).
 
-**Public deployment pending.** See the [single-service setup](docs/PUBLIC.md). The combined Docker build uses same-origin requests. The local classroom demo is verified. [Prediction](docs/MODEL_CARD.md) runs locally on a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. The [PSL archive](docs/PSL.md) covers finals and tournament awards for PSL 1–11 and selected playing conditions for PSL 8, 9 and 11. [View the recap](docs/screenshots/editions.png). Optional Ollama extraction was tested separately on Linux.
+**Railway deployment verified on 30 December 2026.** The application and its API share one public origin. See the [single-service setup](docs/PUBLIC.md). The combined Docker build uses same-origin requests. The local classroom demo is verified. [Prediction](docs/MODEL_CARD.md) uses a separate Cricsheet snapshot. The [assistant](reports/assistant.md) returns retrieved passages and checked statistics. The [PSL archive](docs/PSL.md) covers finals and tournament awards for PSL 1–11 and selected playing conditions for PSL 8, 9 and 11. [View the recap](docs/screenshots/editions.png). Optional Ollama extraction was tested separately on Linux.
 
 ![The 2023 Multan Sultans high totals at Rawalpindi show 711 runs from 355 legal balls and a run rate of 12.02](docs/screenshots/overview.png)
 
@@ -40,7 +44,7 @@ The original analytics and assistant use Muhammad Khalid's [Pakistan Super Leagu
 | Prediction | Swap Multan and Quetta. The same team retains the same estimate. | [Prediction and evaluation](docs/screenshots/prediction.png) |
 | Assistant | Ask for Rashid Khan's economy and expand its definition. Try “Mohammad Irfan wickets” for clarification. | [Answer and source](docs/screenshots/assistant.png) |
 
-Screenshots come from Chromium running the production frontend with the local v1 API. The date, venue and team pair link the two listed scores in the [match example](docs/screenshots/matches.png).
+Screenshots come from Chromium running the production frontend with the local v1 API. See the [mobile welcome page](docs/screenshots/welcome-mobile.png) and the [unfiltered dashboard](docs/screenshots/overview-default.png). The date, venue and team pair link the two listed scores in the [match example](docs/screenshots/matches.png).
 
 ## Architecture
 
@@ -106,7 +110,7 @@ This compares the reproduced analysis with the [ten figures and findings](report
 
 ## Build the local search index and check the app
 
-Build the index on a fresh setup. On a prepared machine start with the retrieval check. Follow [prediction setup](#prediction-setup) as well before the full suite. Run the full suite after the v1 snapshot and index exist. Check the summary for skipped tests.
+Build the index on a fresh setup. On a prepared machine start with the retrieval check. Complete [prediction setup](#prediction-setup) before the test commands below. Run the full suite after the v1 snapshot and index exist. Check the summary for skipped tests.
 
 ```powershell
 & $py -B -m scripts.check_retrieval --build
@@ -124,7 +128,7 @@ In a complete Git checkout also run `& $py -B -m scripts.check_release` and revi
 
 ## Prediction setup
 
-The supplied demo includes the trained snapshot under `data/processed/forecast`. It requires no scikit-learn installation to serve. The source repository excludes both archives and the model. For a new training environment place the reviewed Cricsheet ZIP in `data/supplement/psl_json.zip` and follow the [model card](docs/MODEL_CARD.md). Run these from the root in PowerShell before running the full suite. Keep the previous successful environment for your live demonstration.
+The deployed demo serves a trained snapshot. Local inference needs the exported model under `data/processed/forecast`. Only training requires scikit-learn. The source repository excludes both archives and the model. For a new training environment place the reviewed Cricsheet ZIP in `data/supplement/psl_json.zip` and follow the [model card](docs/MODEL_CARD.md). Run these from the root in PowerShell before running the full suite. Keep the previous successful environment for your live demonstration.
 
 ```powershell
 $py = '.\.venv\Scripts\python.exe'
@@ -184,14 +188,15 @@ With Docker Desktop running a Linux engine and the processed v1 folder ready, ru
 
 | Check | Observed result |
 | --- | --- |
+| [Final review](reports/testing.md#final-review) | 283 Python tests, 9 subtests, 31 client tests, 354 forecast comparisons and all seven local views passed. |
 | Windows after [PR 12](https://github.com/Fatima-PU/CricketIQ/pull/12) | 218 Python tests and 9 subtests passed. 21 frontend tests, type checking, contract and build passed. One Starlette warning and two lucide-react build warnings remained. |
 | Fresh Linux reproduction | Same test counts. The API, browser, data checks and ten EDA figures were verified separately from Windows Docker. |
 | [PSL archive](docs/PSL.md) on Linux and Windows | Each host passed 277 Python tests, 9 subtests and 30 frontend tests. The [Windows checks](reports/testing.md#step-19--windows-verification) also covered Docker and local Qwen. Rebuild the index after updating. |
 | [Retrieval review](docs/RAG.md) | 28/28 expected passages ranked first and 28/28 appeared in the top three. All 11 limit cases passed. Development prompts were used for tuning. |
 | [Prediction](docs/FEATURES.md) | 354 decisions. On 76 later matches, forest accuracy was 50.0% and majority accuracy was 57.9%. [Model card](docs/MODEL_CARD.md). |
 | [Chat extension](reports/assistant.md) on Linux | 261 Python tests, 9 subtests and 28 client tests passed. Five screen widths and five local Qwen selections checked. The Windows host passed the same test counts. Docker passed API probes. The Windows preview showed three local model extracts. |
-| New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed.
-| [Windows prediction checks](reports/testing.md#windows-prediction-verification) | 354 training and export comparisons, 226 Python tests, 9 subtests and 25 client tests passed. The local Docker API passed prediction reversal, holdout size, health, statistics and citation checks. | |
-| [Release](docs/DEPLOYMENT.md) | Local demo verified. The combined service passed a local rehearsal. A public URL and hosted checks remain pending. |
+| New Linux review after PR 13 | 226 Python tests and 9 subtests passed. 25 client tests, contract, type checking, build and seven local screens passed. |
+| [Windows prediction checks](reports/testing.md#windows-prediction-verification) | 354 training and export comparisons, 226 Python tests, 9 subtests and 25 client tests passed. The local Docker API passed prediction reversal, holdout size, health, statistics and citation checks. |
+| [Release](docs/DEPLOYMENT.md) | [PR #19](https://github.com/Fatima-PU/CricketIQ/pull/19) merged at [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50). [Railway](docs/PUBLIC.md) served the welcome page, filtered analytics, forecast and cited answers. |
 
 See the [integration report](reports/testing.md), [assistant evaluation](reports/assistant.md), [decisions](docs/DECISIONS.md) and [viva exercises](docs/VIVA.md). Historical test counts in earlier reports refer to their respective development stages.

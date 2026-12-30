@@ -1,6 +1,25 @@
 # CricketIQ integration review
 
-**Step 14 · Supported integration and Docker checks passed.** The browser review used a fresh Linux directory and local API. Windows Docker Desktop ran the packaged API with the assigned v1 snapshot. This historical run precedes the prediction extension and live extraction trial. See [current checks](coverage.md#29-december-extension).
+## Final review
+
+**30 December 2026.** GitHub main at [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50) contains [PR #19](https://github.com/Fatima-PU/CricketIQ/pull/19). Its source tree matched the reviewed Linux checkout. The frontend used the same-origin configuration for the combined service. Screenshots use real local data. See [Railway observations](../docs/PUBLIC.md) for the separate public checks.
+
+| Check | Result |
+| --- | --- |
+| Source validation and cleaning | All 12 CSVs passed hash checks. The pipeline retained 1,378 records and classified 866 missing markers. |
+| EDA and metrics | All ten saved figure hashes and inputs agreed. The renderer differed, so the comparison excluded newly rendered pixels. Raw and cleaned counts agreed on 711 runs from 355 balls. |
+| Forecast | The reviewed Cricsheet archive matched its digest. The training script reproduced all 354 comparisons and the 76-match test results. |
+| Retrieval | 59 passages, 447 dimensions, 28 of 28 expected top results and 11 of 11 boundary checks on development questions. |
+| Regression | Python 3.12.16 ran 283 tests and 9 subtests. Node 24.24.0 ran 31 frontend tests. All passed. TypeScript, OpenAPI agreement, local HTTP checks and the production build passed. |
+| Browser | Chromium checked the cover, keyboard entry, logo return, filter changes, all seven views, forecast reversal and source citations. The mobile cover used a 390 × 844 viewport. |
+| Limits | The separate Windows Docker and Qwen results below are historical. This Linux run used the combined launcher directly. No new Docker or Ollama execution, Windows checkout sync or instructor assessment is claimed. |
+
+The first Python run failed the environment-location check. Running the suite from the required project `.venv` fixed it. The initial local web rehearsal used a development API address. Rebuilding with the production same-origin setting restored the dashboard. No tests or thresholds changed. The build still reports two non-blocking lucide-react directive warnings.
+
+## Earlier reviews
+
+
+**Step 14 · Supported integration and Docker checks passed.** The browser review used a fresh Linux directory and local API. Windows Docker Desktop ran the packaged API with the assigned v1 snapshot. This historical run precedes the prediction extension and live extraction trial. See the [29 December extension](coverage.md#29-december-extension).
 
 ## One selection through four layers
 

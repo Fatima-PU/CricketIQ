@@ -223,3 +223,7 @@ Use one optional web image for React and FastAPI. A single origin avoids an addi
 ## Presentation entry for R3 and R7
 
 Show the course cover at the site root and mount the existing app at `#dashboard`. A fragment keeps both routes on the same static HTML file. Returning via the brand leaves the app and clears transient state, including the chat. Only the two named artwork files are added to the Docker build context. The [University of the Punjab crest](https://pu.edu.pk/puac/img/logo.png) comes from the university's Affiliation Committee site. The stadium backdrop is generated artwork. The names and roll numbers on the cover are public when deployed.
+
+## 30 December 2026 · Final submission evidence
+
+Use [Open CricketIQ](https://cricketiq-production-435498a7.up.railway.app/?v=19#welcome) for the demonstration. Preserve direct dashboard links and the logo return. Separate the [Railway observations](PUBLIC.md) from the reproducible [local tests](../reports/testing.md#final-review). The reviewed application at [af70339](https://github.com/Fatima-PU/CricketIQ/commit/af703397f4dca053f92018ba9cdb7b21690fdf50) remains unchanged. A desktop and mobile entry check does not establish a cause for browser caching behavior. Keep the earlier architecture decisions as dated history.
