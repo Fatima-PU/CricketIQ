@@ -219,3 +219,7 @@ The strict team metric remains unavailable when any selected count is missing. T
 ## 30 December 2026 · Public delivery for R7
 
 Use one optional web image for React and FastAPI. A single origin avoids an additional CORS allowlist and a second service. The owner supplies a checked runtime file and its digest outside Git. Keep the existing local API and Ollama demonstration. The hosted assistant uses retrieval and the same structured tools. The [deployment instructions](PUBLIC.md) explain limits, licensing checks and rollback. A local pass does not establish public availability.
+
+## Presentation entry for R3 and R7
+
+Show the course cover at the site root and mount the existing app at `#dashboard`. A fragment keeps both routes on the same static HTML file. Returning via the brand leaves the app and clears transient state, including the chat. Only the two named artwork files are added to the Docker build context. The [University of the Punjab crest](https://pu.edu.pk/puac/img/logo.png) comes from the university's Affiliation Committee site. The stadium backdrop is generated artwork. The names and roll numbers on the cover are public when deployed.
